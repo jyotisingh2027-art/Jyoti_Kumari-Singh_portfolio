@@ -461,7 +461,7 @@ export const projectGroups = [
           "HR Tech & Staffing sector map plus an early burnout detection workflow on Make.com.",
         highlightTags: ["Sector Research", "Automation", "HR Tech"],
         tags: ["Make.com", "Google Sheets", "Slack", "Market Mapping", "People Analytics", "Workforce Intelligence"],
-        link: "https://us2.make.com/public/shared-scenario/BYdmxZAJDTf/early-burnout-detection-weekly-signal",
+        link: "https://eu1.make.com/public/shared-scenario/I3VA6MjwWVI/early-burnout-detection-weekly-signal",
         linkLabel: "Make.com workflow",
         secondaryLink: sectorMapAsset,
         secondaryLinkLabel: "Sector map deck",

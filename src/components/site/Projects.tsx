@@ -401,9 +401,6 @@ export function Projects() {
             <p className="eyebrow opacity-60">Built during my MBA and engineering</p>
             <h2 className="display mt-3 text-5xl sm:text-6xl">My Creation</h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed opacity-70">
-            Work from my post-graduation programme and my undergraduate academic years.
-          </p>
         </div>
 
         {projectGroups.map((group) => (

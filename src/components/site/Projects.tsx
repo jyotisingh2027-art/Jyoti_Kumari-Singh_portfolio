@@ -1,47 +1,19 @@
+import type React from "react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MapPin, Pause, Play, Trophy, Volume2, VolumeX, X } from "lucide-react";
 
 import { projectGroups, type ProjectPhoto } from "@/content/portfolio";
 
+type AnyProject = (typeof projectGroups)[number]["projects"][number];
+
+/** Groups shown as a grid of cards that open in a pop-up. */
+const isCardGroup = (heading: string) => heading === "Post-Graduation";
+
 export function Projects() {
   const [lightbox, setLightbox] = useState<ProjectPhoto | null>(null);
+  const [openProject, setOpenProject] = useState<AnyProject | null>(null);
 
-  return (
-    <>
-    <section id="projects" className="surface-ink overflow-x-clip pt-16 pb-10">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow opacity-60">Built during my MBA and engineering</p>
-            <h2 className="display mt-3 text-5xl sm:text-6xl">My Creation</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed opacity-70">
-            Work from my post-graduation programme and my undergraduate academic years.
-          </p>
-        </div>
-
-        {projectGroups.map((group) => (
-          <div key={group.heading} className={"headingImage" in group && group.headingImage ? "mt-6" : "mt-14"}>
-            {"headingImage" in group && group.headingImage ? (
-              <h3>
-                <img
-                  src={String(group.headingImage)}
-                  alt={group.heading}
-                  width={900}
-                  height={group.heading === "Graduation" ? 492 : 546}
-                  className="h-auto w-full max-w-[15rem] sm:max-w-[18rem]"
-                />
-              </h3>
-            ) : (
-              <h3 className="display text-2xl sm:text-3xl">
-                <span className="text-gold">{group.heading.split("—")[0]}</span>
-                {group.heading.includes("—") && (
-                  <span className="opacity-70">—{group.heading.split("—")[1]}</span>
-                )}
-              </h3>
-            )}
-            <div className="mt-6">
-              {group.projects.map((project, pIdx) => {
+  const renderProject = (project: AnyProject, pIdx: number) => {
                 const node = (() => {
                 const inner = (
                   <>
@@ -418,12 +390,59 @@ export function Projects() {
                     {node}
                   </Fragment>
                 );
-              })}
+  };
+
+  return (
+    <>
+    <section id="projects" className="surface-ink overflow-x-clip pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow opacity-60">Built during my MBA and engineering</p>
+            <h2 className="display mt-3 text-5xl sm:text-6xl">My Creation</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed opacity-70">
+            Work from my post-graduation programme and my undergraduate academic years.
+          </p>
+        </div>
+
+        {projectGroups.map((group) => (
+          <div key={group.heading} className={"headingImage" in group && group.headingImage ? "mt-6" : "mt-14"}>
+            {"headingImage" in group && group.headingImage ? (
+              <h3>
+                <img
+                  src={String(group.headingImage)}
+                  alt={group.heading}
+                  width={900}
+                  height={group.heading === "Graduation" ? 492 : 546}
+                  className="h-auto w-full max-w-[15rem] sm:max-w-[18rem]"
+                />
+              </h3>
+            ) : (
+              <h3 className="display text-2xl sm:text-3xl">
+                <span className="text-gold">{group.heading.split("—")[0]}</span>
+                {group.heading.includes("—") && (
+                  <span className="opacity-70">—{group.heading.split("—")[1]}</span>
+                )}
+              </h3>
+            )}
+            <div className="mt-6">
+              {isCardGroup(group.heading) ? (
+                <ProjectCards
+                  projects={group.projects as AnyProject[]}
+                  onOpen={(p) => setOpenProject(p)}
+                />
+              ) : (
+                group.projects.map((project, pIdx) => renderProject(project as AnyProject, pIdx))
+              )}
             </div>
           </div>
         ))}
       </div>
     </section>
+      <ProjectModal project={openProject} onClose={() => setOpenProject(null)}>
+        {openProject && renderProject(openProject, 0)}
+      </ProjectModal>
       <Lightbox photo={lightbox} onClose={() => setLightbox(null)} />
     </>
   );
@@ -638,6 +657,129 @@ function CodeMarquee({ seed = 0 }: { seed?: number }) {
             {t} <span className="opacity-60">/</span>
           </span>
         ))}
+      </div>
+    </div>
+  );
+}
+
+
+/** Short "what is it" label for each card. */
+const CARD_TYPE: Record<string, string> = {
+  Nook: "macOS Desktop App",
+  NetFixLab: "AI EdTech",
+  HealVoy: "Market Research",
+  "WannaGo?": "Social App Prototype",
+  "HR Tech & Staffing": "Workflow Automation",
+  "Corporate Chaos": "AI Game",
+};
+
+function cardImage(project: AnyProject): string | null {
+  if ("featureVideo" in project && project.featureVideo) return String((project.featureVideo as { poster: string }).poster);
+  if ("awardPhoto" in project && project.awardPhoto) return String((project.awardPhoto as ProjectPhoto).src);
+  return null;
+}
+
+function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p: AnyProject) => void }) {
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => {
+        const img = cardImage(project);
+        const logo = "titleLogo" in project && project.titleLogo ? String(project.titleLogo) : null;
+        return (
+          <li key={project.title}>
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              aria-label={`Open ${project.title}`}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-sidebar-border bg-white/[0.04] text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.07]"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden bg-black/30">
+                {img && (
+                  <img
+                    src={img}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
+                {"comingSoon" in project && project.comingSoon && (
+                  <span className="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
+                    {String(project.comingSoon)}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
+                  {CARD_TYPE[project.title] ?? project.category}
+                </span>
+                {logo ? (
+                  <img src={logo} alt={project.title} className="mt-4 h-10 w-auto max-w-[70%] object-contain object-left" />
+                ) : (
+                  <h4 className="display mt-4 text-3xl">{project.title}</h4>
+                )}
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
+                  {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
+                </p>
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-gold">
+                  Click to view
+                  <svg viewBox="0 0 48 16" className="h-4 w-10 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">
+                    <path d="M2 9 C 12 4, 22 13, 32 7 S 42 6, 45 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M39 3 L45 8 L39 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Pop-up that shows one project's full section; Esc or the backdrop closes it. */
+function ProjectModal({
+  project,
+  onClose,
+  children,
+}: {
+  project: AnyProject | null;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
+
+  if (!project) return null;
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
+      onClick={onClose}
+      className="fixed inset-0 z-[150] overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-8"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="surface-ink relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-4 pt-6 pb-4 shadow-lift sm:px-6"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="sticky top-0 z-20 float-right grid size-11 place-items-center rounded-full bg-white text-black shadow-lift transition-transform hover:scale-105"
+        >
+          <X className="size-5" />
+        </button>
+        {children}
       </div>
     </div>
   );

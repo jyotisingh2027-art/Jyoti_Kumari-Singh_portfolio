@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system: Black x White x Champagne Gold.
- * Headings: Manrope 600-800. Body: Inter.
+ * Design system: bold red editorial portfolio.
+ * Display type: Anton. Body type: Manrope.
  * All colors are oklch semantic tokens. Never hardcode colors in components.
  */
 
@@ -19,8 +19,8 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -63,7 +63,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --shadow-frame: 18px 18px 0 0 var(--ink);
-  --shadow-lift: 0 18px 40px -22px rgb(32 33 36 / 0.35);
+  --shadow-lift: 0 24px 60px -20px oklch(0 0 0 / 0.55);
 
   --animate-marquee: marquee 26s linear infinite;
   --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -109,47 +109,55 @@
 
 :root {
   --radius: 0.75rem;
-  --background: #ffffff;
-  --foreground: #202124;
-  --card: #ffffff;
-  --card-foreground: #202124;
-  --popover: #ffffff;
-  --popover-foreground: #202124;
-  --primary: #202124; /* charcoal buttons */
-  --primary-foreground: #ffffff;
-  --secondary: #f3f1ec; /* warm grey */
-  --secondary-foreground: #202124;
-  --muted: #f3f1ec;
-  --muted-foreground: #777777; /* slate grey */
-  --accent: #f3f1ec;
-  --accent-foreground: #202124;
-  --destructive: #ffffff;
-  --destructive-foreground: #202124;
-  --border: rgb(32 33 36 / 0.12);
-  --input: rgb(32 33 36 / 0.18);
-  --ring: #c6a96b;
-  --ink: #202124; /* charcoal black */
-  --ink-foreground: #ffffff;
-  --paper: #f3f1ec; /* warm grey */
-  --paper-foreground: #202124;
-  --gold: #c6a96b; /* champagne gold, accents only */
-  --gold-foreground: #202124;
-  --soft-black: #343434;
 
-  --chart-1: #202124;
-  --chart-2: #343434;
-  --chart-3: #c6a96b;
-  --chart-4: #777777;
-  --chart-5: #f3f1ec;
+  --background: oklch(0.46 0.21 300); /* signature purple */
+  --foreground: oklch(0.99 0 0);
 
-  --sidebar: #202124;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #c6a96b;
-  --sidebar-primary-foreground: #202124;
-  --sidebar-accent: #343434;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgb(255 255 255 / 0.14);
-  --sidebar-ring: #c6a96b;
+  --card: oklch(0.4 0.19 300);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.17 0.05 300);
+  --popover-foreground: oklch(0.99 0 0);
+
+  --primary: oklch(0.99 0 0);
+  --primary-foreground: oklch(0.2 0.09 300);
+
+  --secondary: oklch(0.36 0.17 300);
+  --secondary-foreground: oklch(0.99 0 0);
+
+  --muted: oklch(0.4 0.18 300);
+  --muted-foreground: oklch(0.92 0.04 300);
+
+  --accent: oklch(0.19 0.06 300);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --destructive: oklch(0.19 0.06 300);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.99 0 0 / 0.22);
+  --input: oklch(0.99 0 0 / 0.28);
+  --ring: oklch(0.99 0 0 / 0.7);
+
+  --ink: oklch(0.17 0.055 300); /* deep purple-black */
+  --ink-foreground: oklch(0.99 0 0);
+  --paper: oklch(0.99 0.003 300); /* white */
+  --paper-foreground: oklch(0.19 0.06 300);
+  --gold: oklch(0.9 0.18 95); /* sunny yellow accent */
+  --gold-foreground: oklch(0.22 0.07 300);
+
+  --chart-1: oklch(0.46 0.21 300);
+  --chart-2: oklch(0.17 0.055 300);
+  --chart-3: oklch(0.99 0.003 300);
+  --chart-4: oklch(0.36 0.17 300);
+  --chart-5: oklch(0.68 0.16 300);
+
+  --sidebar: oklch(0.17 0.055 300);
+  --sidebar-foreground: oklch(0.99 0 0);
+  --sidebar-primary: oklch(0.46 0.21 300);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.24 0.08 300);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.99 0 0 / 0.12);
+  --sidebar-ring: oklch(0.46 0.21 300);
 }
 
 @layer base {
@@ -169,37 +177,30 @@
   }
 
   ::selection {
-    background-color: var(--gold);
-    color: var(--ink);
+    background-color: var(--ink);
+    color: var(--ink-foreground);
   }
 }
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.88;
+  text-transform: uppercase;
 }
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--foreground);
+  -webkit-text-stroke: 2px var(--foreground);
 }
 
 @utility text-outline-ink {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
 }
 
 @utility surface-ink {
-  /* dark sections: charcoal ground, white text, lighter secondary text */
-  --background: #202124;
-  --foreground: #ffffff;
-  --muted-foreground: #b9b6ae;
-  --border: rgb(255 255 255 / 0.14);
-  --input: rgb(255 255 255 / 0.22);
-  --primary: #ffffff;
-  --primary-foreground: #202124;
   background-color: var(--ink);
   color: var(--ink-foreground);
 }
@@ -215,7 +216,7 @@
 
 @utility eyebrow {
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   font-weight: 700;
 }

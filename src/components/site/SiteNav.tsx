@@ -19,8 +19,9 @@ export function SiteNav() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        "border-b border-border bg-white/95 text-foreground backdrop-blur-md",
-        scrolled ? "py-3 shadow-[0_6px_20px_-14px_rgb(32_33_36/0.35)]" : "py-4",
+        scrolled
+          ? "bg-sidebar/95 text-sidebar-foreground py-3 shadow-lift backdrop-blur-md"
+          : "py-6",
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6">
@@ -32,7 +33,7 @@ export function SiteNav() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="relative py-1 text-[#343434] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-gold hover:after:scale-x-100"
+                className="relative py-1 opacity-90 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:opacity-100 hover:after:scale-x-100"
               >
                 {link.label}
               </a>
@@ -43,7 +44,7 @@ export function SiteNav() {
         <div className="flex items-center justify-end gap-2 md:flex-1">
           <a
             href="#contact"
-            className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-gold hover:text-ink md:inline-flex"
+            className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105 md:inline-flex"
           >
             Hire Me
           </a>
@@ -60,13 +61,13 @@ export function SiteNav() {
       </nav>
 
       {open && (
-        <ul className="mx-6 mt-4 grid gap-1 rounded-2xl border border-border bg-white p-4 shadow-lift md:hidden">
+        <ul className="surface-ink mx-6 mt-4 grid gap-1 rounded-2xl p-4 md:hidden">
           {navLinks.map((link) => (
             <li key={link.label}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-secondary hover:text-gold"
+                className="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-sidebar-accent"
               >
                 {link.label}
               </a>

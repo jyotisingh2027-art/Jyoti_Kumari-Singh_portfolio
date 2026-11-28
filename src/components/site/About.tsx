@@ -5,7 +5,7 @@ import { profile, stats } from "@/content/portfolio";
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-secondary pt-28 pb-32">
+    <section id="about" className="relative overflow-hidden pt-28 pb-40">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="relative mx-auto w-full max-w-sm">
           <div className="surface-ink rotate-[-4deg] rounded-3xl p-3 shadow-lift">
@@ -18,7 +18,7 @@ export function About() {
               className="aspect-[4/5] w-full rounded-2xl object-cover"
             />
           </div>
-          <div className="absolute -right-4 -bottom-6 rotate-3 rounded-2xl border border-gold/50 bg-white px-5 py-3 text-ink shadow-lift">
+          <div className="surface-paper absolute -right-4 -bottom-6 rotate-3 rounded-2xl px-5 py-3 shadow-lift">
             <p className="eyebrow">Based in</p>
             <p className="font-display text-lg font-bold">{profile.location}</p>
           </div>
@@ -33,7 +33,7 @@ export function About() {
             Hello!
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            I'm <span className="font-semibold text-ink">Jyoti Singh</span>,
+            I'm <span className="font-bold text-foreground">Jyoti Singh</span>,
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
             A technology professional with 5+ years of experience working in enterprise technology

@@ -123,8 +123,8 @@ function Marked({ text }: { text: string }) {
 /** Browser-window frame, like a screenshot of a running tool. */
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-ink/25 bg-white shadow-lift">
-      <div className="flex items-center gap-2 border-b border-ink/15 bg-secondary px-3 py-2">
+    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-lift">
+      <div className="flex items-center gap-2 border-b-2 border-ink bg-[#ecebef] px-3 py-2">
         <span className="size-2.5 rounded-full bg-gold ring-1 ring-ink/30" />
         <span className="size-2.5 rounded-full bg-ink/40" />
         <span className="size-2.5 rounded-full bg-ink/40" />
@@ -337,9 +337,9 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   const doneLeaves = Math.round(progress * LEAVES);
   const doneSpines = progress >= 1 ? 2 : progress > 0.5 ? 1 : 0;
   const nodeX = (i: number) => 40 + i * 64;
-  const gold = "#c6a96b";
+  const gold = "#f5d547";
   const grey = "#d9d6df";
-  const ink = "#202124";
+  const ink = "#211533";
   const legacy = acc.mode === "migrate";
   return (
     <svg viewBox="0 0 400 210" className="h-auto w-full" role="img" aria-label={`${acc.name} topology prototype`}>
@@ -510,7 +510,7 @@ function AccountExplorer() {
 /* ------------------------------------------------------------------ */
 
 function Card({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl border border-border bg-secondary p-6">{children}</div>;
+  return <div className="rounded-3xl bg-white p-6 shadow-lift">{children}</div>;
 }
 
 function BeforeAfter({ after }: { after: number }) {
@@ -534,7 +534,7 @@ function ImpactCards() {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       <Card>
-        <p className="display text-5xl text-gold">−56%</p>
+        <p className="display text-5xl text-ink">−56%</p>
         <BeforeAfter after={44} />
         <p className="mt-4 text-sm leading-relaxed text-ink/70">
           <strong className="text-ink">Migration validation time</strong>, after I automated compliance validation for
@@ -542,7 +542,7 @@ function ImpactCards() {
         </p>
       </Card>
       <Card>
-        <p className="display text-5xl text-gold">−80%</p>
+        <p className="display text-5xl text-ink">−80%</p>
         <BeforeAfter after={20} />
         <p className="mt-4 text-sm leading-relaxed text-ink/70">
           <strong className="text-ink">Manual deployment effort</strong>: provisioning went from 2–3 hours to under 40
@@ -572,7 +572,7 @@ function ImpactCards() {
         </p>
       </Card>
       <Card>
-        <p className="display text-5xl text-gold">87+</p>
+        <p className="display text-5xl text-ink">87+</p>
         <p className="mt-1 font-mono text-xs text-ink/60">devices · legacy → Nexus</p>
         <p className="mt-4 text-sm leading-relaxed text-ink/70">
           <strong className="text-ink">Networking devices transformed for Barclays</strong>, de-risked with lab
@@ -580,7 +580,7 @@ function ImpactCards() {
         </p>
       </Card>
       <Card>
-        <p className="display text-5xl text-gold">5</p>
+        <p className="display text-5xl text-ink">5</p>
         <p className="mt-1 font-mono text-xs text-ink/60">enterprise accounts</p>
         <p className="mt-4 text-sm leading-relaxed text-ink/70">
           <strong className="text-ink">Barclays, Bank of America, CVS Health, Expedia and Wipro</strong>: banks,
@@ -613,7 +613,7 @@ function Programs() {
             ))}
             {p.n > 12 && <span className="ml-1 text-xs font-bold text-ink/50">+{p.n - 12}</span>}
           </div>
-          <p className="display mt-3 text-3xl text-gold">{p.n}</p>
+          <p className="display mt-3 text-3xl text-ink">{p.n}</p>
           <p className="text-sm font-bold text-ink">{p.label}</p>
           <p className="mt-2 text-xs leading-relaxed text-ink/65">{p.text}</p>
         </Card>
@@ -628,7 +628,7 @@ function Programs() {
 
 export function CiscoWork() {
   return (
-    <section id="work" className="scroll-mt-20 border-t border-border bg-white py-20 text-ink">
+    <section id="work" className="scroll-mt-20 bg-[#f1eff4] py-20 text-ink">
       <div className="mx-auto max-w-7xl px-6">
         <p className="eyebrow text-ink/60">Proof of work · 2020 – 2026</p>
         <h2 className="display mt-3 text-5xl sm:text-6xl">My Work</h2>
@@ -636,7 +636,7 @@ export function CiscoWork() {
         {/* Company header */}
         <div className="mt-10 flex flex-wrap items-start justify-between gap-8">
           <div className="flex items-center gap-4">
-            <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-1 ring-ink/20">
+            <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
               <img src={ciscoLogo} alt="Cisco" className="w-full" />
             </span>
             <div>
@@ -663,7 +663,7 @@ export function CiscoWork() {
           Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
           the automation that made those changes faster and safer.
         </p>
-        <p className="mt-3 max-w-3xl rounded-xl border border-dashed border-ink/25 bg-secondary px-4 py-2.5 text-sm text-ink/70">
+        <p className="mt-3 max-w-3xl rounded-xl border border-dashed border-ink/25 bg-white/60 px-4 py-2.5 text-sm text-ink/70">
           Customer data can't be shared, so the screens below are <strong className="text-ink">working prototypes with
           sample data</strong> that recreate how each tool and project worked. Press ▶ to run them.
         </p>

@@ -12,7 +12,7 @@ export function Hero() {
     <section
       id="home"
       className="relative min-h-screen overflow-hidden bg-[var(--hero)]"
-      style={{ "--hero": "oklch(0.51 0.16 300)" } as React.CSSProperties}
+      style={{ "--hero": "#ffffff" } as React.CSSProperties}
     >
       {/* Portrait with its green backdrop, faded into the section colour on every side by a soft mask (no hard edges) */}
       <div
@@ -32,34 +32,34 @@ export function Hero() {
           className="size-full object-cover object-center"
         />
         {/* Light purple tint so the photo sits in the page's colour scheme without hiding the greenery */}
-        <div className="absolute inset-0 bg-[var(--hero)]/45 lg:bg-[var(--hero)]/25" />
+        <div className="absolute inset-0 bg-white/80 lg:bg-white/0" />
       </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pt-32 pb-28">
-        <p className="mb-5 inline-flex w-fit animate-rise items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-gold-foreground shadow-lift">
-          <Rocket className="size-4" />
+        <p className="mb-5 inline-flex w-fit animate-rise items-center gap-2 rounded-full border border-gold/60 px-4 py-1.5 text-sm font-semibold text-ink">
+          <Rocket className="size-4 text-gold" />
           0 → 1 Builder
         </p>
-        <p className="eyebrow animate-rise opacity-80">
+        <p className="eyebrow animate-rise text-muted-foreground">
           {profile.availability.split("×").map((part, i) => (
             <span key={i}>
-              {i > 0 && <span className="mx-1 align-middle text-xl leading-none font-bold sm:text-2xl">×</span>}
+              {i > 0 && <span className="mx-1 align-middle text-xl leading-none font-bold text-gold sm:text-2xl">×</span>}
               {part}
             </span>
           ))}
         </p>
-        <h1 className="mt-6 max-w-4xl animate-rise">
-          <span className="display block text-4xl sm:text-5xl lg:text-6xl">
+        <h1 className="mt-6 max-w-2xl animate-rise">
+          <span className="display block text-4xl sm:text-5xl lg:text-[3.4rem]">
             {profile.greeting}
           </span>
-          <span className="display text-outline mt-2 block text-4xl sm:text-5xl lg:text-6xl">
+          <span className="display mt-2 block text-4xl text-gold sm:text-5xl lg:text-[3.4rem]">
             {profile.role}
           </span>
         </h1>
         <p className="mt-8 max-w-xl animate-rise text-base leading-relaxed text-muted-foreground sm:text-lg">
           {profile.tagline.split("**").map((part, i) =>
             i % 2 ? (
-              <strong key={i} className="font-semibold text-gold">
+              <strong key={i} className="font-semibold text-ink">
                 {part}
               </strong>
             ) : (
@@ -72,7 +72,7 @@ export function Hero() {
           <Button asChild size="lg" className="rounded-full px-8">
             <a href="#projects">View My Journey</a>
           </Button>
-          <Button asChild size="lg" variant="destructive" className="rounded-full px-8">
+          <Button asChild size="lg" variant="destructive" className="rounded-full border border-gold bg-white px-8 text-ink shadow-none hover:bg-gold/10">
             <a href="#contact">
               Let's Connect <ArrowDownRight className="size-4" />
             </a>
@@ -84,8 +84,8 @@ export function Hero() {
       <div className="surface-ink absolute inset-x-0 bottom-0 flex overflow-hidden py-4">
         <div className="animate-marquee flex shrink-0 gap-10 pr-10">
           {[...marqueeWords, ...marqueeWords].map((word, i) => (
-            <span key={`${word}-${i}`} className="display text-xl whitespace-nowrap opacity-90 lowercase">
-              {word} <span className="opacity-40">/</span>
+            <span key={`${word}-${i}`} className="display text-lg font-semibold whitespace-nowrap opacity-90 lowercase">
+              {word} <span className="text-gold">/</span>
             </span>
           ))}
         </div>

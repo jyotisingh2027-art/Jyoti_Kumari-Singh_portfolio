@@ -719,10 +719,7 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                 </p>
                 <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-gold">
                   Click to view
-                  <svg viewBox="0 0 48 16" className="h-4 w-10 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">
-                    <path d="M2 9 C 12 4, 22 13, 32 7 S 42 6, 45 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M39 3 L45 8 L39 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+<ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
               </div>
             </button>

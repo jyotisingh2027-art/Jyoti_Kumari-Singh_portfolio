@@ -486,10 +486,6 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
           loading="lazy"
         />
         <h5 className="sr-only">{acc.name}</h5>
-        <span className="flex-1" />
-        {no === 1 && (
-          <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold">Latest</span>
-        )}
       </div>
       <p className="mt-4 text-lg font-bold text-ink/85 sm:text-xl">{acc.what}</p>
 

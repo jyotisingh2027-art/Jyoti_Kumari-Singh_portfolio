@@ -1232,20 +1232,61 @@ export function CiscoWork() {
           onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
         >
           <SubHead icon={Code}>Automation I built</SubHead>
+          <h5 className="-mt-2 mb-6 text-xl font-bold text-ink sm:text-2xl">
+            <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">Dino</span>
+            <span className="text-ink/50"> – </span>Config Compliance Performance Tool
+          </h5>
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <ConfigPushDemo />
             <div className="space-y-6">
-              <ToolCard
-                title="Dino"
-                steps={[
-                  { icon: FileSpreadsheet, label: "Excel dataset" },
-                  { icon: Code, label: "Django app" },
-                  { icon: FileText, label: "XML" },
-                  { icon: Network, label: "ACI REST API" },
-                ]}
-              >
-                A Django web app on a Linux server that pushes configuration to Cisco ACI, demoed to senior leadership.
-              </ToolCard>
+              <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+                <p className="display text-2xl text-ink">How Dino works</p>
+                <div className="mt-3">
+                  <Pipeline
+                    steps={[
+                      { icon: FileSpreadsheet, label: "Large Excel datasets" },
+                      { icon: Code, label: "Django on Linux" },
+                      { icon: FileText, label: "XML" },
+                      { icon: Network, label: "REST API push to ACI" },
+                    ]}
+                  />
+                </div>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/75">
+                  <li className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                      <Workflow className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="pt-1">
+                      <strong className="text-ink">Automated Cisco ACI configuration</strong> with a Django web app
+                      deployed on a Linux server.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                      <FileSpreadsheet className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="pt-1">
+                      Deploys <strong className="text-ink">large datasets from Excel</strong>: converts them to XML and
+                      pushes them to ACI through the <strong className="text-ink">REST API</strong>.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                      <Users className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="pt-1">
+                      <strong className="text-ink">Demoed to leadership</strong>, covering:
+                      <span className="mt-2 flex flex-wrap gap-1.5">
+                        {["Solution", "Use cases", "Benefits", "Applications", "Future additions"].map((t) => (
+                          <span key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                            {t}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
               <PortPanel
                 cmd="show internship impact"
                 cols=""

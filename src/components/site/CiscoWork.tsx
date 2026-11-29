@@ -23,6 +23,11 @@ import {
 } from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
+import barclaysLogo from "@/assets/clients/barclays.png";
+import cvsLogo from "@/assets/clients/cvs-health.png";
+import bofaLogo from "@/assets/clients/bank-of-america.png";
+import expediaLogo from "@/assets/clients/expedia.png";
+import wiproLogo from "@/assets/clients/wipro.png";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -30,6 +35,7 @@ import ciscoLogo from "@/assets/certs/cisco.png";
 
 type Account = {
   name: string;
+  logo: string;
   what: string;
   scope: string;
   mode: "migrate" | "upgrade";
@@ -46,6 +52,7 @@ type Account = {
 const ACCOUNTS: Account[] = [
   {
     name: "Barclays",
+    logo: barclaysLogo,
     what: "Legacy-to-Nexus data-centre migration",
     scope: "87+ devices · Slough Data Center",
     mode: "migrate",
@@ -64,6 +71,7 @@ const ACCOUNTS: Account[] = [
   },
   {
     name: "CVS Health",
+    logo: cvsLogo,
     what: "ACI fabric upgrade & VLAN migration",
     scope: "Plan · design · implement",
     mode: "upgrade",
@@ -82,6 +90,7 @@ const ACCOUNTS: Account[] = [
   },
   {
     name: "Bank of America",
+    logo: bofaLogo,
     what: "Switch migration, hardware refresh & decommission",
     scope: "100+ switches · 50+ changes · 4 sites",
     mode: "migrate",
@@ -100,6 +109,7 @@ const ACCOUNTS: Account[] = [
   },
   {
     name: "Expedia",
+    logo: expediaLogo,
     what: "ACI fabric upgrade with REST API automation",
     scope: "Upgrade + programmability",
     mode: "upgrade",
@@ -117,6 +127,7 @@ const ACCOUNTS: Account[] = [
   },
   {
     name: "Wipro",
+    logo: wiproLogo,
     what: "Standalone ACI fabric upgrade",
     scope: "4.2(3j) → 4.2(7f)",
     mode: "upgrade",
@@ -465,7 +476,10 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
         <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
           {String(no).padStart(2, "0")}
         </span>
-        <div className="min-w-0 flex-1">
+        <span className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl bg-white px-3 py-2 ring-2 ring-ink/10 sm:h-20 sm:w-48">
+          <img src={acc.logo} alt={`${acc.name} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
+        </span>
+        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
           <h5 className="display text-3xl leading-none text-ink sm:text-4xl">{acc.name}</h5>
           <p className="mt-1 text-base font-bold text-ink/80 sm:text-lg">{acc.what}</p>
         </div>

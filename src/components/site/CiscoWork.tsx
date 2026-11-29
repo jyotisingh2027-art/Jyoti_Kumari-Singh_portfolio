@@ -33,6 +33,21 @@ import wiproLogo from "@/assets/clients/wipro.png";
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
 
+type Viz =
+  | "rack"
+  | "dc"
+  | "lab"
+  | "fabric"
+  | "vlan"
+  | "tickets"
+  | "sites"
+  | "clock"
+  | "api"
+  | "kanban"
+  | "upgrade"
+  | "checklist"
+  | "stamp";
+
 type Account = {
   name: string;
   logo: string;
@@ -46,7 +61,7 @@ type Account = {
   steps: string[];
   points: string[];
   icons: LucideIcon[];
-  stats: { v: string; l: string }[];
+  stats: { v: string; l: string; viz: Viz; n?: number }[];
   tech: string[];
 };
 
@@ -67,7 +82,7 @@ const ACCOUNTS: Account[] = [
       "Planned and executed the changes in **Jira and Confluence**, with end-to-end deliverables from requirements to implementation.",
     ],
     icons: [ClipboardList, FlaskConical, Workflow],
-    stats: [{ v: "87+", l: "devices migrated" }, { v: "1", l: "data centre" }, { v: "GNS3", l: "Lab tested scenarios" }],
+    stats: [{ v: "87+", l: "devices migrated", viz: "rack", n: 87 }, { v: "1", l: "data centre", viz: "dc" }, { v: "GNS3", l: "Lab tested scenarios", viz: "lab" }],
     tech: ["Nexus", "Data-centre migration", "Failover testing", "Jira", "Confluence"],
   },
   {
@@ -86,7 +101,7 @@ const ACCOUNTS: Account[] = [
       "Supported the customer team on **network and automation questions**.",
     ],
     icons: [Layers, FlaskConical, Users],
-    stats: [{ v: "ACI", l: "fabric upgraded" }, { v: "VLAN", l: "migration delivered" }, { v: "Lab", l: "mirrors production" }],
+    stats: [{ v: "ACI", l: "fabric upgraded", viz: "fabric" }, { v: "VLAN", l: "migration delivered", viz: "vlan" }, { v: "Lab", l: "mirrors production", viz: "lab" }],
     tech: ["Cisco ACI", "VLAN migration", "Lab modelling"],
   },
   {
@@ -106,7 +121,7 @@ const ACCOUNTS: Account[] = [
       "In an **Agile/Scrum** team, tested data-centre automation services (pre/post validation, playbook executor, software staging) in UAT, **saving test engineers 300+ man-hours**.",
     ],
     icons: [Wrench, FileText, ShieldCheck],
-    stats: [{ v: "100+", l: "switches" }, { v: "50+", l: "changes" }, { v: "4", l: "sites" }, { v: "300+", l: "hours saved" }],
+    stats: [{ v: "100+", l: "switches", viz: "rack", n: 100 }, { v: "50+", l: "changes", viz: "tickets" }, { v: "4", l: "sites", viz: "sites", n: 4 }, { v: "300+", l: "hours saved", viz: "clock" }],
     tech: ["Nexus", "Catalyst", "Arista", "Scrum", "UAT"],
   },
   {
@@ -124,7 +139,7 @@ const ACCOUNTS: Account[] = [
       "Enabled **REST API automation for ACI programmability**, working with the customer's engineers and tracking work on a **Kanban** board.",
     ],
     icons: [Layers, Code],
-    stats: [{ v: "ACI", l: "fabric upgraded" }, { v: "REST", l: "API automation" }, { v: "Kanban", l: "delivery" }],
+    stats: [{ v: "ACI", l: "fabric upgraded", viz: "fabric" }, { v: "REST", l: "API automation", viz: "api" }, { v: "Kanban", l: "delivery", viz: "kanban" }],
     tech: ["Cisco ACI", "REST API", "Kanban"],
   },
   {
@@ -143,7 +158,7 @@ const ACCOUNTS: Account[] = [
       "Wrote the step-by-step **Method of Procedure (MOP)** and **Network Ready for Use (NRFU)** plan, and ran **pre-upgrade failover testing**.",
     ],
     icons: [Layers, FileText],
-    stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)" }, { v: "MOP", l: "written" }, { v: "NRFU", l: "signed off" }],
+    stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)", viz: "upgrade" }, { v: "MOP", l: "written", viz: "checklist" }, { v: "NRFU", l: "signed off", viz: "stamp" }],
     tech: ["Cisco ACI", "MOP", "NRFU", "Release management"],
   }
 ];
@@ -458,6 +473,260 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   );
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Stat visuals                                                         */
+/* ------------------------------------------------------------------ */
+
+const INK = "var(--ink)";
+const GOLD = "var(--gold)";
+const PURPLE = "var(--chart-1)";
+const MUTED = "rgba(30,16,60,.14)";
+
+function StatViz({ kind, n = 0, go }: { kind: Viz; n?: number; go: boolean }) {
+  const units = kind === "rack" ? Math.ceil(n / 10) : 0;
+  const max = { rack: units, sites: n, tickets: 5, checklist: 4, clock: 12 }[kind as string] ?? 6;
+  const k = useStepper(max, kind === "clock" ? 90 : 220, go, 0);
+  const t = "transition-all duration-500";
+
+  switch (kind) {
+    case "rack": {
+      // two cabinets of 1U blades; each blade = 10 devices
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label={`${n}+ devices, one blade per ten`}>
+          {[0, 1].map((c) => (
+            <g key={c} transform={`translate(${c * 40 + 2},1)`}>
+              <rect width="36" height="54" rx="3" fill="white" stroke={INK} strokeWidth="1.5" />
+              {[0, 1, 2, 3, 4].map((r) => {
+                const i = c * 5 + r;
+                if (i >= units) return null;
+                const on = k > i;
+                return (
+                  <g key={r} transform={`translate(3,${3 + r * 10})`}>
+                    <rect width="30" height="8" rx="1.5" fill={on ? INK : MUTED} className={t} />
+                    {[0, 1, 2].map((d) => (
+                      <circle key={d} cx={22 + d * 3} cy="4" r="1" fill={on ? GOLD : "white"} className={t} />
+                    ))}
+                  </g>
+                );
+              })}
+            </g>
+          ))}
+          <text x="84" y="22" fontSize="8.5" fill={INK} opacity=".6" fontFamily="monospace">1 blade</text>
+          <text x="84" y="31" fontSize="8.5" fill={INK} opacity=".6" fontFamily="monospace">= 10</text>
+        </svg>
+      );
+    }
+    case "dc":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="One data centre">
+          <path d="M4 20 L32 6 L60 20 V54 H4 Z" fill="white" stroke={INK} strokeWidth="1.5" />
+          {[0, 1, 2].map((r) => (
+            <g key={r} transform={`translate(${10 + r * 15},24)`}>
+              <rect width="11" height="28" rx="1.5" fill={INK} />
+              {[0, 1, 2, 3].map((d) => (
+                <circle key={d} cx="5.5" cy={5 + d * 6} r="1.2" fill={go ? GOLD : "white"} className={t} style={{ transitionDelay: `${(r * 4 + d) * 60}ms` }} />
+              ))}
+            </g>
+          ))}
+          <path d="M66 32 H112" stroke={GOLD} strokeWidth="2.5" strokeDasharray="4 3" className={go ? "animate-pulse" : ""} />
+          <circle cx="112" cy="32" r="3" fill={PURPLE} />
+        </svg>
+      );
+    case "lab": {
+      const nodes = [
+        [20, 16],
+        [60, 10],
+        [100, 18],
+        [40, 44],
+        [82, 44],
+      ];
+      const links = [[0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [3, 4]];
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Lab topology">
+          <rect x="1" y="1" width="118" height="54" rx="4" fill="white" stroke={INK} strokeDasharray="3 3" opacity=".5" />
+          {links.map(([a, b], i) => (
+            <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={k > i % 6 ? GOLD : MUTED} strokeWidth="2" className={t} />
+          ))}
+          {nodes.map(([x, y], i) => (
+            <rect key={i} x={x - 7} y={y - 5} width="14" height="10" rx="2" fill={INK} />
+          ))}
+        </svg>
+      );
+    }
+    case "fabric":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Spine-leaf fabric">
+          {[38, 82].map((sx, i) =>
+            [12, 42, 72, 102].map((lx, j) => (
+              <line key={`${i}${j}`} x1={sx} y1="12" x2={lx} y2="44" stroke={k > j + i ? PURPLE : MUTED} strokeWidth="1.8" className={t} />
+            )),
+          )}
+          {[38, 82].map((x) => (
+            <rect key={x} x={x - 12} y="4" width="24" height="12" rx="3" fill={GOLD} stroke={INK} strokeWidth="1.5" />
+          ))}
+          {[12, 42, 72, 102].map((x) => (
+            <rect key={x} x={x - 10} y="40" width="20" height="12" rx="3" fill="white" stroke={INK} strokeWidth="1.5" />
+          ))}
+        </svg>
+      );
+    case "vlan": {
+      const cols = [PURPLE, GOLD, INK, "#22c55e"];
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="VLANs moved to new lanes">
+          {cols.map((c, i) => (
+            <g key={i}>
+              <rect x="2" y={4 + i * 13} width="116" height="9" rx="4.5" fill={MUTED} />
+              <rect x="2" y={4 + i * 13} width="22" height="9" rx="4.5" fill={c} />
+              <text x="7" y={11 + i * 13} fontSize="6.5" fontWeight="700" fill={i === 1 ? INK : "white"} fontFamily="monospace">
+                {(i + 1) * 10}
+              </text>
+              <circle cx={go ? 108 : 34} cy={8.5 + i * 13} r="3.5" fill={c} stroke={INK} strokeWidth="1" style={{ transition: `cx 1.2s ${i * 150}ms ease-out` }} />
+            </g>
+          ))}
+        </svg>
+      );
+    }
+    case "tickets":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Change tickets closed">
+          {[0, 1, 2, 3, 4].map((i) => {
+            const on = k > i;
+            return (
+              <g key={i} transform={`translate(${4 + i * 17},${4 + (i % 2) * 4})`}>
+                <rect width="24" height="40" rx="3" fill="white" stroke={INK} strokeWidth="1.5" />
+                <rect x="4" y="6" width="16" height="2.5" rx="1" fill={MUTED} />
+                <rect x="4" y="12" width="11" height="2.5" rx="1" fill={MUTED} />
+                <circle cx="12" cy="29" r="6" fill={on ? GOLD : MUTED} stroke={INK} strokeWidth="1" className={t} />
+                {on && <path d="M9 29 l2.2 2.3 L15.5 27" fill="none" stroke={INK} strokeWidth="1.6" />}
+              </g>
+            );
+          })}
+          <text x="96" y="52" fontSize="8.5" fill={INK} opacity=".6" fontFamily="monospace">×10</text>
+        </svg>
+      );
+    case "sites": {
+      const xs = Array.from({ length: n }, (_, i) => 14 + (i * 92) / Math.max(1, n - 1));
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label={`${n} sites connected`}>
+          <line x1={xs[0]} y1="44" x2={xs[xs.length - 1]} y2="44" stroke={MUTED} strokeWidth="2" />
+          <line x1={xs[0]} y1="44" x2={xs[Math.max(0, Math.min(k, n) - 1)] ?? xs[0]} y2="44" stroke={GOLD} strokeWidth="2.5" className={t} />
+          {xs.map((x, i) => (
+            <g key={i} transform={`translate(${x - 10},6)`}>
+              <rect width="20" height="30" rx="2" fill={k > i ? INK : "white"} stroke={INK} strokeWidth="1.5" className={t} />
+              {[0, 1, 2].map((r) => (
+                <rect key={r} x="5" y={5 + r * 8} width="10" height="3" rx="1" fill={k > i ? GOLD : MUTED} className={t} />
+              ))}
+              <circle cx="10" cy="38" r="3" fill={k > i ? GOLD : MUTED} stroke={INK} strokeWidth="1" />
+            </g>
+          ))}
+        </svg>
+      );
+    }
+    case "clock": {
+      const r = 22;
+      const c = 2 * Math.PI * r;
+      const frac = Math.min(1, k / 12);
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Hours saved">
+          <circle cx="28" cy="28" r={r} fill="white" stroke={MUTED} strokeWidth="6" />
+          <circle
+            cx="28"
+            cy="28"
+            r={r}
+            fill="none"
+            stroke={GOLD}
+            strokeWidth="6"
+            strokeDasharray={`${c * frac} ${c}`}
+            transform="rotate(-90 28 28)"
+            className={t}
+          />
+          <line x1="28" y1="28" x2={28 + 14 * Math.sin(frac * 2 * Math.PI)} y2={28 - 14 * Math.cos(frac * 2 * Math.PI)} stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="28" cy="28" r="2.5" fill={INK} />
+          {[0, 1, 2].map((i) => (
+            <g key={i} transform={`translate(${62 + i * 18},10)`} opacity={frac > (i + 1) / 3.2 ? 1 : 0.2} className={t}>
+              <path d="M0 0 H12 L6 8 L12 16 H0 L6 8 Z" fill={GOLD} stroke={INK} strokeWidth="1.2" />
+              <text x="6" y="32" fontSize="7" textAnchor="middle" fill={INK} fontFamily="monospace">100h</text>
+            </g>
+          ))}
+        </svg>
+      );
+    }
+    case "api":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="REST API calls to the fabric">
+          <rect x="2" y="12" width="34" height="32" rx="4" fill={INK} />
+          <text x="19" y="33" fontSize="12" fontWeight="700" textAnchor="middle" fill={GOLD} fontFamily="monospace">{"{ }"}</text>
+          <path d="M40 28 H80" stroke={MUTED} strokeWidth="2" />
+          <circle cx={go ? 78 : 42} cy="28" r="3.5" fill={GOLD} stroke={INK} strokeWidth="1" style={{ transition: "cx 1s ease-in-out" }} />
+          <text x="60" y="20" fontSize="6.5" textAnchor="middle" fill={INK} opacity=".6" fontFamily="monospace">POST</text>
+          <rect x="84" y="10" width="34" height="36" rx="4" fill="white" stroke={INK} strokeWidth="1.5" />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x="89" y={15 + i * 10} width="24" height="6" rx="1.5" fill={go ? PURPLE : MUTED} className={t} style={{ transitionDelay: `${600 + i * 150}ms` }} />
+          ))}
+        </svg>
+      );
+    case "kanban":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Kanban board">
+          {["To do", "Doing", "Done"].map((h, i) => (
+            <g key={h} transform={`translate(${2 + i * 40},2)`}>
+              <rect width="36" height="52" rx="3" fill="white" stroke={INK} strokeWidth="1.2" />
+              <text x="18" y="9" fontSize="6" textAnchor="middle" fill={INK} opacity=".6" fontFamily="monospace">{h}</text>
+            </g>
+          ))}
+          {[0, 1, 2].map((j) => {
+            const col = Math.min(2, Math.max(0, k - j));
+            return <rect key={j} x={6 + col * 40} y={14 + j * 12} width="28" height="9" rx="2" fill={col === 2 ? GOLD : col === 1 ? PURPLE : MUTED} stroke={INK} strokeWidth="1" style={{ transition: "x .5s, fill .5s" }} />;
+          })}
+        </svg>
+      );
+    case "upgrade":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Version upgrade">
+          <rect x="2" y="18" width="44" height="20" rx="10" fill="white" stroke={INK} strokeWidth="1.5" />
+          <text x="24" y="31" fontSize="8" textAnchor="middle" fill={INK} opacity=".6" fontFamily="monospace">4.2(3j)</text>
+          <path d="M50 28 H68" stroke={INK} strokeWidth="2" />
+          <path d="M65 23 L71 28 L65 33" fill="none" stroke={INK} strokeWidth="2" />
+          <rect x="74" y="18" width="44" height="20" rx="10" fill={go ? GOLD : "white"} stroke={INK} strokeWidth="1.5" className={t} style={{ transitionDelay: "400ms" }} />
+          <text x="96" y="31" fontSize="8" fontWeight="700" textAnchor="middle" fill={INK} fontFamily="monospace">4.2(7f)</text>
+        </svg>
+      );
+    case "checklist":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Method of procedure steps">
+          <rect x="2" y="1" width="70" height="54" rx="3" fill="white" stroke={INK} strokeWidth="1.5" />
+          {[0, 1, 2, 3].map((i) => {
+            const on = k > i;
+            return (
+              <g key={i} transform={`translate(8,${7 + i * 12})`}>
+                <rect width="8" height="8" rx="1.5" fill={on ? GOLD : "white"} stroke={INK} strokeWidth="1.2" className={t} />
+                {on && <path d="M1.8 4 l1.8 2 L6.5 2" fill="none" stroke={INK} strokeWidth="1.4" />}
+                <rect x="13" y="2.5" width={[40, 32, 44, 28][i]} height="3" rx="1.5" fill={MUTED} />
+              </g>
+            );
+          })}
+          <text x="80" y="30" fontSize="8.5" fill={INK} opacity=".6" fontFamily="monospace">step</text>
+          <text x="80" y="39" fontSize="8.5" fill={INK} opacity=".6" fontFamily="monospace">by step</text>
+        </svg>
+      );
+    case "stamp":
+      return (
+        <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Network ready for use, signed off">
+          <rect x="2" y="1" width="56" height="54" rx="3" fill="white" stroke={INK} strokeWidth="1.5" />
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x="8" y={9 + i * 9} width={[40, 30, 36, 22][i]} height="3" rx="1.5" fill={MUTED} />
+          ))}
+          <g transform="translate(78,28) rotate(-12)" opacity={go ? 1 : 0} style={{ transition: "opacity .4s .3s, transform .4s" }}>
+            <circle r="20" fill="none" stroke={PURPLE} strokeWidth="2.5" />
+            <circle r="15" fill="none" stroke={PURPLE} strokeWidth="1" />
+            <text y="2.5" fontSize="8" fontWeight="800" textAnchor="middle" fill={PURPLE} fontFamily="monospace">READY</text>
+          </g>
+        </svg>
+      );
+  }
+}
+
 const slug = (n: string) => n.toLowerCase().replace(/\s+/g, "-");
 
 function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
@@ -491,8 +760,9 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {acc.stats.map((st) => (
-          <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 py-3">
-            <p className="display text-2xl leading-none text-ink sm:text-3xl">{st.v}</p>
+          <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 pt-3 pb-3">
+            <StatViz kind={st.viz} n={st.n} go={seen} />
+            <p className={`mt-2 text-2xl leading-none text-ink sm:text-3xl ${/\d\./.test(st.v) ? "font-mono font-bold" : "display"}`}>{st.v}</p>
             <p className="mt-1 text-xs font-semibold capitalize text-ink/60">{st.l}</p>
           </li>
         ))}

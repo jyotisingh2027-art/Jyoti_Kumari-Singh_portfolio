@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
 
@@ -542,14 +543,6 @@ function ImpactCards() {
         </p>
       </Card>
       <Card>
-        <p className="display text-5xl text-ink">−80%</p>
-        <BeforeAfter after={20} />
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">Manual deployment effort</strong>: provisioning went from 2–3 hours to under 40
-          minutes with my internship tool.
-        </p>
-      </Card>
-      <Card>
         <div className="grid grid-cols-10 gap-1.5">
           {Array.from({ length: 30 }, (_, i) => (
             <span key={i} className={`aspect-square rounded-full ${i === 29 ? "bg-gold ring-1 ring-ink/30" : "bg-ink"}`} />
@@ -626,7 +619,48 @@ function Programs() {
 /* Section                                                              */
 /* ------------------------------------------------------------------ */
 
+/** One role at the company: title and dates on the right, a chevron to expand or hide its work. */
+function Role({
+  title,
+  dates,
+  type,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string;
+  dates: string;
+  type: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="border-t border-ink/15">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="group flex w-full items-center justify-end gap-4 py-6 text-right sm:gap-6"
+      >
+        <span>
+          <span className="display block text-2xl sm:text-4xl">{title}</span>
+          <span className="mt-1 block text-sm text-ink/60">
+            {dates} · {type}
+          </span>
+        </span>
+        <ChevronDown
+          className={`size-6 shrink-0 transition-transform duration-300 group-hover:text-ink ${open ? "rotate-180" : ""} text-ink/70`}
+          aria-hidden="true"
+        />
+      </button>
+      {open && <div className="pb-12">{children}</div>}
+    </div>
+  );
+}
+
 export function CiscoWork() {
+  const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: false });
   return (
     <section id="work" className="scroll-mt-20 bg-[#f1eff4] py-20 text-ink">
       <div className="mx-auto max-w-7xl px-6">
@@ -634,80 +668,90 @@ export function CiscoWork() {
         <h2 className="display mt-3 text-5xl sm:text-6xl">My Work</h2>
 
         {/* Company header */}
-        <div className="mt-10 flex flex-wrap items-start justify-between gap-8">
-          <div className="flex items-center gap-4">
-            <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
-              <img src={ciscoLogo} alt="Cisco" className="w-full" />
-            </span>
-            <div>
-              <h3 className="display text-4xl sm:text-5xl">
-                <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
-              </h3>
-              <p className="mt-3 text-sm">
-                <strong>Full time</strong> <span className="text-ink/60">· Bengaluru (India)</span>
-              </p>
-            </div>
-          </div>
-          <div className="space-y-4 sm:text-right">
-            <div>
-              <p className="display text-2xl sm:text-3xl">Consulting Engineer</p>
-              <p className="text-sm text-ink/60">Aug 2020 – Jun 2026</p>
-            </div>
-            <div>
-              <p className="display text-xl opacity-80 sm:text-2xl">CX Consulting Engineer Intern</p>
-              <p className="text-sm text-ink/60">Jan 2020 – Jun 2020</p>
-            </div>
+        <div className="mt-10 flex items-center gap-4">
+          <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
+            <img src={ciscoLogo} alt="Cisco" className="w-full" />
+          </span>
+          <div>
+            <h3 className="display text-4xl sm:text-5xl">
+              <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
+            </h3>
+            <p className="mt-3 text-sm">
+              <strong>Bengaluru (India)</strong> <span className="text-ink/60">· Jan 2020 – Jun 2026</span>
+            </p>
           </div>
         </div>
         <p className="mt-8 max-w-3xl text-lg leading-relaxed sm:text-xl">
           Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
           the automation that made those changes faster and safer.
         </p>
-        <p className="mt-3 max-w-3xl rounded-xl border border-dashed border-ink/25 bg-white/60 px-4 py-2.5 text-sm text-ink/70">
+        <p className="mt-3 mb-10 max-w-3xl rounded-xl border border-dashed border-ink/25 bg-white/60 px-4 py-2.5 text-sm text-ink/70">
           Customer data can't be shared, so the screens below are <strong className="text-ink">working prototypes with
           sample data</strong> that recreate how each tool and project worked. Press ▶ to run them.
         </p>
 
-        {/* Automation */}
-        <h3 className="eyebrow mt-14 text-ink/70">01 · Automation I built</h3>
-        <div className="mt-5 grid gap-8 lg:grid-cols-2">
-          <div>
-            <ConfigPushDemo />
-            <p className="mt-3 text-sm leading-relaxed text-ink/70">
-              <strong className="text-ink">Internship · Configuration Compliance Performance Tool.</strong> A Django web app
-              on a Linux server that turns Excel datasets into XML and pushes them to Cisco ACI over the REST API.{" "}
-              <strong className="text-ink">~80% less manual effort</strong>, provisioning from 2–3 hours to under 40 minutes,
-              demoed to senior leadership.
-            </p>
-          </div>
-          <div>
+        <Role
+          title="Consulting Engineer"
+          dates="Aug 2020 – Jun 2026"
+          type="Full time"
+          open={open.ce}
+          onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
+        >
+          <h4 className="eyebrow text-ink/70">01 · Automation I built</h4>
+          <div className="mt-5 max-w-3xl">
             <ComplianceDemo />
             <p className="mt-3 text-sm leading-relaxed text-ink/70">
-              <strong className="text-ink">Full time · migration compliance validation.</strong> Automated pre- and
-              post-migration checks for 100+ consulting engineers, cutting{" "}
-              <strong className="text-ink">validation time by 56%</strong>. Also built CAFÉ, a Python tool that exports
-              device data to Excel for ACI Day-2 audits, health checks and change management.
+              <strong className="text-ink">Migration compliance validation.</strong> Automated pre- and post-migration
+              checks for 100+ consulting engineers, cutting <strong className="text-ink">validation time by 56%</strong>.
+              Also built CAFÉ, a Python tool that exports device data to Excel for ACI Day-2 audits, health checks and
+              change management.
             </p>
           </div>
-        </div>
 
-        {/* Accounts */}
-        <h3 className="eyebrow mt-16 text-ink/70">02 · Networks I delivered</h3>
-        <div className="mt-5">
-          <AccountExplorer />
-        </div>
+          <h4 className="eyebrow mt-14 text-ink/70">02 · Networks I delivered</h4>
+          <div className="mt-5">
+            <AccountExplorer />
+          </div>
 
-        {/* Impact */}
-        <h3 className="eyebrow mt-16 text-ink/70">03 · Impact in numbers</h3>
-        <div className="mt-5">
-          <ImpactCards />
-        </div>
+          <h4 className="eyebrow mt-14 text-ink/70">03 · Impact in numbers</h4>
+          <div className="mt-5">
+            <ImpactCards />
+          </div>
 
-        {/* People */}
-        <h3 className="eyebrow mt-16 text-ink/70">04 · Growing the team</h3>
-        <div className="mt-5">
-          <Programs />
-        </div>
+          <h4 className="eyebrow mt-14 text-ink/70">04 · Growing the team</h4>
+          <div className="mt-5">
+            <Programs />
+          </div>
+        </Role>
+
+        <Role
+          title="CX Consulting Engineer Intern"
+          dates="Jan 2020 – Jun 2020"
+          type="Internship"
+          open={open.intern}
+          onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
+        >
+          <h4 className="eyebrow text-ink/70">Automation I built</h4>
+          <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div>
+              <ConfigPushDemo />
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                <strong className="text-ink">Configuration Compliance Performance Tool.</strong> A Django web app on a
+                Linux server that turns Excel datasets into XML and pushes them to Cisco ACI over the REST API, demoed to
+                senior leadership.
+              </p>
+            </div>
+            <Card>
+              <p className="display text-5xl text-ink">−80%</p>
+              <BeforeAfter after={20} />
+              <p className="mt-4 text-sm leading-relaxed text-ink/70">
+                <strong className="text-ink">Manual deployment effort</strong>: provisioning went from 2–3 hours to under 40
+                minutes with my internship tool.
+              </p>
+            </Card>
+          </div>
+        </Role>
+        <div className="border-t border-ink/15" />
       </div>
     </section>
   );

@@ -506,79 +506,92 @@ function ProjectWork() {
 /* Impact cards                                                         */
 /* ------------------------------------------------------------------ */
 
-function Card({ children }: { children: ReactNode }) {
-  return <div className="rounded-3xl bg-white p-6 shadow-lift">{children}</div>;
+const PORTS: Port[] = [
+  { port: "Gi1/0/1", value: 56, pre: "−", suf: "%", unit: "validation time", what: "Automated pre/post migration compliance checks used by 100+ Cisco consulting engineers." },
+  { port: "Gi1/0/2", value: 300, pre: "", suf: "+", unit: "man-hours saved", what: "For Bank of America test engineers, by validating services and tightening QA." },
+  { port: "Gi1/0/3", value: 100, pre: "", suf: "+", unit: "switches moved", what: "Plus 50+ changes across 4 sites: migrated, refreshed or decommissioned at Bank of America." },
+  { port: "Gi1/0/4", value: 87, pre: "", suf: "+", unit: "devices → Nexus", what: "Barclays legacy-to-Nexus move, de-risked with lab simulations and failover tests." },
+  { port: "Gi1/0/5", value: 5, pre: "", suf: "", unit: "enterprise accounts", what: "Banking, healthcare and tech: Barclays, Bank of America, CVS Health, Expedia, Wipro." },
+];
+
+function CountUp({ to, go }: { to: number; go: boolean }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!go) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1100);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [go, to]);
+  return <>{v}</>;
 }
 
-function BeforeAfter({ after }: { after: number }) {
+function PortIcon({ up }: { up: boolean }) {
   return (
-    <div className="mt-3 space-y-2 text-xs text-ink/60">
-      <div className="flex items-center gap-3">
-        <span className="w-10">before</span>
-        <span className="h-3 flex-1 rounded-full bg-ink" />
+    <svg viewBox="0 0 44 34" className="h-9 w-12" aria-hidden="true">
+      <path d="M2 4h40v24H30v4H14v-4H2z" fill="#0d0a1a" stroke="rgba(255,255,255,.25)" strokeWidth="1.5" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect key={i} x={8 + i * 3.8} y="8" width="2" height="6" rx=".5" fill={up ? "#f5d742" : "rgba(255,255,255,.2)"} style={{ transition: "fill .4s" }} />
+      ))}
+    </svg>
+  );
+}
+
+type Port = { port: string; value: number; pre: string; suf: string; unit: string; what: string };
+
+function PortPanel({ ports, cmd, cols }: { ports: Port[]; cmd: string; cols: string }) {
+  const [seen, ref] = useInView<HTMLDivElement>();
+  const [lit, setLit] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    const ids = ports.map((_, i) => window.setTimeout(() => setLit(i + 1), 250 + i * 280));
+    return () => ids.forEach(clearTimeout);
+  }, [seen]);
+
+  return (
+    <div ref={ref} className="overflow-hidden rounded-2xl bg-ink text-white shadow-[0_18px_40px_-20px_rgba(20,14,40,.6)]">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
+        <p className="font-mono text-xs text-white/60">
+          jyoti-cx-01# <span className="text-white">{cmd}</span>
+        </p>
+        <p className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/50">
+          {lit}/{ports.length} ports up
+        </p>
       </div>
-      <div className="flex items-center gap-3">
-        <span className="w-10">after</span>
-        <span className="h-3 flex-1 rounded-full bg-ink/10">
-          <span className="block h-3 rounded-full bg-ink" style={{ width: `${after}%` }} />
-        </span>
-      </div>
+      <ol className={`grid divide-white/10 sm:divide-x ${cols}`}>
+        {ports.map((p, i) => {
+          const up = lit > i;
+          return (
+            <li key={p.port} className="border-b border-white/10 p-5 last:border-b-0 lg:border-b-0">
+              <div className="flex items-center justify-between">
+                <PortIcon up={up} />
+                <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
+                  <span className={`size-2 rounded-full transition-colors duration-300 ${up ? "bg-[#4ade80] shadow-[0_0_8px_#4ade80]" : "bg-white/20"}`} />
+                  {up ? "up" : "down"}
+                </span>
+              </div>
+              <p className="mt-1 font-mono text-[10px] text-white/40">{p.port}</p>
+              <p className="display mt-3 text-5xl text-gold">
+                {p.pre}
+                <CountUp to={p.value} go={up} />
+                {p.suf}
+              </p>
+              <p className="mt-1 text-sm font-bold">{p.unit}</p>
+              <p className="mt-2 text-xs leading-relaxed text-white/65">{p.what}</p>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
 
-function ImpactCards() {
-  return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <Card>
-        <p className="display text-5xl text-ink">−56%</p>
-        <BeforeAfter after={44} />
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">Migration validation time</strong>, after I automated compliance validation for
-          100+ Cisco consulting engineers.
-        </p>
-      </Card>
-      <Card>
-        <div className="grid grid-cols-10 gap-1.5">
-          {Array.from({ length: 30 }, (_, i) => (
-            <span key={i} className={`aspect-square rounded-full ${i === 29 ? "bg-gold ring-1 ring-ink/30" : "bg-ink"}`} />
-          ))}
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">300+ man-hours saved</strong> for Bank of America test engineers by validating
-          services and tightening QA. Each dot is ten hours.
-        </p>
-      </Card>
-      <Card>
-        <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]">
-          {Array.from({ length: 100 }, (_, i) => (
-            <span key={i} className="aspect-square rounded-[2px] bg-ink" />
-          ))}
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">100+ switches, 50+ changes, 4 sites</strong> migrated, refreshed or
-          decommissioned at Bank of America.
-        </p>
-      </Card>
-      <Card>
-        <p className="display text-5xl text-ink">87+</p>
-        <p className="mt-1 font-mono text-xs text-ink/60">devices · legacy → Nexus</p>
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">Networking devices transformed for Barclays</strong>, de-risked with lab
-          simulations and failover tests before every production change.
-        </p>
-      </Card>
-      <Card>
-        <p className="display text-5xl text-ink">5</p>
-        <p className="mt-1 font-mono text-xs text-ink/60">enterprise accounts</p>
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">
-          <strong className="text-ink">Barclays, Bank of America, CVS Health, Expedia and Wipro</strong>: banks,
-          healthcare and tech, across migration, upgrade and automation work.
-        </p>
-      </Card>
-    </div>
-  );
-}
+const ImpactCards = () => <PortPanel ports={PORTS} cmd="show impact summary" cols="sm:grid-cols-2 lg:grid-cols-5" />;
 
 /* ------------------------------------------------------------------ */
 /* People & programs                                                    */
@@ -592,23 +605,8 @@ const PROGRAMS = [
 ];
 
 function Programs() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {PROGRAMS.map((p) => (
-        <Card key={p.label}>
-          <div className="flex flex-wrap gap-1">
-            {Array.from({ length: Math.min(p.n, 12) }, (_, i) => (
-              <span key={i} className="block h-4 w-3 rounded-t-full bg-ink" />
-            ))}
-            {p.n > 12 && <span className="ml-1 text-xs font-bold text-ink/50">+{p.n - 12}</span>}
-          </div>
-          <p className="display mt-3 text-3xl text-ink">{p.n}</p>
-          <p className="text-sm font-bold text-ink">{p.label}</p>
-          <p className="mt-2 text-xs leading-relaxed text-ink/65">{p.text}</p>
-        </Card>
-      ))}
-    </div>
-  );
+  const ports: Port[] = PROGRAMS.map((p, i) => ({ port: `Te1/1/${i + 1}`, value: p.n, pre: "", suf: "", unit: p.label, what: p.text }));
+  return <PortPanel ports={ports} cmd="show team neighbors" cols="sm:grid-cols-2 lg:grid-cols-4" />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -738,14 +736,11 @@ export function CiscoWork() {
                 senior leadership.
               </p>
             </div>
-            <Card>
-              <p className="display text-5xl text-ink">−80%</p>
-              <BeforeAfter after={20} />
-              <p className="mt-4 text-sm leading-relaxed text-ink/70">
-                <strong className="text-ink">Manual deployment effort</strong>: provisioning went from 2–3 hours to under 40
-                minutes with my internship tool.
-              </p>
-            </Card>
+            <PortPanel
+              cmd="show internship impact"
+              cols=""
+              ports={[{ port: "Gi0/0/1", value: 80, pre: "−", suf: "%", unit: "manual deployment effort", what: "Provisioning went from 2–3 hours to under 40 minutes with my internship tool." }]}
+            />
           </div>
         </Role>
         <div className="border-t border-ink/15" />

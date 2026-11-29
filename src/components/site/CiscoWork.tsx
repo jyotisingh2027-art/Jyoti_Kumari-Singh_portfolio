@@ -1180,7 +1180,7 @@ export function CiscoWork() {
           <ProjectWork />
 
           <div className="mt-16">
-            <SubHead icon={Code} note="Built to make every change faster and safer">
+            <SubHead icon={Code}>
               Automation tools I built
             </SubHead>
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">

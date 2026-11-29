@@ -18,10 +18,6 @@ export function About() {
               className="aspect-[4/5] w-full rounded-2xl object-cover"
             />
           </div>
-          <div className="surface-paper absolute -right-4 -bottom-6 rotate-3 rounded-2xl px-5 py-3 shadow-lift">
-            <p className="eyebrow">Based in</p>
-            <p className="font-display text-lg font-bold">{profile.location}</p>
-          </div>
         </div>
 
         <div>

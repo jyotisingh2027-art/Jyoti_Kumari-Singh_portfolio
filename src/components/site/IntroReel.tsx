@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { profile, heroVideoSrc } from "@/content/portfolio";
+import reelPoster from "@/assets/jyoti-portfolio-video-poster.jpg";
 
 /**
  * Full-screen showreel that sits between the preloader and the hero.
@@ -39,6 +40,7 @@ export function IntroReel() {
         ref={videoRef}
         className="size-full object-cover"
         src={heroVideoSrc}
+        poster={reelPoster}
         playsInline
         preload="auto"
         onEnded={() => {

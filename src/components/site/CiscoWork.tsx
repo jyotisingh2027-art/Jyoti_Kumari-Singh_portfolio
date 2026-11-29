@@ -36,6 +36,7 @@ import wiproLogo from "@/assets/clients/wipro.png";
 type Account = {
   name: string;
   logo: string;
+  logoTall?: boolean;
   what: string;
   scope: string;
   mode: "migrate" | "upgrade";
@@ -91,6 +92,7 @@ const ACCOUNTS: Account[] = [
   {
     name: "Bank of America",
     logo: bofaLogo,
+    logoTall: true,
     what: "Switch migration, hardware refresh & decommission",
     scope: "100+ switches · 50+ changes · 4 sites",
     mode: "migrate",
@@ -128,6 +130,7 @@ const ACCOUNTS: Account[] = [
   {
     name: "Wipro",
     logo: wiproLogo,
+    logoTall: true,
     what: "Standalone ACI fabric upgrade",
     scope: "4.2(3j) → 4.2(7f)",
     mode: "upgrade",
@@ -479,7 +482,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
         <img
           src={acc.logo}
           alt={`${acc.name} logo`}
-          className="h-12 w-auto max-w-[60%] object-contain sm:h-16 sm:max-w-[280px]"
+          className={`w-auto max-w-[60%] object-contain sm:max-w-[280px] ${acc.logoTall ? "h-20 sm:h-24" : "h-12 sm:h-16"}`}
           loading="lazy"
         />
         <h5 className="sr-only">{acc.name}</h5>

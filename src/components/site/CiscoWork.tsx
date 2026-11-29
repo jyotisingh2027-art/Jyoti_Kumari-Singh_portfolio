@@ -1,5 +1,26 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  ClipboardList,
+  Code,
+  FileCheck,
+  FileSpreadsheet,
+  FileText,
+  FlaskConical,
+  GraduationCap,
+  Layers,
+  Minus,
+  Network,
+  Plus,
+  Server,
+  ShieldCheck,
+  Timer,
+  Users,
+  Workflow,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
 
@@ -17,6 +38,8 @@ type Account = {
   devices: number;
   steps: string[];
   points: string[];
+  icons: LucideIcon[];
+  stats: { v: string; l: string }[];
   tech: string[];
 };
 
@@ -35,6 +58,8 @@ const ACCOUNTS: Account[] = [
       "**Ran lab simulations and failover tests before production**, built and documented every device configuration, then cut over with pre- and post-checks.",
       "Planned and executed the changes in **Jira and Confluence**, with end-to-end deliverables from requirements to implementation.",
     ],
+    icons: [ClipboardList, FlaskConical, Workflow],
+    stats: [{ v: "87+", l: "devices migrated" }, { v: "1", l: "data centre (Slough)" }, { v: "Lab", l: "failover-tested first" }],
     tech: ["Nexus", "Data-centre migration", "Failover testing", "Jira", "Confluence"],
   },
   {
@@ -51,6 +76,8 @@ const ACCOUNTS: Account[] = [
       "Built **customer lab setups that mirror production**, so configurations and scenarios were proven before go-live.",
       "Supported the customer team on **network and automation questions**.",
     ],
+    icons: [Layers, FlaskConical, Users],
+    stats: [{ v: "ACI", l: "fabric upgraded" }, { v: "VLAN", l: "migration delivered" }, { v: "Lab", l: "mirrors production" }],
     tech: ["Cisco ACI", "VLAN migration", "Lab modelling"],
   },
   {
@@ -67,6 +94,8 @@ const ACCOUNTS: Account[] = [
       "Wrote the **Network Change Documents and Low-Level Designs** used on implementation day: steps, devices, expected output and topology.",
       "In an **Agile/Scrum** team, tested data-centre automation services (pre/post validation, playbook executor, software staging) in UAT, **saving test engineers 300+ man-hours**.",
     ],
+    icons: [Wrench, FileText, ShieldCheck],
+    stats: [{ v: "100+", l: "switches" }, { v: "50+", l: "changes" }, { v: "4", l: "sites" }, { v: "300+", l: "hours saved" }],
     tech: ["Nexus", "Catalyst", "Arista", "Scrum", "UAT"],
   },
   {
@@ -82,6 +111,8 @@ const ACCOUNTS: Account[] = [
       "Planned and upgraded the customer's **Application Centric Infrastructure (ACI) fabric**.",
       "Enabled **REST API automation for ACI programmability**, working with the customer's engineers and tracking work on a **Kanban** board.",
     ],
+    icons: [Layers, Code],
+    stats: [{ v: "ACI", l: "fabric upgraded" }, { v: "REST", l: "API automation" }, { v: "Kanban", l: "delivery" }],
     tech: ["Cisco ACI", "REST API", "Kanban"],
   },
   {
@@ -97,6 +128,8 @@ const ACCOUNTS: Account[] = [
       "Upgraded a standalone **ACI fabric from 4.2(3j) to 4.2(7f)** for production readiness.",
       "Wrote the step-by-step **Method of Procedure (MOP)** and **Network Ready for Use (NRFU)** plan, and ran **pre-upgrade failover testing**.",
     ],
+    icons: [Layers, FileText],
+    stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)" }, { v: "MOP", l: "written" }, { v: "NRFU", l: "signed off" }],
     tech: ["Cisco ACI", "MOP", "NRFU", "Release management"],
   }
 ];
@@ -411,6 +444,8 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   );
 }
 
+const slug = (n: string) => n.toLowerCase().replace(/\s+/g, "-");
+
 function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
   const [run, setRun] = useState(0);
   const [seen, ref] = useInView<HTMLDivElement>();
@@ -421,29 +456,53 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
   const count = Math.round(progress * acc.devices);
 
   return (
-    <div ref={ref} className="rounded-3xl border border-ink/10 bg-white/70 p-5 sm:p-7">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="display text-2xl text-ink/30">{String(no).padStart(2, "0")}</span>
-        <h5 className="display text-3xl text-ink sm:text-4xl">{acc.name}</h5>
-        <span className="eyebrow text-ink/60">{acc.scope}</span>
+    <div
+      ref={ref}
+      id={`proj-${slug(acc.name)}`}
+      className="scroll-mt-24 rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--gold)] sm:p-7"
+    >
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
+          {String(no).padStart(2, "0")}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h5 className="display text-3xl leading-none text-ink sm:text-4xl">{acc.name}</h5>
+          <p className="mt-1 text-base font-bold text-ink/80 sm:text-lg">{acc.what}</p>
+        </div>
+        {no === 1 && (
+          <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold">Latest</span>
+        )}
       </div>
 
-      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {acc.stats.map((st) => (
+          <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 py-3">
+            <p className="display text-2xl leading-none text-ink sm:text-3xl">{st.v}</p>
+            <p className="mt-1 text-xs font-semibold text-ink/60">{st.l}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
-          <h6 className="text-xl font-bold text-ink sm:text-2xl">{acc.what}</h6>
-          <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink/75">
-            {acc.points.map((p) => (
-              <li key={p} className="flex gap-2.5">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold ring-1 ring-ink/30" />
-                <span>
-                  <Marked text={p} />
-                </span>
-              </li>
-            ))}
+          <ul className="space-y-3">
+            {acc.points.map((pt, i) => {
+              const Icon = acc.icons[i] ?? Workflow;
+              return (
+                <li key={pt} className="flex gap-3 text-sm leading-relaxed text-ink/75">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="pt-1.5">
+                    <Marked text={pt} />
+                  </span>
+                </li>
+              );
+            })}
           </ul>
-          <ul className="mt-4 flex flex-wrap gap-1.5">
+          <ul className="mt-5 flex flex-wrap gap-1.5">
             {acc.tech.map((t) => (
-              <li key={t} className="rounded-full border border-ink/20 px-2.5 py-0.5 text-xs font-semibold text-ink">
+              <li key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
                 {t}
               </li>
             ))}
@@ -494,7 +553,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
 
 function ProjectWork() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {ACCOUNTS.map((acc, i) => (
         <ProjectBlock key={acc.name} acc={acc} no={i + 1} />
       ))}
@@ -614,7 +673,128 @@ function Programs() {
 /* ------------------------------------------------------------------ */
 
 /** One role at the company: title and dates on the right, a chevron to expand or hide its work. */
+function SubHead({ icon: Icon, children, note }: { icon: LucideIcon; children: ReactNode; note?: string }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="grid size-11 -rotate-6 place-items-center rounded-xl bg-ink text-gold">
+        <Icon className="size-5" aria-hidden="true" />
+      </span>
+      <h4 className="display text-3xl text-ink sm:text-4xl">{children}</h4>
+      {note && <span className="w-full text-sm text-ink/60 sm:ml-2 sm:w-auto">{note}</span>}
+    </div>
+  );
+}
+
+type Step = { icon: LucideIcon; label: string };
+
+function Pipeline({ steps }: { steps: Step[] }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-2">
+      {steps.map((st, i) => {
+        const last = i === steps.length - 1;
+        const Icon = st.icon;
+        return (
+          <li key={st.label} className="flex items-center gap-2">
+            <span
+              className={`flex items-center gap-2 rounded-xl border-2 border-ink px-2.5 py-1.5 text-xs font-bold ${last ? "bg-gold text-ink" : "bg-white text-ink"}`}
+            >
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              {st.label}
+            </span>
+            {!last && <ArrowRight className="size-4 text-ink/40" aria-hidden="true" />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function ToolCard({ title, steps, children }: { title: string; steps: Step[]; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+      <p className="display text-2xl text-ink">{title}</p>
+      <div className="mt-3">
+        <Pipeline steps={steps} />
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-ink/70">{children}</p>
+    </div>
+  );
+}
+
+const START = 2020;
+const SPAN = 78; // Jan 2020 → Jun 2026, in months
+const pct = (m: number) => `${(m / SPAN) * 100}%`;
+
+function CareerTimeline({ onPick }: { onPick: (role: "ce" | "intern", target?: string) => void }) {
+  const chrono = [...ACCOUNTS].reverse();
+  return (
+    <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)] sm:p-7">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">Career map · tap to jump</p>
+
+      <div className="relative mt-6 h-6">
+        {Array.from({ length: 7 }, (_, i) => (
+          <span
+            key={i}
+            className="absolute top-0 -translate-x-1/2 font-mono text-[11px] text-ink/50"
+            style={{ left: pct(i * 12) }}
+          >
+            {START + i}
+          </span>
+        ))}
+      </div>
+      <div className="relative h-px bg-ink/15" />
+
+      <div className="relative mt-3 h-8">
+        <button
+          type="button"
+          onClick={() => onPick("intern")}
+          className="absolute inset-y-0 min-w-6 rounded-lg bg-gold ring-2 ring-ink transition hover:-translate-y-0.5"
+          style={{ left: 0, width: pct(6) }}
+          aria-label="Open CX Consulting Engineer Intern"
+        />
+        <button
+          type="button"
+          onClick={() => onPick("intern")}
+          className="absolute top-1/2 -translate-y-1/2 pl-8 text-xs font-bold text-ink hover:underline sm:pl-3"
+          style={{ left: pct(6) }}
+        >
+          Intern · Jan–Jun 2020
+        </button>
+      </div>
+      <div className="relative mt-2 h-11">
+        <button
+          type="button"
+          onClick={() => onPick("ce")}
+          className="absolute inset-y-0 flex items-center justify-end rounded-lg bg-[var(--chart-1)] px-3 text-left text-xs font-bold text-white ring-2 ring-ink transition hover:-translate-y-0.5 sm:text-sm"
+          style={{ left: pct(7), right: pct(0) }}
+        >
+          Consulting Engineer · full time
+        </button>
+      </div>
+
+      <ol className="mt-6 flex flex-wrap items-center gap-2">
+        {chrono.map((a, i) => (
+          <li key={a.name} className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onPick("ce", `proj-${slug(a.name)}`)}
+              className={`flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1.5 text-xs font-bold transition hover:-translate-y-0.5 sm:text-sm ${i === chrono.length - 1 ? "bg-ink text-gold" : "bg-white text-ink"}`}
+            >
+              <span className="size-2 rounded-full bg-current" />
+              {a.name}
+            </button>
+            {i < chrono.length - 1 && <ArrowRight className="size-4 text-ink/40" aria-hidden="true" />}
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-xs text-ink/50">Client projects, first to latest.</p>
+    </div>
+  );
+}
+
 function Role({
+  id,
+  icon: Icon,
   title,
   dates,
   type,
@@ -622,6 +802,8 @@ function Role({
   onToggle,
   children,
 }: {
+  id: string;
+  icon: LucideIcon;
   title: string;
   dates: string;
   type: string;
@@ -630,120 +812,166 @@ function Role({
   children: ReactNode;
 }) {
   return (
-    <div className="border-t border-ink/15">
+    <div id={id} className="mt-10 scroll-mt-24">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="group flex w-full items-center justify-end gap-4 py-6 text-right sm:gap-6"
+        className="flex w-full items-center gap-4 rounded-2xl border-2 border-ink bg-white px-4 py-4 text-left shadow-[6px_6px_0_0_var(--gold)] transition hover:-translate-y-0.5 sm:px-6 sm:py-5"
       >
-        <span>
-          <span className="display block text-2xl sm:text-4xl">{title}</span>
-          <span className="mt-1 block text-sm text-ink/60">
-            {dates} · {type}
-          </span>
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold text-ink ring-2 ring-ink sm:size-14">
+          <Icon className="size-6" aria-hidden="true" />
         </span>
-        <ChevronDown
-          className={`size-6 shrink-0 transition-transform duration-300 group-hover:text-ink ${open ? "rotate-180" : ""} text-ink/70`}
-          aria-hidden="true"
-        />
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">{type}</span>
+            <span className="text-sm text-ink/60">{dates}</span>
+          </span>
+          <span className="display mt-1 block text-2xl leading-tight text-ink sm:text-4xl">{title}</span>
+        </span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white">
+          {open ? <Minus className="size-5" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}
+        </span>
       </button>
-      {open && <div className="pb-12">{children}</div>}
+      {open && <div className="pt-10">{children}</div>}
     </div>
   );
 }
 
 export function CiscoWork() {
   const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: false });
+  const pick = (role: "ce" | "intern", target?: string) => {
+    setOpen((o) => ({ ...o, [role]: true }));
+    window.setTimeout(() => document.getElementById(target ?? `role-${role}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
   return (
-    <section id="work" className="scroll-mt-20 bg-[#f1eff4] py-20 text-ink">
+    <section
+      id="work"
+      className="scroll-mt-20 py-20 text-ink"
+      style={{
+        backgroundColor: "#f4f0fb",
+        backgroundImage:
+          "linear-gradient(rgba(91,33,182,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(91,33,182,.07) 1px, transparent 1px)",
+        backgroundSize: "32px 32px",
+      }}
+    >
       <div className="mx-auto max-w-7xl px-6">
-        <p className="eyebrow text-ink/60">Proof of work · 2020 – 2026</p>
-        <h2 className="display mt-3 text-5xl sm:text-6xl">My Work</h2>
-
-        {/* Company header */}
-        <div className="mt-10 flex items-center gap-4">
-          <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
-            <img src={ciscoLogo} alt="Cisco" className="w-full" />
-          </span>
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <div>
-            <h3 className="display text-4xl sm:text-5xl">
-              <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
-            </h3>
-            <p className="mt-3 text-sm">
-              <strong>Bengaluru (India)</strong> <span className="text-ink/60">· Jan 2020 – Jun 2026</span>
+            <h2 className="display text-5xl sm:text-6xl">My Work</h2>
+            <div className="mt-6 flex items-center gap-4">
+              <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
+                <img src={ciscoLogo} alt="Cisco" className="w-full" />
+              </span>
+              <div>
+                <h3 className="display text-4xl sm:text-5xl">
+                  <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
+                </h3>
+                <p className="mt-2 text-sm">
+                  <strong>Bengaluru (India)</strong> <span className="text-ink/60">· Jan 2020 – Jun 2026</span>
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
+              the automation that made those changes faster and safer.
+            </p>
+            <p className="mt-4 inline-flex rotate-[-1deg] items-center gap-2 rounded-lg bg-gold px-3 py-1.5 text-sm font-bold ring-2 ring-ink">
+              ▶ Live prototypes with sample data (customer data stays private)
             </p>
           </div>
+          <CareerTimeline onPick={pick} />
         </div>
-        <p className="mt-8 max-w-3xl text-lg leading-relaxed sm:text-xl">
-          Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
-          the automation that made those changes faster and safer.
-        </p>
-        <p className="mt-3 mb-10 max-w-3xl rounded-xl border border-dashed border-ink/25 bg-white/60 px-4 py-2.5 text-sm text-ink/70">
-          Customer data can't be shared, so the screens below are <strong className="text-ink">working prototypes with
-          sample data</strong> that recreate how each tool and project worked. Press ▶ to run them.
-        </p>
 
         <Role
+          id="role-ce"
+          icon={Briefcase}
           title="Consulting Engineer"
           dates="Aug 2020 – Jun 2026"
           type="Full time"
           open={open.ce}
           onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
         >
-          <h4 className="eyebrow text-ink/70">01 · Project work</h4>
-          <p className="mt-2 text-sm text-ink/60">Customer projects, most recent first.</p>
-          <div className="mt-5">
-            <ProjectWork />
+          <SubHead icon={Network} note="Latest first">
+            Projects I delivered
+          </SubHead>
+          <ProjectWork />
+
+          <div className="mt-16">
+            <SubHead icon={Code} note="Built to make every change faster and safer">
+              Automation tools I built
+            </SubHead>
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+              <ComplianceDemo />
+              <div className="space-y-6">
+                <ToolCard
+                  title="Migration compliance validation"
+                  steps={[
+                    { icon: Server, label: "Device state" },
+                    { icon: Code, label: "Python checks" },
+                    { icon: FileCheck, label: "Pass / fail report" },
+                    { icon: Timer, label: "−56% time" },
+                  ]}
+                >
+                  Automated pre- and post-migration checks used by <strong className="text-ink">100+ consulting engineers</strong>.
+                </ToolCard>
+                <ToolCard
+                  title="CAFÉ"
+                  steps={[
+                    { icon: Network, label: "ACI fabric" },
+                    { icon: Code, label: "Python" },
+                    { icon: FileSpreadsheet, label: "Excel audit" },
+                  ]}
+                >
+                  Exports device data to Excel for <strong className="text-ink">ACI Day-2 audits, health checks and change management</strong>.
+                </ToolCard>
+              </div>
+            </div>
           </div>
 
-          <h4 className="eyebrow mt-14 text-ink/70">02 · Automation tools I built</h4>
-          <div className="mt-5 max-w-3xl">
-            <ComplianceDemo />
-            <p className="mt-3 text-sm leading-relaxed text-ink/70">
-              <strong className="text-ink">Migration compliance validation.</strong> Automated pre- and post-migration
-              checks for 100+ consulting engineers, cutting <strong className="text-ink">validation time by 56%</strong>.
-              Also built CAFÉ, a Python tool that exports device data to Excel for ACI Day-2 audits, health checks and
-              change management.
-            </p>
-          </div>
-
-          <h4 className="eyebrow mt-14 text-ink/70">03 · Impact in numbers</h4>
-          <div className="mt-5">
+          <div className="mt-16">
+            <SubHead icon={Timer}>Impact in numbers</SubHead>
             <ImpactCards />
           </div>
 
-          <h4 className="eyebrow mt-14 text-ink/70">04 · Growing the team</h4>
-          <div className="mt-5">
+          <div className="mt-16">
+            <SubHead icon={Users}>Growing the team</SubHead>
             <Programs />
           </div>
         </Role>
 
         <Role
+          id="role-intern"
+          icon={GraduationCap}
           title="CX Consulting Engineer Intern"
           dates="Jan 2020 – Jun 2020"
           type="Internship"
           open={open.intern}
           onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
         >
-          <h4 className="eyebrow text-ink/70">Automation I built</h4>
-          <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <div>
-              <ConfigPushDemo />
-              <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                <strong className="text-ink">Configuration Compliance Performance Tool.</strong> A Django web app on a
-                Linux server that turns Excel datasets into XML and pushes them to Cisco ACI over the REST API, demoed to
-                senior leadership.
-              </p>
+          <SubHead icon={Code}>Automation I built</SubHead>
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <ConfigPushDemo />
+            <div className="space-y-6">
+              <ToolCard
+                title="Config Compliance Performance Tool"
+                steps={[
+                  { icon: FileSpreadsheet, label: "Excel dataset" },
+                  { icon: Code, label: "Django app" },
+                  { icon: FileText, label: "XML" },
+                  { icon: Network, label: "ACI REST API" },
+                ]}
+              >
+                A Django web app on a Linux server that pushes configuration to Cisco ACI, demoed to senior leadership.
+              </ToolCard>
+              <PortPanel
+                cmd="show internship impact"
+                cols=""
+                ports={[{ port: "Gi0/0/1", value: 80, pre: "−", suf: "%", unit: "manual deployment effort", what: "Provisioning went from 2–3 hours to under 40 minutes." }]}
+              />
             </div>
-            <PortPanel
-              cmd="show internship impact"
-              cols=""
-              ports={[{ port: "Gi0/0/1", value: 80, pre: "−", suf: "%", unit: "manual deployment effort", what: "Provisioning went from 2–3 hours to under 40 minutes with my internship tool." }]}
-            />
           </div>
         </Role>
-        <div className="border-t border-ink/15" />
       </div>
     </section>
   );

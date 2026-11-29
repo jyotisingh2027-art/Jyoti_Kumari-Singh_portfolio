@@ -1259,6 +1259,7 @@ export function CiscoWork() {
           title="Consulting Engineer"
           dates="Aug 2020 – Jun 2026"
           type="Full time"
+          boxed
           open={open.ce}
           onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
         >

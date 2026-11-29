@@ -493,7 +493,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
         {acc.stats.map((st) => (
           <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 py-3">
             <p className="display text-2xl leading-none text-ink sm:text-3xl">{st.v}</p>
-            <p className="mt-1 text-xs font-semibold text-ink/60">{st.l}</p>
+            <p className="mt-1 text-xs font-semibold capitalize text-ink/60">{st.l}</p>
           </li>
         ))}
       </ul>

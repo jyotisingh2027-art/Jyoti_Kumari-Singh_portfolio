@@ -476,17 +476,19 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
         <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
           {String(no).padStart(2, "0")}
         </span>
-        <span className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl bg-white px-3 py-2 ring-2 ring-ink/10 sm:h-20 sm:w-48">
-          <img src={acc.logo} alt={`${acc.name} logo`} className="max-h-full max-w-full object-contain" loading="lazy" />
-        </span>
-        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
-          <h5 className="display text-3xl leading-none text-ink sm:text-4xl">{acc.name}</h5>
-          <p className="mt-1 text-base font-bold text-ink/80 sm:text-lg">{acc.what}</p>
-        </div>
+        <img
+          src={acc.logo}
+          alt={`${acc.name} logo`}
+          className="h-12 w-auto max-w-[60%] object-contain sm:h-16 sm:max-w-[280px]"
+          loading="lazy"
+        />
+        <h5 className="sr-only">{acc.name}</h5>
+        <span className="flex-1" />
         {no === 1 && (
           <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold">Latest</span>
         )}
       </div>
+      <p className="mt-4 text-lg font-bold text-ink/85 sm:text-xl">{acc.what}</p>
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {acc.stats.map((st) => (

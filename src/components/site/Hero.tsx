@@ -1,11 +1,11 @@
 import type React from "react";
-import { ArrowDownRight, Rocket } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Rocket } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import heroPortraitAsset from "@/assets/jyoti-hero.png";
 
 const heroPortrait = heroPortraitAsset;
-import { profile, marqueeWords } from "@/content/portfolio";
+import { profile, marqueeWords, resumeUrl } from "@/content/portfolio";
 
 export function Hero() {
   return (
@@ -70,7 +70,9 @@ export function Hero() {
 
         <div className="mt-10 flex animate-rise flex-wrap items-center gap-3">
           <Button asChild size="lg" className="rounded-full px-8">
-            <a href="#projects">View My Journey</a>
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              View My Resume <ArrowUpRight className="size-4" />
+            </a>
           </Button>
           <Button asChild size="lg" variant="destructive" className="rounded-full px-8">
             <a href="#contact">

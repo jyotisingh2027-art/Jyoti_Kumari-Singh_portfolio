@@ -257,8 +257,11 @@ export const projectGroups = [
       {
         index: "00c",
         title: "Nook",
+        sectionBg: "#faf4df",
+        sectionPattern: "dots",
+        sectionLight: true,
         titleLogo: nookLogo,
-        sectionBg: "#2d1129",
+        titleLogoDarken: true, // cream logo -> dark on the light background
         category: "macOS App · In development",
         year: "2026",
         tagline:
@@ -304,10 +307,10 @@ export const projectGroups = [
       {
         index: "00",
         title: "NetFixLab",
-        titleLogo: netfixlabLogo,
         sectionBg: "#faf4df",
         sectionPattern: "dots",
         sectionLight: true,
+        titleLogo: netfixlabLogo,
         category: "AI-Built EdTech Product",
         year: "2026",
         tagline:
@@ -362,7 +365,9 @@ export const projectGroups = [
       {
         index: "00b",
         title: "HealVoy",
-        sectionBg: "#0f3934", // deep healthcare teal, matches the HealVoy deck
+        sectionBg: "#faf4df",
+        sectionPattern: "dots",
+        sectionLight: true,
         category: "Market Research · Medical Tourism in India",
         year: "2026",
         tagline:
@@ -407,6 +412,9 @@ export const projectGroups = [
       {
         index: "00d",
         title: "WannaGo?",
+        sectionBg: "#faf4df",
+        sectionPattern: "dots",
+        sectionLight: true,
         category: "Product Concept · Social App",
         year: "2026",
         tagline:
@@ -452,6 +460,9 @@ export const projectGroups = [
       {
         index: "01",
         title: "HR Tech & Staffing",
+        sectionBg: "#faf4df",
+        sectionPattern: "dots",
+        sectionLight: true,
         subtitle: "Early Burnout Detection — Workflow",
         category: "Sector Research · Automation",
         year: "2026",
@@ -504,7 +515,8 @@ export const projectGroups = [
       {
         index: "04",
         title: "Corporate Chaos",
-        sectionBg: "#f1e6b2", // Pantone 7499 C "Wall Cream"
+        sectionBg: "#faf4df",
+        sectionPattern: "dots",
         sectionLight: true,
         category: "AI Game",
         year: "2026",

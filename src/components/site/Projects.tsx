@@ -146,6 +146,11 @@ export function Projects() {
                                     src={String(project.titleLogo)}
                                     alt={project.title}
                                     className="h-24 w-auto object-contain sm:h-28 lg:h-32"
+                                    style={
+                                      "titleLogoDarken" in project && project.titleLogoDarken
+                                        ? { filter: "brightness(0.22) sepia(0.6) hue-rotate(260deg) saturate(2)" }
+                                        : undefined
+                                    }
                                   />
                                 </h4>
                               ) : (

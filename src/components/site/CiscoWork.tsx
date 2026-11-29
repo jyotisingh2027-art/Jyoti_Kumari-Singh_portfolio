@@ -82,7 +82,7 @@ const ACCOUNTS: Account[] = [
       "Planned and executed the changes in **Jira and Confluence**, with end-to-end deliverables from requirements to implementation.",
     ],
     icons: [ClipboardList, FlaskConical, Workflow],
-    stats: [{ v: "87+", l: "devices migrated", viz: "rack", n: 87 }, { v: "1", l: "data centre", viz: "dc" }, { v: "GNS3", l: "Lab tested scenarios", viz: "lab" }],
+    stats: [{ v: "87+", l: "successful devices migrated", viz: "rack", n: 87 }, { v: "1", l: "data centre", viz: "dc" }, { v: "GNS3", l: "Lab tested scenarios", viz: "lab" }],
     tech: ["Nexus", "Data-centre migration", "Failover testing", "Jira", "Confluence"],
   },
   {

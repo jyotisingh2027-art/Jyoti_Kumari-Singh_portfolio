@@ -38,22 +38,6 @@ const ACCOUNTS: Account[] = [
     tech: ["Nexus", "Data-centre migration", "Failover testing", "Jira", "Confluence"],
   },
   {
-    name: "Bank of America",
-    what: "Switch migration, hardware refresh & decommission",
-    scope: "100+ switches · 50+ changes · 4 sites",
-    mode: "migrate",
-    from: "Ageing switches",
-    to: "Refreshed estate",
-    devices: 104,
-    steps: ["Change plan", "NCD & LLD docs", "Config changes", "Refresh / decommission", "UAT validation"],
-    points: [
-      "Delivered **50+ network changes across 4 sites**: configuration changes, migration, hardware refresh and decommission of **Nexus, Catalyst and Arista** switches.",
-      "Wrote the **Network Change Documents and Low-Level Designs** used on implementation day: steps, devices, expected output and topology.",
-      "In an **Agile/Scrum** team, tested data-centre automation services (pre/post validation, playbook executor, software staging) in UAT, **saving test engineers 300+ man-hours**.",
-    ],
-    tech: ["Nexus", "Catalyst", "Arista", "Scrum", "UAT"],
-  },
-  {
     name: "CVS Health",
     what: "ACI fabric upgrade & VLAN migration",
     scope: "Plan · design · implement",
@@ -68,6 +52,22 @@ const ACCOUNTS: Account[] = [
       "Supported the customer team on **network and automation questions**.",
     ],
     tech: ["Cisco ACI", "VLAN migration", "Lab modelling"],
+  },
+  {
+    name: "Bank of America",
+    what: "Switch migration, hardware refresh & decommission",
+    scope: "100+ switches · 50+ changes · 4 sites",
+    mode: "migrate",
+    from: "Ageing switches",
+    to: "Refreshed estate",
+    devices: 104,
+    steps: ["Change plan", "NCD & LLD docs", "Config changes", "Refresh / decommission", "UAT validation"],
+    points: [
+      "Delivered **50+ network changes across 4 sites**: configuration changes, migration, hardware refresh and decommission of **Nexus, Catalyst and Arista** switches.",
+      "Wrote the **Network Change Documents and Low-Level Designs** used on implementation day: steps, devices, expected output and topology.",
+      "In an **Agile/Scrum** team, tested data-centre automation services (pre/post validation, playbook executor, software staging) in UAT, **saving test engineers 300+ man-hours**.",
+    ],
+    tech: ["Nexus", "Catalyst", "Arista", "Scrum", "UAT"],
   },
   {
     name: "Expedia",
@@ -98,7 +98,7 @@ const ACCOUNTS: Account[] = [
       "Wrote the step-by-step **Method of Procedure (MOP)** and **Network Ready for Use (NRFU)** plan, and ran **pre-upgrade failover testing**.",
     ],
     tech: ["Cisco ACI", "MOP", "NRFU", "Release management"],
-  },
+  }
 ];
 
 /* ------------------------------------------------------------------ */
@@ -411,40 +411,26 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   );
 }
 
-function AccountExplorer() {
-  const [active, setActive] = useState(0);
+function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
   const [run, setRun] = useState(0);
   const [seen, ref] = useInView<HTMLDivElement>();
-  const acc = ACCOUNTS[active];
   const TICKS = 12;
-  const n = useStepper(TICKS, 260, seen, run * 10 + active);
+  const n = useStepper(TICKS, 260, seen, run);
   const progress = n / TICKS;
   const stepIdx = Math.min(acc.steps.length - 1, Math.floor(progress * acc.steps.length));
   const count = Math.round(progress * acc.devices);
 
   return (
-    <div ref={ref}>
-      <div role="tablist" aria-label="Customer projects" className="flex flex-wrap gap-2">
-        {ACCOUNTS.map((a, i) => (
-          <button
-            key={a.name}
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => {
-              setActive(i);
-              setRun((x) => x + 1);
-            }}
-            className={`rounded-full border-2 px-4 py-2 text-sm font-bold transition-colors ${i === active ? "border-ink bg-ink text-white" : "border-ink/15 bg-white text-ink hover:border-ink/40"}`}
-          >
-            {a.name}
-          </button>
-        ))}
+    <div ref={ref} className="rounded-3xl border border-ink/10 bg-white/70 p-5 sm:p-7">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span className="display text-2xl text-ink/30">{String(no).padStart(2, "0")}</span>
+        <h5 className="display text-3xl text-ink sm:text-4xl">{acc.name}</h5>
+        <span className="eyebrow text-ink/60">{acc.scope}</span>
       </div>
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
-          <p className="eyebrow text-ink/60">{acc.scope}</p>
-          <h4 className="display mt-2 text-3xl text-ink sm:text-4xl">{acc.what}</h4>
+          <h6 className="text-xl font-bold text-ink sm:text-2xl">{acc.what}</h6>
           <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink/75">
             {acc.points.map((p) => (
               <li key={p} className="flex gap-2.5">
@@ -502,6 +488,16 @@ function AccountExplorer() {
           </div>
         </Frame>
       </div>
+    </div>
+  );
+}
+
+function ProjectWork() {
+  return (
+    <div className="space-y-6">
+      {ACCOUNTS.map((acc, i) => (
+        <ProjectBlock key={acc.name} acc={acc} no={i + 1} />
+      ))}
     </div>
   );
 }
@@ -697,7 +693,13 @@ export function CiscoWork() {
           open={open.ce}
           onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
         >
-          <h4 className="eyebrow text-ink/70">01 · Automation I built</h4>
+          <h4 className="eyebrow text-ink/70">01 · Project work</h4>
+          <p className="mt-2 text-sm text-ink/60">Customer projects, most recent first.</p>
+          <div className="mt-5">
+            <ProjectWork />
+          </div>
+
+          <h4 className="eyebrow mt-14 text-ink/70">02 · Automation tools I built</h4>
           <div className="mt-5 max-w-3xl">
             <ComplianceDemo />
             <p className="mt-3 text-sm leading-relaxed text-ink/70">
@@ -706,11 +708,6 @@ export function CiscoWork() {
               Also built CAFÉ, a Python tool that exports device data to Excel for ACI Day-2 audits, health checks and
               change management.
             </p>
-          </div>
-
-          <h4 className="eyebrow mt-14 text-ink/70">02 · Networks I delivered</h4>
-          <div className="mt-5">
-            <AccountExplorer />
           </div>
 
           <h4 className="eyebrow mt-14 text-ink/70">03 · Impact in numbers</h4>

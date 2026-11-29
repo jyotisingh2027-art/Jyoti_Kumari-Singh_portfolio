@@ -269,7 +269,7 @@ function ConfigPushDemo() {
 
   return (
     <div ref={ref}>
-      <Frame title="ccpt.internal / deploy (Django)">
+      <Frame title="dino.internal / deploy (Django)">
         <div className="grid gap-3 p-4 text-[11px] sm:grid-cols-2">
           <div>
             <p className="mb-1.5 font-bold text-ink/70">1 · Dataset (Excel)</p>
@@ -1236,7 +1236,7 @@ export function CiscoWork() {
             <ConfigPushDemo />
             <div className="space-y-6">
               <ToolCard
-                title="Config Compliance Performance Tool"
+                title="Dino"
                 steps={[
                   { icon: FileSpreadsheet, label: "Excel dataset" },
                   { icon: Code, label: "Django app" },

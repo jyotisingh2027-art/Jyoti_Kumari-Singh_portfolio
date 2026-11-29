@@ -1124,7 +1124,7 @@ function Role({
 }
 
 export function CiscoWork() {
-  const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: false });
+  const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: true });
   const pick = (role: "ce" | "intern", target?: string) => {
     setOpen((o) => ({ ...o, [role]: true }));
     window.setTimeout(() => document.getElementById(target ?? `role-${role}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);

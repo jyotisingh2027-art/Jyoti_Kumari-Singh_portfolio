@@ -893,7 +893,7 @@ export function CiscoWork() {
           onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
         >
           <SubHead icon={Network} note="Latest first">
-            Customers I worked with
+            Customers I worked for
           </SubHead>
           <ProjectWork />
 

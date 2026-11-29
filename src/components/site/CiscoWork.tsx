@@ -389,6 +389,86 @@ function ComplianceDemo() {
   );
 }
 
+
+const CAFE_ROWS = [
+  { node: "spine-201", role: "spine", ver: "5.2(7g)", health: 98, faults: 0 },
+  { node: "spine-202", role: "spine", ver: "5.2(7g)", health: 97, faults: 0 },
+  { node: "leaf-101", role: "leaf", ver: "15.2(7g)", health: 95, faults: 1 },
+  { node: "leaf-102", role: "leaf", ver: "15.2(7g)", health: 82, faults: 4 },
+  { node: "leaf-103", role: "leaf", ver: "15.2(7g)", health: 96, faults: 0 },
+];
+
+function CafeDemo() {
+  const [seen, ref] = useInView<HTMLDivElement>();
+  const [run, setRun] = useState(0);
+  const n = useStepper(CAFE_ROWS.length + 1, 420, seen, run);
+  const done = n > CAFE_ROWS.length;
+  return (
+    <div ref={ref}>
+      <Frame title="cafe.py · network devices → Excel">
+        <div className="p-4">
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-ink/60">
+            <FileSpreadsheet className="size-4 text-[#1f7a46]" aria-hidden="true" />
+            fabric_day2_audit.xlsx
+          </div>
+          <div className="overflow-hidden rounded-md ring-1 ring-ink/10">
+            <div className="grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] gap-2 bg-[#1f7a46] px-2 py-1.5 font-mono text-[11px] font-bold text-white">
+              <span>Node</span>
+              <span>Role</span>
+              <span>Version</span>
+              <span>Health</span>
+              <span>Faults</span>
+            </div>
+            {CAFE_ROWS.map((r, i) => {
+              const on = i < n;
+              return (
+                <div
+                  key={r.node}
+                  className={`grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] items-center gap-2 border-t border-ink/5 px-2 py-1.5 font-mono text-[11px] transition-all duration-300 ${on ? "bg-[#fdf6d8] opacity-100" : "bg-white opacity-30"}`}
+                >
+                  <span>{r.node}</span>
+                  <span>{r.role}</span>
+                  <span>{r.ver}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 flex-1 rounded-full bg-ink/10">
+                      <span
+                        className={`block h-1.5 rounded-full transition-all duration-500 ${r.health < 90 ? "bg-[#d97706]" : "bg-[#1f7a46]"}`}
+                        style={{ width: on ? `${r.health}%` : "0%" }}
+                      />
+                    </span>
+                    {r.health}
+                  </span>
+                  <span className={r.faults ? "font-bold text-[#d93030]" : ""}>{r.faults}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-4 py-2.5">
+          <p className={`text-xs font-bold ${done ? "text-ink" : "text-ink/50"}`}>
+            {done ? "✓ Audit sheet ready · 1 node below health target" : `Collecting ${Math.min(n, CAFE_ROWS.length)}/${CAFE_ROWS.length} nodes…`}
+          </p>
+          <RunButton onClick={() => setRun((x) => x + 1)} label="Run again" />
+        </div>
+      </Frame>
+    </div>
+  );
+}
+
+function ToolTitle({ name, desc }: { name: string; desc?: string }) {
+  return (
+    <h5 className="mb-6 text-xl font-bold text-ink sm:text-2xl">
+      <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">{name}</span>
+      {desc && (
+        <>
+          <span className="text-ink/50"> – </span>
+          {desc}
+        </>
+      )}
+    </h5>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Prototype 3: account switcher with a live topology                   */
 /* ------------------------------------------------------------------ */
@@ -1183,11 +1263,61 @@ export function CiscoWork() {
             <SubHead icon={Code}>
               Automation tools I built
             </SubHead>
+            <ToolTitle name="CAFÉ" desc="Network Automation Tool" />
+            <p className="-mt-3 mb-8 max-w-3xl text-base leading-relaxed text-ink/75 sm:text-lg">
+              CAFÉ turns device data collection into a one-step script: engineers get clean{" "}
+              <strong className="text-ink">Excel or Notepad reports straight from the network</strong>, ready for ACI Day-2
+              audits, health checks and change management.
+            </p>
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-              <ComplianceDemo />
-              <div className="space-y-6">
+              <CafeDemo />
+              <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+                <p className="display text-2xl text-ink">How CAFÉ works</p>
+                <div className="mt-3">
+                  <Pipeline
+                    steps={[
+                      { icon: Network, label: "Network devices" },
+                      { icon: Code, label: "Python script" },
+                      { icon: FileSpreadsheet, label: "Excel / Notepad" },
+                    ]}
+                  />
+                </div>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/75">
+                  <li className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                      <Code className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="pt-1">
+                      <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Built</span>
+                      A <strong className="text-ink">Python script</strong> that generates data from networking devices in
+                      Excel or Notepad format, with no manual collection.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                      <FileCheck className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="pt-1">
+                      <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Used for</span>
+                      <span className="mt-2 flex flex-wrap gap-1.5">
+                        {["ACI Day-2 audits", "Health checks", "Change management"].map((t) => (
+                          <span key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                            {t}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <ToolTitle name="Migration Compliance Validation" />
+              <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+                <ComplianceDemo />
                 <ToolCard
-                  title="Migration compliance validation"
+                  title="How it works"
                   steps={[
                     { icon: Server, label: "Device state" },
                     { icon: Code, label: "Python checks" },
@@ -1195,17 +1325,8 @@ export function CiscoWork() {
                     { icon: Timer, label: "−56% time" },
                   ]}
                 >
-                  Automated pre- and post-migration checks used by <strong className="text-ink">100+ consulting engineers</strong>.
-                </ToolCard>
-                <ToolCard
-                  title="CAFÉ"
-                  steps={[
-                    { icon: Network, label: "ACI fabric" },
-                    { icon: Code, label: "Python" },
-                    { icon: FileSpreadsheet, label: "Excel audit" },
-                  ]}
-                >
-                  Exports device data to Excel for <strong className="text-ink">ACI Day-2 audits, health checks and change management</strong>.
+                  Automated pre- and post-migration checks used by <strong className="text-ink">100+ consulting engineers</strong>,
+                  cutting validation time by 56%.
                 </ToolCard>
               </div>
             </div>

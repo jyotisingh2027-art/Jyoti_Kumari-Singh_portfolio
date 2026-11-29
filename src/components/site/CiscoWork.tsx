@@ -895,9 +895,6 @@ export function CiscoWork() {
               Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
               the automation that made those changes faster and safer.
             </p>
-            <p className="mt-4 inline-flex rotate-[-1deg] items-center gap-2 rounded-lg bg-gold px-3 py-1.5 text-sm font-bold ring-2 ring-ink">
-              ▶ Live prototypes with sample data (customer data stays private)
-            </p>
           </div>
           <CareerTimeline onPick={pick} />
         </div>

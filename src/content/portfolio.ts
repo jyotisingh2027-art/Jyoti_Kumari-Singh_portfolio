@@ -39,8 +39,7 @@ export const profile = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "About Me", href: "#home" },
   { label: "Journey", href: "#journey" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },

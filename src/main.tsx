@@ -7,7 +7,6 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { Preloader } from "@/components/site/Preloader";
 import { IntroReel } from "@/components/site/IntroReel";
 import { Hero } from "@/components/site/Hero";
-import { About } from "@/components/site/About";
 import { Roadmap } from "@/components/site/Roadmap";
 import { Skills } from "@/components/site/Skills";
 import { Certifications } from "@/components/site/Certifications";
@@ -24,7 +23,6 @@ function App() {
       <main>
         <IntroReel />
         <Hero />
-        <About />
         <Skills />
         <Certifications />
         <CiscoWork />

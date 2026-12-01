@@ -91,7 +91,7 @@ export function Projects() {
                         <div
                           aria-hidden="true"
                           className={`pointer-events-none absolute -top-6 -bottom-6 left-1/2 w-screen -translate-x-1/2 bg-contain bg-center bg-no-repeat ${
-                            "sectionLight" in project && project.sectionLight ? "opacity-[0.14]" : "opacity-40"
+                            "sectionLight" in project && project.sectionLight ? "opacity-[0.1]" : "opacity-40"
                           }`}
                           style={{ backgroundImage: `url(${String(project.sectionLogoBg)})` }}
                         />
@@ -399,7 +399,7 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="surface-ink overflow-x-clip pt-16 pb-10">
+    <section id="projects" className="overflow-x-clip bg-soft pt-16 pb-10 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -687,15 +687,16 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
       {projects.map((project) => {
         const img = cardImage(project);
         const logo = "titleLogo" in project && project.titleLogo ? String(project.titleLogo) : null;
+        const darkenLogo = "titleLogoDarken" in project && !!project.titleLogoDarken;
         return (
           <li key={project.title}>
             <button
               type="button"
               onClick={() => onOpen(project)}
               aria-label={`Open ${project.title}`}
-              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-sidebar-border bg-white/[0.04] text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.07]"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-[#14101c]/10 bg-white text-left text-[#14101c] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--chart-1)]/40 hover:shadow-lift"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-black/30">
+              <div className="relative aspect-[16/9] overflow-hidden bg-ink/5">
                 {img && (
                   <img
                     src={img}
@@ -715,14 +716,14 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                   {CARD_TYPE[project.title] ?? project.category}
                 </span>
                 {logo ? (
-                  <img src={logo} alt={project.title} className="mt-4 h-10 w-auto max-w-[70%] object-contain object-left" />
+                  <img src={logo} alt={project.title} className={`mt-4 h-10 w-auto max-w-[70%] object-contain object-left ${darkenLogo ? "brightness-[0.35]" : ""}`} />
                 ) : (
                   <h4 className="display mt-4 text-3xl">{project.title}</h4>
                 )}
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
                   {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
                 </p>
-                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-gold">
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
                   Click to view
 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>

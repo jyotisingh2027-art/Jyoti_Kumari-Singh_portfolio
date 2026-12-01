@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, Award } from "lucide-react";
 
 import { education } from "@/content/portfolio";
-import classroomBg from "@/assets/classroom.jpg";
 import blurPortrait from "@/assets/jyoti-hero.png";
 import { cn } from "@/lib/utils";
 
@@ -272,15 +271,7 @@ export function Roadmap() {
   const laneRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="journey" className="surface-paper relative scroll-mt-16 overflow-hidden py-10">
-      {/* Classroom sketch behind the whole section */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-center md:bg-fixed"
-        style={{ backgroundImage: `url(${classroomBg})` }}
-      />
-      {/* Soft paper wash so the headline and cards stay easy to read */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-paper/70" />
+    <section id="journey" className="relative scroll-mt-16 overflow-hidden bg-soft py-10 text-paper-foreground">
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
           <div>

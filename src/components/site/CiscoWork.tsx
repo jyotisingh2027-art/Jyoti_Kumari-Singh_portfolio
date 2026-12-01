@@ -840,7 +840,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {acc.stats.map((st) => (
-          <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 pt-3 pb-3">
+          <li key={st.l} className="rounded-xl border border-ink/10 bg-soft px-4 pt-3 pb-3">
             <StatViz kind={st.viz} n={st.n} go={seen} />
             <p className={`mt-2 text-2xl leading-none text-ink sm:text-3xl ${/\d\./.test(st.v) ? "font-mono font-bold" : "display"}`}>{st.v}</p>
             <p className="mt-1 text-xs font-semibold capitalize text-ink/60">{st.l}</p>
@@ -1203,7 +1203,7 @@ function Role({
       </button>
       {open &&
         (boxed ? (
-          <div className="border-t-2 border-dashed border-ink/15 bg-[#faf8fe] px-4 pt-8 pb-8 sm:px-6">{children}</div>
+          <div className="border-t-2 border-dashed border-ink/15 bg-soft/50 px-4 pt-8 pb-8 sm:px-6">{children}</div>
         ) : (
           <div className="pt-10">{children}</div>
         ))}
@@ -1220,13 +1220,7 @@ export function CiscoWork() {
   return (
     <section
       id="work"
-      className="scroll-mt-20 py-20 text-ink"
-      style={{
-        backgroundColor: "#f4f0fb",
-        backgroundImage:
-          "linear-gradient(rgba(91,33,182,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(91,33,182,.07) 1px, transparent 1px)",
-        backgroundSize: "32px 32px",
-      }}
+      className="scroll-mt-20 bg-soft py-20 text-ink"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">

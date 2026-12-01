@@ -558,7 +558,7 @@ export const projectGroups = [
           "National Hackathon Winner — Smart India Hackathon — Hardware Edition (Ministry of Agriculture)",
         awardDate: "Jul'19",
         sectionLogoBg: sihLogoBg,
-        sectionBg: "#ffffff",
+        sectionBg: "#f4f1e9",
         sectionLight: true,
         awardDetail:
           "CSIR – Central Scientific Instruments Organization, Chandigarh",

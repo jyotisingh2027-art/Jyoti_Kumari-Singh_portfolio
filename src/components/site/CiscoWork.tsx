@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
+  Award,
+  BookOpen,
+  Mic,
+  Route,
+  Sprout,
+  UserPlus,
   Briefcase,
   ClipboardList,
   Code,
@@ -1006,7 +1012,7 @@ function PortPanel({ ports, cmd, cols }: { ports: Port[]; cmd: string; cols: str
                 {p.suf}
               </p>
               <p className="mt-1 text-sm font-bold">{p.unit}</p>
-              <p className="mt-2 text-xs leading-relaxed text-white/65">{p.what}</p>
+              {p.what && <p className="mt-2 text-xs leading-relaxed text-white/65">{p.what}</p>}
             </li>
           );
         })}
@@ -1028,9 +1034,81 @@ const PROGRAMS = [
   { n: 7, label: "engineers mentored", text: "Trained early-career engineers on ACI upgrades; named ‘Great Mentor’ FY23 by the Data Center Leader." },
 ];
 
+type Initiative = { icon: LucideIcon; title: string; text: string; when: string; award?: string };
+
+const LEADERSHIP: { theme: string; blurb: string; items: Initiative[] }[] = [
+  {
+    theme: "Talent programs",
+    blurb: "Building people from day one to delivery-ready",
+    items: [
+      { icon: GraduationCap, title: "Apprenticeship Program Supervisor", text: "Led a 4-apprentice cohort end to end, from onboarding to business readiness.", when: "2025–26" },
+      { icon: Sprout, title: "Emerging Talent Internship", text: "Ran training for 10 engineers on delivery, technology and automation to make them industry-ready.", when: "2022–24" },
+      { icon: Users, title: "Cross-skill Upskill program", text: "Upskilled 23 engineers with Data Center & BCS leadership for better resource utilisation.", when: "Jun’23" },
+    ],
+  },
+  {
+    theme: "Learning pathways",
+    blurb: "Turning know-how into repeatable onboarding",
+    items: [
+      { icon: Route, title: "Degree pathways", text: "Designed Beginner, Intermediate, Advanced and New-Employee onboarding streams.", when: "May’24" },
+      { icon: BookOpen, title: "New Joinee pathway", text: "Built a SharePoint hub used across teams to get new hires ready to deliver.", when: "Oct’23" },
+      { icon: Award, title: "ACI upgrade training", text: "Trained early-in-career engineers on ACI upgrades.", when: "FY23", award: "‘Great Mentor’ FY23, Data Center Leader" },
+    ],
+  },
+  {
+    theme: "Community & hiring",
+    blurb: "Shaping culture and bringing in talent",
+    items: [
+      { icon: Mic, title: "Lead, Cisco Literati Club", text: "Hosted picture perception, open mic and book review events.", when: "Mar’22–Aug’23" },
+      { icon: UserPlus, title: "Campus Ambassador, Discover Cisco", text: "Supported campus hiring to onboard top talent and guide students.", when: "Mar–Apr’22" },
+    ],
+  },
+];
+
+function Leadership() {
+  return (
+    <div className="mt-8 grid gap-5 lg:grid-cols-3">
+      {LEADERSHIP.map((g, gi) => (
+        <div key={g.theme} className="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm">
+          <div className="flex items-center gap-3">
+            <span className="display grid size-9 place-items-center rounded-lg bg-gold text-lg text-ink">{gi + 1}</span>
+            <div>
+              <p className="display text-xl leading-none text-ink">{g.theme}</p>
+              <p className="mt-1 text-xs text-ink/55">{g.blurb}</p>
+            </div>
+          </div>
+          <ol className="relative mt-5 space-y-4 border-l-2 border-dashed border-ink/15 pl-5">
+            {g.items.map((it) => {
+              const Icon = it.icon;
+              return (
+                <li key={it.title} className="relative">
+                  <span className="absolute top-0.5 -left-[2.05rem] grid size-7 place-items-center rounded-full bg-ink text-gold ring-4 ring-white">
+                    <Icon className="size-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <p className="text-sm font-bold text-ink">{it.title}</p>
+                    <span className="font-mono text-[11px] text-ink/50">{it.when}</span>
+                  </div>
+                  <p className="mt-0.5 text-[13px] leading-snug text-ink/70">{it.text}</p>
+                  {it.award && (
+                    <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold/30 px-2.5 py-1 text-[11px] font-bold text-ink">
+                      <Award className="size-3.5" aria-hidden="true" />
+                      {it.award}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Programs() {
-  const ports: Port[] = PROGRAMS.map((p, i) => ({ port: `Te1/1/${i + 1}`, value: p.n, pre: "", suf: "", unit: p.label, what: p.text }));
-  return <PortPanel ports={ports} cmd="show team neighbors" cols="sm:grid-cols-2 lg:grid-cols-4" />;
+  const ports: Port[] = PROGRAMS.map((p, i) => ({ port: `Te1/1/${i + 1}`, value: p.n, pre: "", suf: "", unit: p.label, what: "" }));
+  return <PortPanel ports={ports} cmd="show team neighbors" cols="grid-cols-2 divide-x lg:grid-cols-4" />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1349,8 +1427,13 @@ export function CiscoWork() {
           </div>
 
           <div className="mt-16">
-            <SubHead icon={Users}>Growing the team</SubHead>
+            <SubHead icon={Users}>Program &amp; leadership</SubHead>
+            <p className="-mt-2 mb-6 max-w-3xl text-base leading-relaxed text-ink/75">
+              Beyond customer delivery, I built Cisco’s early-talent engine: running programs, writing learning pathways and
+              leading community initiatives.
+            </p>
             <Programs />
+            <Leadership />
           </div>
         </Role>
 

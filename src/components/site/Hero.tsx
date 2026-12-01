@@ -56,6 +56,9 @@ export function Hero() {
             {profile.role}
           </span>
         </h1>
+        <p className="mt-6 max-w-2xl animate-rise text-base font-semibold leading-relaxed text-white/90 sm:text-xl">
+          PGP-TBM at Masters’ Union <span className="px-1 text-gold">||</span> Ex-Consulting Engineer at Cisco Customer Experience
+        </p>
         <div className="mt-10 flex animate-rise flex-wrap items-center gap-3">
           <Button asChild size="lg" className="rounded-full px-8">
             <a href={resumeUrl} target="_blank" rel="noopener noreferrer">

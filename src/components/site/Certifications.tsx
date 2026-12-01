@@ -3,7 +3,7 @@ import certifiedStamp from "@/assets/certified-stamp.png";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="surface-paper py-20">
+    <section id="certifications" className="bg-soft py-20 text-paper-foreground">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex items-end gap-4 sm:gap-6">
           <div>
@@ -23,7 +23,7 @@ export function Certifications() {
           {certifications.map((cert) => (
             <li
               key={cert.name}
-              className="flex flex-col items-center rounded-2xl border border-paper-foreground/15 bg-white/60 p-5 text-center transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="flex flex-col items-center rounded-2xl border border-paper-foreground/15 bg-white p-5 text-center transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               {cert.logo ? (
                 <img

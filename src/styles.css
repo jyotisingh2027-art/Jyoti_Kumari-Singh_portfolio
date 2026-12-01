@@ -44,6 +44,7 @@
   --color-ring-offset-background: var(--background);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
+  --color-soft: var(--soft);
   --color-paper: var(--paper);
   --color-paper-foreground: var(--paper-foreground);
   --color-gold: var(--gold);
@@ -140,6 +141,7 @@
   --ink: oklch(0.17 0.055 300); /* deep purple-black */
   --ink-foreground: oklch(0.99 0 0);
   --paper: oklch(0.99 0.003 300); /* white */
+  --soft: #f4f1e9; /* soft background (warm ivory) */
   --paper-foreground: oklch(0.19 0.06 300);
   --gold: oklch(0.9 0.18 95); /* sunny yellow accent */
   --gold-foreground: oklch(0.22 0.07 300);

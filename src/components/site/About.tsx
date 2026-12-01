@@ -68,7 +68,7 @@ export function About() {
       >
         <path
           d="M0,64 C240,120 480,8 720,40 C960,72 1200,120 1440,72 L1440,120 L0,120 Z"
-          fill="var(--paper)"
+          fill="var(--soft)"
         />
       </svg>
     </section>

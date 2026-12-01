@@ -27,7 +27,7 @@ export function Projects() {
                         {("highlightTags" in project ? (project.highlightTags as string[]) : []).map((tag) => (
                           <li
                             key={tag}
-                            className="rounded-full border border-gold/70 px-3 py-1 text-xs font-semibold text-gold"
+                            className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground"
                           >
                             {tag}
                           </li>
@@ -80,7 +80,7 @@ export function Projects() {
                             ...("sectionPattern" in project && project.sectionPattern === "dots"
                               ? {
                                   backgroundImage:
-                                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='2' y='6' width='2' height='2' fill='%23d6cfbd'/%3E%3C/svg%3E\")",
+                                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='2' y='6' width='2' height='2' fill='%23dcd8c9'/%3E%3C/svg%3E\")",
                                   backgroundSize: "12px 12px",
                                 }
                               : {}),
@@ -91,7 +91,7 @@ export function Projects() {
                         <div
                           aria-hidden="true"
                           className={`pointer-events-none absolute -top-6 -bottom-6 left-1/2 w-screen -translate-x-1/2 bg-contain bg-center bg-no-repeat ${
-                            "sectionLight" in project && project.sectionLight ? "opacity-[0.1] grayscale" : "opacity-[0.07] grayscale"
+                            "sectionLight" in project && project.sectionLight ? "opacity-[0.14]" : "opacity-40"
                           }`}
                           style={{ backgroundImage: `url(${String(project.sectionLogoBg)})` }}
                         />
@@ -99,7 +99,7 @@ export function Projects() {
                       <div
                         className={
                           "sectionLight" in project && project.sectionLight
-                            ? "relative font-medium text-ink [&_.opacity-70]:opacity-100 [&_.opacity-80]:opacity-100 [&_.text-gold]:text-ink [&_strong]:text-ink [&_.bg-gold]:bg-gold [&_li]:border-ink/20 [&_.border-sidebar-border]:border-ink/30 [&_a.bg-foreground]:bg-ink [&_a.bg-foreground]:text-white"
+                            ? "relative font-medium text-[#14101c] [&_.opacity-70]:opacity-100 [&_.opacity-80]:opacity-100 [&_.text-gold]:text-amber-800 [&_strong]:text-amber-800 [&_.bg-gold]:bg-gold [&_li]:border-ink/20 [&_.border-sidebar-border]:border-[#14101c]/30 [&_a.bg-foreground]:bg-[#14101c] [&_a.bg-foreground]:text-white"
                             : "relative"
                         }
                       >
@@ -114,7 +114,7 @@ export function Projects() {
                         <div>
                           {"award" in project && project.award ? (
                             <>
-                          <div className="rounded-2xl border border-gold/50 bg-[#343434] p-6 text-white shadow-lift sm:p-8 [&_svg]:text-gold">
+                          <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift sm:p-8">
                             <p className="flex items-start gap-3 text-sm font-bold tracking-wide uppercase sm:text-base">
                               <Trophy className="mt-0.5 size-5 shrink-0" />
                               <span>
@@ -168,7 +168,7 @@ export function Projects() {
                                 {("highlightTags" in project ? (project.highlightTags as string[]) : []).map((tag) => (
                                   <li
                                     key={tag}
-                                    className="rounded-full border border-gold/70 px-4 py-1.5 text-sm font-semibold text-gold"
+                                    className="rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-gold-foreground"
                                   >
                                     {tag}
                                   </li>
@@ -227,7 +227,7 @@ export function Projects() {
 >
                           <div className="relative overflow-hidden rounded-2xl border border-sidebar-border">
                             {"comingSoon" in project && project.comingSoon && (
-                              <span className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full border border-gold/70 px-4 py-2 text-sm font-semibold text-gold shadow-lift">
+                              <span className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-bold text-gold-foreground shadow-lift">
                                 <span className="size-2 animate-pulse rounded-full bg-gold-foreground" />
                                 {String(project.comingSoon)}
                               </span>
@@ -399,7 +399,7 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="overflow-x-clip bg-secondary pt-16 pb-10 text-ink [&_.eyebrow.text-gold]:text-ink/60 [&_strong.text-gold]:text-ink [&_strong.text-gold]:underline [&_strong.text-gold]:decoration-gold [&_strong.text-gold]:decoration-2">
+    <section id="projects" className="surface-ink overflow-x-clip pt-16 pb-10">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -687,16 +687,15 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
       {projects.map((project) => {
         const img = cardImage(project);
         const logo = "titleLogo" in project && project.titleLogo ? String(project.titleLogo) : null;
-        const darkenLogo = "titleLogoDarken" in project && !!project.titleLogoDarken;
         return (
           <li key={project.title}>
             <button
               type="button"
               onClick={() => onOpen(project)}
               aria-label={`Open ${project.title}`}
-              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white text-left text-ink transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lift"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-sidebar-border bg-white/[0.04] text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.07]"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-ink/5">
+              <div className="relative aspect-[16/9] overflow-hidden bg-black/30">
                 {img && (
                   <img
                     src={img}
@@ -712,18 +711,18 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                 )}
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <span className="w-fit rounded-md border border-gold px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink uppercase">
+                <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
                   {CARD_TYPE[project.title] ?? project.category}
                 </span>
                 {logo ? (
-                  <img src={logo} alt={project.title} className={`mt-4 h-10 w-auto max-w-[70%] object-contain object-left ${darkenLogo ? "brightness-0" : ""}`} />
+                  <img src={logo} alt={project.title} className="mt-4 h-10 w-auto max-w-[70%] object-contain object-left" />
                 ) : (
                   <h4 className="display mt-4 text-3xl">{project.title}</h4>
                 )}
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
                   {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
                 </p>
-                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-ink underline-offset-4 group-hover:underline group-hover:decoration-gold">
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-gold">
                   Click to view
 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
@@ -769,7 +768,7 @@ function ProjectModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="surface-ink relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 px-4 pt-6 pb-4 shadow-lift sm:px-6"
+        className="surface-ink relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-4 pt-6 pb-4 shadow-lift sm:px-6"
       >
         <button
           type="button"

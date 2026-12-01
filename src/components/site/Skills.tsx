@@ -30,7 +30,7 @@ export function Skills() {
         className="pointer-events-none absolute inset-0 bg-cover bg-bottom md:bg-fixed"
         style={{ backgroundImage: `url(${workspaceBg})` }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-paper/75" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-paper/35" />
       <div className="relative mx-auto max-w-7xl px-6">
         <p className="eyebrow opacity-60">What I do</p>
         <h2 className="display mt-4 text-5xl sm:text-7xl">
@@ -41,7 +41,7 @@ export function Skills() {
           {skills.map((skill) => (
             <article
               key={skill.title}
-              className="group relative flex flex-col rounded-2xl border border-border bg-white p-8 text-ink shadow-[0_10px_30px_-20px_rgb(32_33_36/0.4)] transition-shadow duration-300 hover:shadow-lift"
+              className="group relative flex flex-col rounded-3xl border border-paper-foreground/25 bg-paper/25 p-8 text-paper-foreground transition-colors duration-300 hover:bg-paper/60"
             >
               {ICONS[skill.title]?.[0] && (
                 <img
@@ -65,7 +65,7 @@ export function Skills() {
                         {group.items.map((item) => (
                           <li
                             key={item}
-                            className="rounded-md border border-border bg-secondary px-3 py-1 text-xs font-medium"
+                            className="rounded-full border border-current/30 bg-white/70 px-3 py-1 text-xs font-semibold"
                           >
                             {item}
                           </li>
@@ -79,7 +79,7 @@ export function Skills() {
                   {skill.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md border border-border bg-secondary px-3 py-1 text-xs font-medium"
+                      className="rounded-full border border-current/30 bg-white/70 px-3 py-1 text-xs font-semibold"
                     >
                       {item}
                     </li>

@@ -22,7 +22,7 @@ const ICONS: Record<string, string[]> = {
 
 export function Skills() {
   return (
-    <section id="skills" className="relative overflow-hidden bg-soft py-28 text-paper-foreground">
+    <section id="skills" className="relative -mt-[2px] overflow-hidden bg-soft py-28 text-paper-foreground">
       <div className="relative mx-auto max-w-7xl px-6">
         <p className="eyebrow opacity-60">What I do</p>
         <h2 className="display mt-4 text-5xl sm:text-7xl">

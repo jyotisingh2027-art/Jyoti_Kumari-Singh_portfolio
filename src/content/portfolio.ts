@@ -186,17 +186,12 @@ export const skills = [
     blurb: "Using AI to build, automate and ship real products end to end.",
     groups: [
       {
-        heading: "Product",
-        items: [
-          "AI Product Development",
-          "Rapid Prototyping",
-          "Prompt Design",
-          "AI-Generated Visuals",
-        ],
+        heading: "AI & ML",
+        items: ["Workflow Automation", "Decision Tree Classifier", "Persona / Scoring Engines"],
       },
       {
-        heading: "Automation & ML",
-        items: ["Workflow Automation (Make.com)", "Decision Tree Classifier", "Persona / Scoring Engines"],
+        heading: "AI Tools",
+        items: ["Claude", "ChatGPT", "Lovable", "Figma Make", "Make.com", "n8n"],
       },
     ],
   }

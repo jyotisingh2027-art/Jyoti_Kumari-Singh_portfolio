@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import heroPortraitAsset from "@/assets/jyoti-hero.png";
 
 const heroPortrait = heroPortraitAsset;
-import { profile, marqueeWords, resumeUrl } from "@/content/portfolio";
+import { profile, resumeUrl } from "@/content/portfolio";
 
 export function Hero() {
   return (
@@ -40,7 +40,7 @@ export function Hero() {
           <Rocket className="size-4" />
           0 → 1 Builder
         </p>
-        <p className="eyebrow animate-rise opacity-80">
+        <p className="eyebrow animate-rise opacity-90" style={{ fontSize: "clamp(0.82rem, 1.1vw, 0.95rem)" }}>
           {profile.availability.split("×").map((part, i) => (
             <span key={i}>
               {i > 0 && <span className="mx-1 align-middle text-xl leading-none font-bold sm:text-2xl">×</span>}
@@ -73,16 +73,15 @@ export function Hero() {
         </div>
       </div>
 
-
-      <div className="surface-ink absolute inset-x-0 bottom-0 flex overflow-hidden py-4">
-        <div className="animate-marquee flex shrink-0 gap-10 pr-10">
-          {[...marqueeWords, ...marqueeWords].map((word, i) => (
-            <span key={`${word}-${i}`} className="display text-xl whitespace-nowrap opacity-90 lowercase">
-              {word} <span className="opacity-40">/</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* Wave into the soft background of the next section */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-24 w-full"
+      >
+        <path d="M0,64 C240,120 480,8 720,40 C960,72 1200,120 1440,72 L1440,121 L0,121 Z" fill="var(--soft)" />
+      </svg>
     </section>
   );
 }

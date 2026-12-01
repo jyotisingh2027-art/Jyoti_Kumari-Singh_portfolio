@@ -1038,13 +1038,21 @@ function Programs() {
 /* ------------------------------------------------------------------ */
 
 /** One role at the company: title and dates on the right, a chevron to expand or hide its work. */
+const RIBBON = "polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%)";
+
 function SubHead({ icon: Icon, children, note }: { icon: LucideIcon; children: ReactNode; note?: string }) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="grid size-10 place-items-center rounded-xl bg-ink text-gold">
-        <Icon className="size-4" aria-hidden="true" />
+      {/* Ribbon banner: gold edge, black body, white label */}
+      <span className="inline-block bg-gold p-[2px]" style={{ clipPath: RIBBON }}>
+        <span
+          className="flex items-center gap-2.5 bg-[#171717] py-2 pr-8 pl-7 sm:py-2.5 sm:pr-10 sm:pl-9"
+          style={{ clipPath: RIBBON }}
+        >
+          <Icon className="size-4 shrink-0 text-gold sm:size-5" aria-hidden="true" />
+          <h4 className="display text-lg tracking-wide text-white uppercase sm:text-2xl">{children}</h4>
+        </span>
       </span>
-      <h4 className="display text-2xl text-ink sm:text-3xl">{children}</h4>
       {note && <span className="w-full text-sm text-ink/60 sm:ml-2 sm:w-auto">{note}</span>}
     </div>
   );

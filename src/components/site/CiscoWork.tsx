@@ -1041,10 +1041,10 @@ function Programs() {
 function SubHead({ icon: Icon, children, note }: { icon: LucideIcon; children: ReactNode; note?: string }) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="grid size-11 -rotate-6 place-items-center rounded-xl bg-ink text-gold">
-        <Icon className="size-5" aria-hidden="true" />
+      <span className="grid size-8 place-items-center rounded-lg bg-ink text-gold">
+        <Icon className="size-4" aria-hidden="true" />
       </span>
-      <h4 className="display text-3xl text-ink sm:text-4xl">{children}</h4>
+      <h4 className="text-sm font-bold uppercase tracking-[0.2em] text-ink/70 sm:text-base">{children}</h4>
       {note && <span className="w-full text-sm text-ink/60 sm:ml-2 sm:w-auto">{note}</span>}
     </div>
   );
@@ -1195,7 +1195,7 @@ function Role({
             <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">{type}</span>
             <span className="text-sm text-ink/60">{dates}</span>
           </span>
-          <span className="display mt-1 block text-2xl leading-tight text-ink sm:text-4xl">{title}</span>
+          <span className="display mt-1 block text-3xl leading-tight text-ink sm:text-5xl">{title}</span>
         </span>
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white">
           {open ? <Minus className="size-5" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}

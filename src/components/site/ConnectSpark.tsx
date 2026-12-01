@@ -139,17 +139,17 @@ export function ConnectSpark({ children }: { children?: ReactNode }) {
             </feMerge>
           </filter>
           <linearGradient id="spark-grad" x1={BOLT_FROM.x} x2={BOLT_TO.x} y1="0" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#c99bff" />
-            <stop offset="0.5" stopColor="#fff6e0" />
-            <stop offset="1" stopColor="#ffb057" />
+            <stop offset="0" stopColor="#d6b875" />
+            <stop offset="0.5" stopColor="#ffffff" />
+            <stop offset="1" stopColor="#d6b875" />
           </linearGradient>
           <radialGradient id="plug-glow-l">
-            <stop offset="0" stopColor="#e4c8ff" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#8b3dff" stopOpacity="0" />
+            <stop offset="0" stopColor="#f4f1e9" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#d6b875" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="plug-glow-r">
-            <stop offset="0" stopColor="#ffe0b8" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#ff7a1a" stopOpacity="0" />
+            <stop offset="0" stopColor="#f4f1e9" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#d6b875" stopOpacity="0" />
           </radialGradient>
         </defs>
 

@@ -24,11 +24,11 @@ export function Preloader() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-background text-accent transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-white text-ink transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
         leaving ? "-translate-y-full" : ""
       }`}
     >
-      <p className="display animate-rise px-6 text-center text-4xl text-foreground sm:text-6xl">
+      <p className="display animate-rise px-6 text-center text-4xl text-ink sm:text-6xl">
         <span className="animate-flicker inline-block">{profile.brand}</span>
       </p>
     </div>

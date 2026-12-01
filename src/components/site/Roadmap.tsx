@@ -98,19 +98,19 @@ function RoadLayer({
 
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block">
-      <path d={d} fill="none" stroke="#e9e4d8" strokeWidth={56} />
-      <path d={d} fill="none" stroke="#3b3942" strokeWidth={48} />
-      <path d={d} fill="none" stroke="#ffd84d" strokeWidth={3} strokeDasharray="16 14" />
+      <path d={d} fill="none" stroke="#f4f1e9" strokeWidth={56} />
+      <path d={d} fill="none" stroke="#343434" strokeWidth={48} />
+      <path d={d} fill="none" stroke="#d6b875" strokeWidth={3} strokeDasharray="16 14" />
       {xs.map((x, i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={17} fill="#ffd84d" stroke="#fdfaf2" strokeWidth={4} />
+          <circle cx={x} cy={y} r={17} fill="#d6b875" stroke="#ffffff" strokeWidth={4} />
           <text
             x={x}
             y={y + 5}
             textAnchor="middle"
             fontSize={14}
             fontWeight={800}
-            fill="#1c1626"
+            fill="#171717"
             fontFamily="Manrope, sans-serif"
           >
             {i + 1}
@@ -140,8 +140,8 @@ function RoadmapCard({
       className={cn(
         "relative rounded-3xl p-4 pt-6 shadow-lift transition-transform duration-300 hover:-translate-y-2",
         right
-          ? "bg-card text-card-foreground"
-          : "border-2 border-ink/15 bg-paper text-paper-foreground",
+          ? "bg-ink text-white"
+          : "border border-ink/15 bg-white text-ink",
       )}
     >
       {"cardBg" in stop && stop.cardBg && (
@@ -164,8 +164,8 @@ function RoadmapCard({
               "cardBgNatural" in stop && stop.cardBgNatural
                 ? "from-black/55 via-black/20"
                 : right
-                  ? "from-card/90 via-card/50"
-                  : "from-paper/85 via-paper/45",
+                  ? "from-ink/90 via-ink/55"
+                  : "from-white/85 via-white/45",
             )}
           />
         </>

@@ -186,8 +186,8 @@ function Marked({ text }: { text: string }) {
 /** Browser-window frame, like a screenshot of a running tool. */
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-lift">
-      <div className="flex items-center gap-2 border-b-2 border-ink bg-[#ecebef] px-3 py-2">
+    <div className="overflow-hidden rounded-2xl border border-ink/12 bg-white shadow-lift">
+      <div className="flex items-center gap-2 border-b border-ink/12 bg-secondary px-3 py-2">
         <span className="size-2.5 rounded-full bg-gold ring-1 ring-ink/30" />
         <span className="size-2.5 rounded-full bg-ink/40" />
         <span className="size-2.5 rounded-full bg-ink/40" />
@@ -275,7 +275,7 @@ function ConfigPushDemo() {
             <p className="mb-1.5 font-bold text-ink/70">1 · Dataset (Excel)</p>
             <table className="w-full border-collapse font-mono">
               <thead>
-                <tr className="bg-[#1f7a46] text-white">
+                <tr className="bg-[#171717] text-white">
                   {["Tenant", "BD", "EPG", "VLAN"].map((h) => (
                     <th key={h} className="px-1.5 py-1 text-left font-semibold">
                       {h}
@@ -302,7 +302,7 @@ function ConfigPushDemo() {
           <div className="flex flex-col gap-2">
             <p className="font-bold text-ink/70">2 · Generated XML</p>
             <pre
-              className={`flex-1 overflow-hidden rounded-lg bg-ink p-2 font-mono text-[10px] leading-snug text-[#c8f7d0] transition-opacity duration-500 ${xml ? "opacity-100" : "opacity-25"}`}
+              className={`flex-1 overflow-hidden rounded-lg bg-ink p-2 font-mono text-[10px] leading-snug text-gold transition-opacity duration-500 ${xml ? "opacity-100" : "opacity-25"}`}
             >{`<fvTenant name="Tenant-A">
   <fvBD name="BD-App"/>
   <fvAp name="App">
@@ -312,14 +312,14 @@ function ConfigPushDemo() {
   </fvAp>
 </fvTenant>`}</pre>
             <p
-              className={`rounded-lg border px-2 py-1.5 font-mono text-[10px] transition-colors duration-500 ${pushed ? "border-[#1f7a46] bg-[#e7f6ec] text-[#1f7a46]" : "border-ink/15 text-ink/40"}`}
+              className={`rounded-lg border px-2 py-1.5 font-mono text-[10px] transition-colors duration-500 ${pushed ? "border-[#171717] bg-secondary text-[#171717]" : "border-ink/15 text-ink/40"}`}
             >
               3 · POST /api/mo/uni.xml → APIC {pushed ? "200 OK" : "…"}
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 px-4 py-2.5">
-          <p className={`text-xs font-bold ${done ? "text-[#1f7a46]" : "text-ink/50"}`}>
+          <p className={`text-xs font-bold ${done ? "text-[#171717]" : "text-ink/50"}`}>
             {done ? "✓ 4 EPGs configured on the fabric · 38 min end to end" : `Parsing rows… ${parsed}/${ROWS.length}`}
           </p>
           <RunButton onClick={() => setRun((x) => x + 1)} label="Run again" />
@@ -364,12 +364,12 @@ function ComplianceDemo() {
               return (
                 <li
                   key={c.dev}
-                  className={`grid grid-cols-[1fr_1.6fr_auto] items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-300 ${state === "fail" ? "bg-[#fde8e8]" : state === "pass" ? "bg-[#eef8f1]" : "bg-ink/[0.03]"}`}
+                  className={`grid grid-cols-[1fr_1.6fr_auto] items-center gap-2 rounded-md px-1.5 py-1 transition-colors duration-300 ${state === "fail" ? "bg-gold/25" : state === "pass" ? "bg-secondary" : "bg-ink/[0.03]"}`}
                 >
                   <span>{c.dev}</span>
                   <span className="truncate">{c.item}</span>
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${state === "fail" ? "bg-[#d93030] text-white" : state === "pass" ? "bg-[#1f7a46] text-white" : "bg-ink/10 text-ink/50"}`}
+                    className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${state === "fail" ? "bg-gold text-ink" : state === "pass" ? "bg-[#171717] text-white" : "bg-ink/10 text-ink/50"}`}
                   >
                     {state === "wait" ? "…" : state.toUpperCase()}
                   </span>
@@ -408,11 +408,11 @@ function CafeDemo() {
       <Frame title="cafe.py · network devices → Excel">
         <div className="p-4">
           <div className="mb-2 flex items-center gap-2 text-[11px] font-bold text-ink/60">
-            <FileSpreadsheet className="size-4 text-[#1f7a46]" aria-hidden="true" />
+            <FileSpreadsheet className="size-4 text-[#171717]" aria-hidden="true" />
             fabric_day2_audit.xlsx
           </div>
           <div className="overflow-hidden rounded-md ring-1 ring-ink/10">
-            <div className="grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] gap-2 bg-[#1f7a46] px-2 py-1.5 font-mono text-[11px] font-bold text-white">
+            <div className="grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] gap-2 bg-[#171717] px-2 py-1.5 font-mono text-[11px] font-bold text-white">
               <span>Node</span>
               <span>Role</span>
               <span>Version</span>
@@ -424,7 +424,7 @@ function CafeDemo() {
               return (
                 <div
                   key={r.node}
-                  className={`grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] items-center gap-2 border-t border-ink/5 px-2 py-1.5 font-mono text-[11px] transition-all duration-300 ${on ? "bg-[#fdf6d8] opacity-100" : "bg-white opacity-30"}`}
+                  className={`grid grid-cols-[1.2fr_0.8fr_1fr_1.2fr_0.6fr] items-center gap-2 border-t border-ink/5 px-2 py-1.5 font-mono text-[11px] transition-all duration-300 ${on ? "bg-secondary opacity-100" : "bg-white opacity-30"}`}
                 >
                   <span>{r.node}</span>
                   <span>{r.role}</span>
@@ -432,13 +432,13 @@ function CafeDemo() {
                   <span className="flex items-center gap-1.5">
                     <span className="h-1.5 flex-1 rounded-full bg-ink/10">
                       <span
-                        className={`block h-1.5 rounded-full transition-all duration-500 ${r.health < 90 ? "bg-[#d97706]" : "bg-[#1f7a46]"}`}
+                        className={`block h-1.5 rounded-full transition-all duration-500 ${r.health < 90 ? "bg-gold" : "bg-[#171717]"}`}
                         style={{ width: on ? `${r.health}%` : "0%" }}
                       />
                     </span>
                     {r.health}
                   </span>
-                  <span className={r.faults ? "font-bold text-[#d93030]" : ""}>{r.faults}</span>
+                  <span className={r.faults ? "font-bold text-ink underline decoration-gold decoration-2" : ""}>{r.faults}</span>
                 </div>
               );
             })}
@@ -480,9 +480,9 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   const doneLeaves = Math.round(progress * LEAVES);
   const doneSpines = progress >= 1 ? 2 : progress > 0.5 ? 1 : 0;
   const nodeX = (i: number) => 40 + i * 64;
-  const gold = "#f5d547";
-  const grey = "#d9d6df";
-  const ink = "#211533";
+  const gold = "#d6b875";
+  const grey = "#dcd8cd";
+  const ink = "#171717";
   const legacy = acc.mode === "migrate";
   return (
     <svg viewBox="0 0 400 210" className="h-auto w-full" role="img" aria-label={`${acc.name} topology prototype`}>
@@ -509,7 +509,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
             width={60}
             height={28}
             rx={7}
-            fill={s < doneSpines ? gold : legacy ? "#efe9da" : "#fff"}
+            fill={s < doneSpines ? gold : legacy ? "#f4f1e9" : "#fff"}
             stroke={ink}
             strokeWidth={2}
           />
@@ -529,7 +529,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
               width={48}
               height={26}
               rx={6}
-              fill={done ? gold : legacy ? "#efe9da" : "#fff"}
+              fill={done ? gold : legacy ? "#f4f1e9" : "#fff"}
               stroke={ink}
               strokeWidth={2}
             />
@@ -537,7 +537,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
               {legacy ? (done ? "new" : "old") : "leaf"}-{l + 1}
             </text>
             {done && (
-              <text x={nodeX(l) + 18} y={113} fontSize={12} fill="#1f7a46" fontWeight={800}>
+              <text x={nodeX(l) + 18} y={113} fontSize={12} fill="#171717" fontWeight={800}>
                 ✓
               </text>
             )}
@@ -546,7 +546,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
           </g>
         );
       })}
-      <text x={200} y={204} textAnchor="middle" fontSize={10} fill="#6b6478">
+      <text x={200} y={204} textAnchor="middle" fontSize={10} fill="#777777">
         Illustrative layout · sample data, no customer details
       </text>
     </svg>
@@ -561,7 +561,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
 const INK = "var(--ink)";
 const GOLD = "var(--gold)";
 const PURPLE = "var(--chart-1)";
-const MUTED = "rgba(30,16,60,.14)";
+const MUTED = "rgba(23,23,23,.12)";
 
 function StatViz({ kind, n = 0, go }: { kind: Viz; n?: number; go: boolean }) {
   const units = kind === "rack" ? Math.ceil(n / 10) : 0;
@@ -651,7 +651,7 @@ function StatViz({ kind, n = 0, go }: { kind: Viz; n?: number; go: boolean }) {
         </svg>
       );
     case "vlan": {
-      const cols = [PURPLE, GOLD, INK, "#22c55e"];
+      const cols = [PURPLE, GOLD, INK, "#777777"];
       return (
         <svg viewBox="0 0 120 56" className="h-16 w-full" preserveAspectRatio="xMinYMid meet" role="img" aria-label="VLANs moved to new lanes">
           {cols.map((c, i) => (
@@ -822,10 +822,10 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
     <div
       ref={ref}
       id={`proj-${slug(acc.name)}`}
-      className="scroll-mt-24 rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--gold)] sm:p-7"
+      className="scroll-mt-24 rounded-2xl border border-ink/12 bg-white p-5 shadow-lift sm:p-7"
     >
       <div className="flex flex-wrap items-center gap-4">
-        <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
+        <span className="display grid size-14 shrink-0 place-items-center rounded-xl bg-ink text-2xl text-gold">
           {String(no).padStart(2, "0")}
         </span>
         <img
@@ -840,7 +840,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {acc.stats.map((st) => (
-          <li key={st.l} className="rounded-xl border border-ink/10 bg-[#f4f0fb] px-4 pt-3 pb-3">
+          <li key={st.l} className="rounded-xl border border-ink/10 bg-secondary px-4 pt-3 pb-3">
             <StatViz kind={st.viz} n={st.n} go={seen} />
             <p className={`mt-2 text-2xl leading-none text-ink sm:text-3xl ${/\d\./.test(st.v) ? "font-mono font-bold" : "display"}`}>{st.v}</p>
             <p className="mt-1 text-xs font-semibold capitalize text-ink/60">{st.l}</p>
@@ -867,7 +867,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
           </ul>
           <ul className="mt-5 flex flex-wrap gap-1.5">
             {acc.tech.map((t) => (
-              <li key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+              <li key={t} className="rounded-full border border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
                 {t}
               </li>
             ))}
@@ -958,9 +958,9 @@ function CountUp({ to, go }: { to: number; go: boolean }) {
 function PortIcon({ up }: { up: boolean }) {
   return (
     <svg viewBox="0 0 44 34" className="h-9 w-12" aria-hidden="true">
-      <path d="M2 4h40v24H30v4H14v-4H2z" fill="#0d0a1a" stroke="rgba(255,255,255,.25)" strokeWidth="1.5" />
+      <path d="M2 4h40v24H30v4H14v-4H2z" fill="#171717" stroke="rgba(255,255,255,.25)" strokeWidth="1.5" />
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-        <rect key={i} x={8 + i * 3.8} y="8" width="2" height="6" rx=".5" fill={up ? "#f5d742" : "rgba(255,255,255,.2)"} style={{ transition: "fill .4s" }} />
+        <rect key={i} x={8 + i * 3.8} y="8" width="2" height="6" rx=".5" fill={up ? "#d6b875" : "rgba(255,255,255,.2)"} style={{ transition: "fill .4s" }} />
       ))}
     </svg>
   );
@@ -978,7 +978,7 @@ function PortPanel({ ports, cmd, cols }: { ports: Port[]; cmd: string; cols: str
   }, [seen]);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-2xl bg-ink text-white shadow-[0_18px_40px_-20px_rgba(20,14,40,.6)]">
+    <div ref={ref} className="overflow-hidden rounded-2xl bg-ink text-white shadow-[0_18px_40px_-20px_rgba(23,23,23,.45)]">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
         <p className="font-mono text-xs text-white/60">
           jyoti-cx-01# <span className="text-white">{cmd}</span>
@@ -995,7 +995,7 @@ function PortPanel({ ports, cmd, cols }: { ports: Port[]; cmd: string; cols: str
               <div className="flex items-center justify-between">
                 <PortIcon up={up} />
                 <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
-                  <span className={`size-2 rounded-full transition-colors duration-300 ${up ? "bg-[#4ade80] shadow-[0_0_8px_#4ade80]" : "bg-white/20"}`} />
+                  <span className={`size-2 rounded-full transition-colors duration-300 ${up ? "bg-gold shadow-[0_0_8px_var(--gold)]" : "bg-white/20"}`} />
                   {up ? "up" : "down"}
                 </span>
               </div>
@@ -1041,7 +1041,7 @@ function Programs() {
 function SubHead({ icon: Icon, children, note }: { icon: LucideIcon; children: ReactNode; note?: string }) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="grid size-11 -rotate-6 place-items-center rounded-xl bg-ink text-gold">
+      <span className="grid size-11 place-items-center rounded-xl bg-ink text-gold">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <h4 className="display text-3xl text-ink sm:text-4xl">{children}</h4>
@@ -1061,7 +1061,7 @@ function Pipeline({ steps }: { steps: Step[] }) {
         return (
           <li key={st.label} className="flex items-center gap-2">
             <span
-              className={`flex items-center gap-2 rounded-xl border-2 border-ink px-2.5 py-1.5 text-xs font-bold ${last ? "bg-gold text-ink" : "bg-white text-ink"}`}
+              className={`flex items-center gap-2 rounded-xl border border-ink/20 px-2.5 py-1.5 text-xs font-bold ${last ? "border-gold bg-gold/20 text-ink" : "bg-white text-ink"}`}
             >
               <Icon className="size-4 shrink-0" aria-hidden="true" />
               {st.label}
@@ -1076,7 +1076,7 @@ function Pipeline({ steps }: { steps: Step[] }) {
 
 function ToolCard({ title, steps, children }: { title: string; steps: Step[]; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+    <div className="rounded-2xl border border-ink/12 bg-white p-5 shadow-lift">
       <p className="display text-2xl text-ink">{title}</p>
       <div className="mt-3">
         <Pipeline steps={steps} />
@@ -1093,7 +1093,7 @@ const pct = (m: number) => `${(m / SPAN) * 100}%`;
 function CareerTimeline({ onPick }: { onPick: (role: "ce" | "intern", target?: string) => void }) {
   const chrono = [...ACCOUNTS].reverse();
   return (
-    <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)] sm:p-7">
+    <div className="rounded-2xl border border-ink/12 bg-white p-5 shadow-lift sm:p-7">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-ink/50">Career map · tap to jump</p>
 
       <div className="relative mt-6 h-6">
@@ -1113,7 +1113,7 @@ function CareerTimeline({ onPick }: { onPick: (role: "ce" | "intern", target?: s
         <button
           type="button"
           onClick={() => onPick("intern")}
-          className="absolute inset-y-0 min-w-6 rounded-lg bg-gold ring-2 ring-ink transition hover:-translate-y-0.5"
+          className="absolute inset-y-0 min-w-6 rounded-lg bg-gold transition hover:-translate-y-0.5"
           style={{ left: 0, width: pct(6) }}
           aria-label="Open CX Consulting Engineer Intern"
         />
@@ -1130,7 +1130,7 @@ function CareerTimeline({ onPick }: { onPick: (role: "ce" | "intern", target?: s
         <button
           type="button"
           onClick={() => onPick("ce")}
-          className="absolute inset-y-0 flex items-center justify-end rounded-lg bg-[var(--chart-1)] px-3 text-left text-xs font-bold text-white ring-2 ring-ink transition hover:-translate-y-0.5 sm:text-sm"
+          className="absolute inset-y-0 flex items-center justify-end rounded-lg bg-ink px-3 text-left text-xs font-bold text-white transition hover:-translate-y-0.5 sm:text-sm"
           style={{ left: pct(7), right: pct(0) }}
         >
           Consulting Engineer · full time
@@ -1143,7 +1143,7 @@ function CareerTimeline({ onPick }: { onPick: (role: "ce" | "intern", target?: s
             <button
               type="button"
               onClick={() => onPick("ce", `proj-${slug(a.name)}`)}
-              className={`flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1.5 text-xs font-bold transition hover:-translate-y-0.5 sm:text-sm ${i === chrono.length - 1 ? "bg-ink text-gold" : "bg-white text-ink"}`}
+              className={`flex items-center gap-2 rounded-full border border-ink/20 px-3 py-1.5 text-xs font-bold transition hover:-translate-y-0.5 sm:text-sm ${i === chrono.length - 1 ? "bg-ink text-gold" : "bg-white text-ink"}`}
             >
               <span className="size-2 rounded-full bg-current" />
               {a.name}
@@ -1178,7 +1178,7 @@ function Role({
   boxed?: boolean;
   children: ReactNode;
 }) {
-  const card = "rounded-2xl border-2 border-ink bg-white shadow-[6px_6px_0_0_var(--gold)]";
+  const card = "rounded-2xl border border-ink/12 bg-white shadow-lift";
   return (
     <div id={id} className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""}`}>
       <button
@@ -1187,7 +1187,7 @@ function Role({
         aria-expanded={open}
         className={`flex w-full items-center gap-4 px-4 py-4 text-left sm:px-6 sm:py-5 ${boxed ? "" : `${card} transition hover:-translate-y-0.5`}`}
       >
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold text-ink ring-2 ring-ink sm:size-14">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-ink text-gold sm:size-14">
           <Icon className="size-6" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
@@ -1203,7 +1203,7 @@ function Role({
       </button>
       {open &&
         (boxed ? (
-          <div className="border-t-2 border-dashed border-ink/15 bg-[#faf8fe] px-4 pt-8 pb-8 sm:px-6">{children}</div>
+          <div className="border-t border-ink/10 bg-secondary/60 px-4 pt-8 pb-8 sm:px-6">{children}</div>
         ) : (
           <div className="pt-10">{children}</div>
         ))}
@@ -1222,9 +1222,9 @@ export function CiscoWork() {
       id="work"
       className="scroll-mt-20 py-20 text-ink"
       style={{
-        backgroundColor: "#f4f0fb",
+        backgroundColor: "var(--color-ivory)",
         backgroundImage:
-          "linear-gradient(rgba(91,33,182,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(91,33,182,.07) 1px, transparent 1px)",
+          "linear-gradient(rgba(23,23,23,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(23,23,23,.045) 1px, transparent 1px)",
         backgroundSize: "32px 32px",
       }}
     >
@@ -1233,7 +1233,7 @@ export function CiscoWork() {
           <div>
             <h2 className="display text-5xl sm:text-6xl">My Work</h2>
             <div className="mt-6 flex items-center gap-4">
-              <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
+              <span className="grid size-20 shrink-0 place-items-center rounded-2xl bg-white p-2 shadow-lift ring-1 ring-ink/12">
                 <img src={ciscoLogo} alt="Cisco" className="w-full" />
               </span>
               <div>
@@ -1280,7 +1280,7 @@ export function CiscoWork() {
             </p>
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
               <CafeDemo />
-              <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+              <div className="rounded-2xl border border-ink/12 bg-white p-5 shadow-lift">
                 <p className="display text-2xl text-ink">How CAFÉ works</p>
                 <div className="mt-3">
                   <Pipeline
@@ -1297,7 +1297,7 @@ export function CiscoWork() {
                       <Code className="size-4" aria-hidden="true" />
                     </span>
                     <span className="pt-1">
-                      <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Built</span>
+                      <span className="mr-1.5 rounded bg-gold/30 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Built</span>
                       A <strong className="text-ink">Python script</strong> that generates data from networking devices in
                       Excel or Notepad format, with no manual collection.
                     </span>
@@ -1307,10 +1307,10 @@ export function CiscoWork() {
                       <FileCheck className="size-4" aria-hidden="true" />
                     </span>
                     <span className="pt-1">
-                      <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Used for</span>
+                      <span className="mr-1.5 rounded bg-gold/30 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">Used for</span>
                       <span className="mt-2 flex flex-wrap gap-1.5">
                         {["ACI Day-2 audits", "Health checks", "Change management"].map((t) => (
-                          <span key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                          <span key={t} className="rounded-full border border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
                             {t}
                           </span>
                         ))}
@@ -1375,7 +1375,7 @@ export function CiscoWork() {
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <ConfigPushDemo />
             <div className="space-y-6">
-              <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
+              <div className="rounded-2xl border border-ink/12 bg-white p-5 shadow-lift">
                 <p className="display text-2xl text-ink">How Dino works</p>
                 <div className="mt-3">
                   <Pipeline
@@ -1424,7 +1424,7 @@ export function CiscoWork() {
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                       <span className="pt-1">
-                        <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">{tag}</span>
+                        <span className="mr-1.5 rounded bg-gold/30 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">{tag}</span>
                         {body}
                       </span>
                     </li>

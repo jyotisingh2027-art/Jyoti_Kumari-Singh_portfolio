@@ -35,7 +35,7 @@ export function IntroReel() {
   if (!heroVideoSrc) return null;
 
   return (
-    <section id="reel" className="relative h-screen w-full overflow-hidden bg-background">
+    <section id="reel" className="relative h-screen w-full overflow-hidden bg-ink text-white">
       <video
         ref={videoRef}
         className="size-full object-cover"
@@ -56,9 +56,9 @@ export function IntroReel() {
           playing ? "opacity-0" : "opacity-100"
         }`}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/30" />
         <div className="absolute inset-x-0 bottom-24 px-6 text-center">
-          <p className="display text-3xl text-foreground sm:text-5xl">{profile.brand}</p>
+          <p className="display text-3xl text-white sm:text-5xl">{profile.brand}</p>
           <p className="eyebrow mt-3 opacity-70">Press play</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function IntroReel() {
       <button
         type="button"
         onClick={goToHero}
-        className="eyebrow absolute right-6 bottom-8 z-10 flex items-center gap-2 text-foreground/80 transition-opacity hover:opacity-100 sm:right-12"
+        className="eyebrow absolute right-6 bottom-8 z-10 flex items-center gap-2 text-white/80 transition-opacity hover:opacity-100 sm:right-12"
       >
         Skip <ArrowDown className="size-4" />
       </button>

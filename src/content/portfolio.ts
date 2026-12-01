@@ -257,7 +257,7 @@ export const projectGroups = [
       {
         index: "00c",
         title: "Nook",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         titleLogo: nookLogo,
@@ -307,7 +307,7 @@ export const projectGroups = [
       {
         index: "00",
         title: "NetFixLab",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         titleLogo: netfixlabLogo,
@@ -365,7 +365,7 @@ export const projectGroups = [
       {
         index: "00b",
         title: "HealVoy",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         category: "Market Research · Medical Tourism in India",
@@ -412,7 +412,7 @@ export const projectGroups = [
       {
         index: "00d",
         title: "WannaGo?",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         category: "Product Concept · Social App",
@@ -460,7 +460,7 @@ export const projectGroups = [
       {
         index: "01",
         title: "HR Tech & Staffing",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         subtitle: "Early Burnout Detection — Workflow",
@@ -515,7 +515,7 @@ export const projectGroups = [
       {
         index: "04",
         title: "Corporate Chaos",
-        sectionBg: "#faf4df",
+        sectionBg: "#f4f1e9",
         sectionPattern: "dots",
         sectionLight: true,
         category: "AI Game",

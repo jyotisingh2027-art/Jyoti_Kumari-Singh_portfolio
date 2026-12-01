@@ -457,7 +457,7 @@ function CafeDemo() {
 
 function ToolTitle({ name, desc }: { name: string; desc?: string }) {
   return (
-    <h5 className="mb-6 text-xl font-bold text-ink sm:text-2xl">
+    <h5 className="mb-5 text-base font-bold text-ink sm:text-lg">
       <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">{name}</span>
       {desc && (
         <>
@@ -1041,10 +1041,10 @@ function Programs() {
 function SubHead({ icon: Icon, children, note }: { icon: LucideIcon; children: ReactNode; note?: string }) {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="grid size-8 place-items-center rounded-lg bg-ink text-gold">
+      <span className="grid size-10 place-items-center rounded-xl bg-ink text-gold">
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <h4 className="text-sm font-bold uppercase tracking-[0.2em] text-ink/70 sm:text-base">{children}</h4>
+      <h4 className="display text-2xl text-ink sm:text-3xl">{children}</h4>
       {note && <span className="w-full text-sm text-ink/60 sm:ml-2 sm:w-auto">{note}</span>}
     </div>
   );
@@ -1357,7 +1357,7 @@ export function CiscoWork() {
           onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
         >
           <SubHead icon={Code}>Automation I built</SubHead>
-          <h5 className="-mt-2 mb-6 text-xl font-bold text-ink sm:text-2xl">
+          <h5 className="mb-5 text-base font-bold text-ink sm:text-lg">
             <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">Dino</span>
             <span className="text-ink/50"> – </span>Config Compliance Performance Tool
           </h5>

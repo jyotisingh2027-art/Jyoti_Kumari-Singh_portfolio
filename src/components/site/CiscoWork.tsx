@@ -480,7 +480,7 @@ function Topology({ acc, progress }: { acc: Account; progress: number }) {
   const doneLeaves = Math.round(progress * LEAVES);
   const doneSpines = progress >= 1 ? 2 : progress > 0.5 ? 1 : 0;
   const nodeX = (i: number) => 40 + i * 64;
-  const gold = "#f5d547";
+  const gold = "#d6b875";
   const grey = "#d9d6df";
   const ink = "#211533";
   const legacy = acc.mode === "migrate";
@@ -960,7 +960,7 @@ function PortIcon({ up }: { up: boolean }) {
     <svg viewBox="0 0 44 34" className="h-9 w-12" aria-hidden="true">
       <path d="M2 4h40v24H30v4H14v-4H2z" fill="#0d0a1a" stroke="rgba(255,255,255,.25)" strokeWidth="1.5" />
       {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-        <rect key={i} x={8 + i * 3.8} y="8" width="2" height="6" rx=".5" fill={up ? "#f5d742" : "rgba(255,255,255,.2)"} style={{ transition: "fill .4s" }} />
+        <rect key={i} x={8 + i * 3.8} y="8" width="2" height="6" rx=".5" fill={up ? "#d6b875" : "rgba(255,255,255,.2)"} style={{ transition: "fill .4s" }} />
       ))}
     </svg>
   );

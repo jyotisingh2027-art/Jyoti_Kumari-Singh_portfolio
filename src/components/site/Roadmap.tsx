@@ -99,10 +99,10 @@ function RoadLayer({
     <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block">
       <path d={d} fill="none" stroke="#e9e4d8" strokeWidth={56} />
       <path d={d} fill="none" stroke="#3b3942" strokeWidth={48} />
-      <path d={d} fill="none" stroke="#ffd84d" strokeWidth={3} strokeDasharray="16 14" />
+      <path d={d} fill="none" stroke="#d6b875" strokeWidth={3} strokeDasharray="16 14" />
       {xs.map((x, i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={17} fill="#ffd84d" stroke="#fdfaf2" strokeWidth={4} />
+          <circle cx={x} cy={y} r={17} fill="#d6b875" stroke="#fdfaf2" strokeWidth={4} />
           <text
             x={x}
             y={y + 5}

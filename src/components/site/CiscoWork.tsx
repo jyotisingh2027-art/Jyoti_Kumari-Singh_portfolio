@@ -1173,8 +1173,8 @@ function ProjectWork() {
             </div>
             <div className="flex flex-1 flex-col p-6">
               <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{acc.what}</span>
-              <h5 className="display mt-4 text-3xl leading-none">{acc.name}</h5>
-              <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/70">
+              <h5 className="sr-only">{acc.name}</h5>
+              <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-ink/70">
                 {acc.story ? acc.story.title : plain(acc.points[0])}
               </p>
               <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">

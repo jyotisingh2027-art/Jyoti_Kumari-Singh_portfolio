@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
+  ChevronDown,
+  CircleCheck,
+  Lightbulb,
+  Target,
+  TriangleAlert,
   Award,
   BookOpen,
   Mic,
@@ -69,6 +74,19 @@ type Account = {
   icons: LucideIcon[];
   stats: { v: string; l: string; viz: Viz; n?: number }[];
   tech: string[];
+  /** Plain-language story card (problem → impact first, details on click). */
+  story?: {
+    title: string;
+    problem: string;
+    did: string;
+    impact: string;
+    before: { label: string; note: string };
+    after: { label: string; note: string };
+    facts: { v: string; l: string }[];
+    analogy: string;
+    whatIf: string;
+    details: { step: string; text: string }[];
+  };
 };
 
 const ACCOUNTS: Account[] = [
@@ -157,7 +175,7 @@ const ACCOUNTS: Account[] = [
     mode: "upgrade",
     from: "4.2(3j)",
     to: "4.2(7f)",
-    devices: 24,
+    devices: 11,
     steps: ["Understand prod", "MOP", "Pre-upgrade failover", "Upgrade", "NRFU sign-off"],
     points: [
       "Upgraded a standalone **ACI fabric from 4.2(3j) to 4.2(7f)** for production readiness.",
@@ -165,6 +183,31 @@ const ACCOUNTS: Account[] = [
     ],
     icons: [Layers, FileText],
     stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)", viz: "upgrade" }, { v: "MOP", l: "written", viz: "checklist" }, { v: "NRFU", l: "signed off", viz: "stamp" }],
+    story: {
+      title: "Keeping a live data centre up to date without breaking it",
+      problem:
+        "Wipro’s data-centre network (Cisco ACI) ran a software version that was reaching end of support, and the team wanted the new features in the latest release.",
+      did: "Planned and ran the upgrade step by step: a written change plan, failover tests before touching anything, then a formal ‘ready for use’ sign-off.",
+      impact: "Upgraded all 11 network devices inside a 3-hour maintenance window, with the network signed off as ready for use.",
+      before: { label: "4.2(3j)", note: "Reaching end of support" },
+      after: { label: "4.2(7f)", note: "Supported, with new features" },
+      facts: [
+        { v: "11", l: "devices upgraded" },
+        { v: "3 hrs", l: "maintenance window" },
+        { v: "3 · 2 · 6", l: "controllers · spines · leaves" },
+      ],
+      analogy:
+        "Like updating your phone before its version stops getting security fixes: you do it overnight, check every app still works, and wake up with new features.",
+      whatIf:
+        "The network would keep running unsupported software: no fixes for new bugs or security gaps, and no access to the new features the business wanted.",
+      details: [
+        { step: "Understand", text: "Mapped how the production fabric was built and what ran on it." },
+        { step: "Plan", text: "Wrote the Method of Procedure (MOP): the exact, step-by-step change plan." },
+        { step: "Test", text: "Ran pre-upgrade failover tests to prove nothing breaks if one part goes down." },
+        { step: "Upgrade", text: "Upgraded the 3 controllers, 2 spines and 6 leaves in order, inside the window." },
+        { step: "Sign-off", text: "Completed the Network Ready for Use (NRFU) checks with the customer." },
+      ],
+    },
     tech: ["Cisco ACI", "MOP", "NRFU", "Release management"],
   }
 ];
@@ -922,11 +965,152 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
   );
 }
 
+function StoryBlock({ acc, no }: { acc: Account; no: number }) {
+  const st = acc.story!;
+  const [open, setOpen] = useState(false);
+  const [run, setRun] = useState(0);
+  const [seen, ref] = useInView<HTMLDivElement>();
+  const TICKS = 12;
+  const n = useStepper(TICKS, 260, seen && open, run);
+  const progress = n / TICKS;
+  const rows: { icon: LucideIcon; tag: string; text: string }[] = [
+    { icon: TriangleAlert, tag: "Problem", text: st.problem },
+    { icon: Workflow, tag: "What I did", text: st.did },
+    { icon: Target, tag: "Impact", text: st.impact },
+  ];
+  return (
+    <div
+      ref={ref}
+      id={`proj-${slug(acc.name)}`}
+      className="scroll-mt-24 rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--gold)] sm:p-7"
+    >
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
+          {String(no).padStart(2, "0")}
+        </span>
+        <img
+          src={acc.logo}
+          alt={`${acc.name} logo`}
+          className={`w-auto max-w-[60%] object-contain sm:max-w-[280px] ${acc.logoTall ? "h-20 sm:h-24" : "h-12 sm:h-16"}`}
+          loading="lazy"
+        />
+        <h5 className="sr-only">{acc.name}</h5>
+      </div>
+      <p className="mt-4 text-lg font-bold text-ink sm:text-xl">{st.title}</p>
+
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <ul className="space-y-4">
+          {rows.map(({ icon: Icon, tag, text }) => (
+            <li key={tag} className="flex gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-gold">
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">{tag}</p>
+                <p className="mt-0.5 text-[15px] leading-relaxed text-ink/80">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="rounded-2xl bg-soft p-4 sm:p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">Before → After</p>
+          <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
+            <div className="rounded-xl border border-dashed border-ink/30 bg-white px-3 py-3 text-center">
+              <p className="font-mono text-lg font-bold text-ink/60">{st.before.label}</p>
+              <p className="mt-1 text-xs text-ink/60">{st.before.note}</p>
+            </div>
+            <span className="grid place-items-center text-ink/50">
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </span>
+            <div className="rounded-xl border-2 border-ink bg-gold/30 px-3 py-3 text-center">
+              <p className="font-mono text-lg font-bold text-ink">{st.after.label}</p>
+              <p className="mt-1 text-xs font-semibold text-ink/80">{st.after.note}</p>
+            </div>
+          </div>
+          <ul className="mt-4 grid grid-cols-3 gap-2">
+            {st.facts.map((f) => (
+              <li key={f.l} className="rounded-xl bg-white px-2 py-2.5 text-center">
+                <p className="display text-xl leading-none text-ink sm:text-2xl">{f.v}</p>
+                <p className="mt-1 text-[11px] leading-tight font-semibold text-ink/60">{f.l}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <p className="flex gap-2.5 rounded-xl border border-ink/10 px-4 py-3 text-sm leading-relaxed text-ink/75">
+          <Lightbulb className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
+          <span>
+            <strong className="text-ink">In simple terms: </strong>
+            {st.analogy}
+          </span>
+        </p>
+        <p className="flex gap-2.5 rounded-xl border border-ink/10 px-4 py-3 text-sm leading-relaxed text-ink/75">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
+          <span>
+            <strong className="text-ink">If this wasn’t done: </strong>
+            {st.whatIf}
+          </span>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-ink/85"
+      >
+        {open ? "Hide the details" : "See how I did it"}
+        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+
+      {open && (
+        <div className="mt-5 grid items-start gap-6 border-t border-ink/10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div>
+            <ol className="space-y-3">
+              {st.details.map((d, i) => (
+                <li key={d.step} className="flex gap-3">
+                  <span className="display grid size-8 shrink-0 place-items-center rounded-full bg-gold text-sm text-ink">{i + 1}</span>
+                  <p className="pt-1 text-sm leading-relaxed text-ink/75">
+                    <strong className="text-ink">{d.step}: </strong>
+                    {d.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {acc.tech.map((t) => (
+                <li key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Frame title={`change-tracker · ${slug(acc.name)}`}>
+            <div className="px-2 pt-2">
+              <Topology acc={acc} progress={progress} />
+            </div>
+            <div className="flex items-center justify-between gap-2 border-t border-ink/10 px-4 py-2.5">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-ink/70">
+                {progress >= 1 && <CircleCheck className="size-4" aria-hidden="true" />}
+                {progress >= 1 ? "Upgrade complete · NRFU passed" : "Upgrading in the maintenance window…"}
+              </p>
+              <RunButton onClick={() => setRun((x) => x + 1)} label="Replay" />
+            </div>
+          </Frame>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProjectWork() {
   return (
     <div className="space-y-8">
       {ACCOUNTS.map((acc, i) => (
-        <ProjectBlock key={acc.name} acc={acc} no={i + 1} />
+        acc.story ? <StoryBlock key={acc.name} acc={acc} no={i + 1} /> : <ProjectBlock key={acc.name} acc={acc} no={i + 1} />
       ))}
     </div>
   );

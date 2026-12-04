@@ -146,7 +146,7 @@ export const skills = [
     title: "AI",
     icon: "ai-1",
     blurb: "Using AI to build, automate and ship real products end to end.",
-    items: ["AI-Assisted Development", "AI Prototyping", "Workflow Automation", "Decision Tree Classifier", "Persona / Scoring Engines"],
+    items: ["AI-Assisted Development", "AI Prototyping", "AI Workflow Automation", "No-Code AI App Building", "Decision Tree Classification (ML)", "Persona / Scoring Engines"],
   },
   {
     title: "Tools",

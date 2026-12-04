@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
+  X,
   ChevronDown,
   CircleCheck,
   Lightbulb,
@@ -1112,13 +1114,81 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
   );
 }
 
-function ProjectWork() {
+function CustomerModal({ acc, no, onClose }: { acc: Account; no: number; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
   return (
-    <div className="space-y-8">
-      {ACCOUNTS.map((acc, i) => (
-        acc.story ? <StoryBlock key={acc.name} acc={acc} no={i + 1} /> : <ProjectBlock key={acc.name} acc={acc} no={i + 1} />
-      ))}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={acc.name}
+      onClick={onClose}
+      className="fixed inset-0 z-[150] overflow-y-auto bg-black/70 p-3 backdrop-blur-sm sm:p-8"
+    >
+      <div onClick={(e) => e.stopPropagation()} className="relative mx-auto max-w-6xl">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="sticky top-0 z-20 float-right -mb-11 grid size-11 place-items-center rounded-full bg-white text-black shadow-lift transition-transform hover:scale-105"
+        >
+          <X className="size-5" />
+        </button>
+        {acc.story ? <StoryBlock acc={acc} no={no} /> : <ProjectBlock acc={acc} no={no} />}
+      </div>
     </div>
+  );
+}
+
+const plain = (t: string) => t.replace(/\*\*/g, "");
+
+function ProjectWork() {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  return (
+    <>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {ACCOUNTS.map((acc, i) => (
+          <button
+            key={acc.name}
+            type="button"
+            onClick={() => setOpenIdx(i)}
+            aria-label={`Open ${acc.name} project`}
+            className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white text-left text-ink shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--chart-1)]/40 hover:shadow-lift"
+          >
+            <div className="relative grid aspect-[16/9] place-items-center bg-soft px-10">
+              <span className="display absolute top-4 left-4 grid size-11 -rotate-6 place-items-center rounded-xl bg-gold text-lg text-ink ring-2 ring-ink">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <img
+                src={acc.logo}
+                alt={`${acc.name} logo`}
+                className={`w-auto max-w-[75%] object-contain transition-transform duration-300 group-hover:scale-105 ${acc.logoTall ? "h-24" : "h-14"}`}
+                loading="lazy"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{acc.what}</span>
+              <h5 className="display mt-4 text-3xl leading-none">{acc.name}</h5>
+              <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/70">
+                {acc.story ? acc.story.title : plain(acc.points[0])}
+              </p>
+              <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
+                Click to view <ArrowUpRight className="size-4" aria-hidden="true" />
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+      {openIdx !== null && <CustomerModal acc={ACCOUNTS[openIdx]} no={openIdx + 1} onClose={() => setOpenIdx(null)} />}
+    </>
   );
 }
 

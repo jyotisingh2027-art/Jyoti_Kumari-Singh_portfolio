@@ -40,11 +40,11 @@ export const profile = {
 
 export const navLinks = [
   { label: "About Me", href: "#home" },
-  { label: "Journey", href: "#journey" },
-  { label: "Skills", href: "#skills" },
-  { label: "Certifications", href: "#certifications" },
   { label: "My Work", href: "#work" },
   { label: "My Creation", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
 

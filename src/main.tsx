@@ -23,10 +23,10 @@ function App() {
       <main>
         <IntroReel />
         <Hero />
-        <Skills />
-        <Certifications />
         <CiscoWork />
         <Projects />
+        <Skills />
+        <Certifications />
         <Roadmap />
         <Contact />
       </main>

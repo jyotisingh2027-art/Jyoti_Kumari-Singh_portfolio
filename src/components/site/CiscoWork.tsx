@@ -1557,61 +1557,9 @@ function Role({
   );
 }
 
-export function CiscoWork() {
-  const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: true });
-  const pick = (role: "ce" | "intern", target?: string) => {
-    setOpen((o) => ({ ...o, [role]: true }));
-    window.setTimeout(() => document.getElementById(target ?? `role-${role}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  };
+function CafeDetail() {
   return (
-    <section
-      id="work"
-      className="scroll-mt-20 bg-soft py-20 text-ink"
-    >
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-          <div>
-            <h2 className="display text-5xl sm:text-6xl">My Work</h2>
-            <div className="mt-6 flex items-center gap-4">
-              <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
-                <img src={ciscoLogo} alt="Cisco" className="w-full" />
-              </span>
-              <div>
-                <h3 className="display text-4xl sm:text-5xl">
-                  <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
-                </h3>
-                <p className="mt-2 text-sm">
-                  <strong>Bengaluru (India)</strong> <span className="text-ink/60">· Jan 2020 – Jun 2026</span>
-                </p>
-              </div>
-            </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed">
-              Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
-              the automation that made those changes faster and safer.
-            </p>
-          </div>
-          <CareerTimeline onPick={pick} />
-        </div>
-
-        <Role
-          id="role-ce"
-          icon={Briefcase}
-          title="Consulting Engineer"
-          dates="Aug 2020 – Jun 2026"
-          type="Full time"
-          boxed
-          open={open.ce}
-          onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
-        >
-          <SubHead icon={Network}>
-            Customers I worked for
-          </SubHead>
-          <ProjectWork />
-
-          <div className="mt-16">
-            <SubHead icon={Code}>
-              Automation tools I built
-            </SubHead>
+    <>
             <ToolTitle name="CAFÉ" desc="Network Automation Tool" />
             <p className="-mt-3 mb-8 max-w-3xl text-base leading-relaxed text-ink/75 sm:text-lg">
               CAFÉ turns device data collection into a one-step script: engineers get clean{" "}
@@ -1660,8 +1608,13 @@ export function CiscoWork() {
                 </ul>
               </div>
             </div>
+    </>
+  );
+}
 
-            <div className="mt-12">
+function McvDetail() {
+  return (
+    <>
               <ToolTitle name="Migration Compliance Validation" />
               <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <ComplianceDemo />
@@ -1678,36 +1631,42 @@ export function CiscoWork() {
                   cutting validation time by 56%.
                 </ToolCard>
               </div>
-            </div>
-          </div>
+    </>
+  );
+}
 
-          <div className="mt-16">
-            <SubHead icon={Timer}>Impact in numbers</SubHead>
-            <ImpactCards />
-          </div>
+const TOOLS: {
+  name: string;
+  tag: string;
+  file: string;
+  icon: LucideIcon;
+  summary: string;
+  impact: string;
+  Detail: () => JSX.Element;
+}[] = [
+  {
+    name: "CAFÉ",
+    tag: "Network Automation Tool",
+    file: "cafe.py",
+    icon: FileSpreadsheet,
+    summary: "Turns device data collection into a one-step script: clean Excel or Notepad reports straight from the network.",
+    impact: "ACI Day-2 audits · health checks",
+    Detail: CafeDetail,
+  },
+  {
+    name: "Migration Compliance Validation",
+    tag: "Pre/post-migration checks",
+    file: "validate.py",
+    icon: FileCheck,
+    summary: "Automated pre- and post-migration compliance checks used by 100+ Cisco consulting engineers.",
+    impact: "−56% validation time",
+    Detail: McvDetail,
+  },
+];
 
-          <div className="mt-16">
-            <SubHead icon={Users}>Program &amp; leadership</SubHead>
-            <p className="-mt-2 mb-6 max-w-3xl text-base leading-relaxed text-ink/75">
-              Beyond customer delivery, I built Cisco’s early-talent engine: running programs, writing learning pathways and
-              leading community initiatives.
-            </p>
-            <Programs />
-            <Leadership />
-          </div>
-        </Role>
-
-        <Role
-          id="role-intern"
-          icon={GraduationCap}
-          title="CX Consulting Engineer Intern"
-          dates="Jan 2020 – Jun 2020"
-          type="Internship"
-          boxed
-          open={open.intern}
-          onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
-        >
-          <SubHead icon={Code}>Automation I built</SubHead>
+function DinoDetail() {
+  return (
+    <>
           <h5 className="mb-5 text-base font-bold text-ink sm:text-lg">
             <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">Dino</span>
             <span className="text-ink/50"> – </span>Config Compliance Performance Tool
@@ -1783,6 +1742,186 @@ export function CiscoWork() {
               />
             </div>
           </div>
+    </>
+  );
+}
+
+const INTERN_TOOLS: typeof TOOLS = [
+  {
+    name: "Dino",
+    tag: "Config Compliance Performance Tool",
+    file: "dino.internal",
+    icon: Workflow,
+    summary: "Turns bulk Cisco ACI configuration into a self-serve web workflow: upload Excel, Dino converts and deploys it.",
+    impact: "−80% manual deployment effort",
+    Detail: DinoDetail,
+  },
+];
+
+function ToolGallery({ tools = TOOLS }: { tools?: typeof TOOLS }) {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const tool = openIdx === null ? null : tools[openIdx];
+  useEffect(() => {
+    if (!tool) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenIdx(null);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [tool]);
+  return (
+    <>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {tools.map((t, i) => {
+          const Icon = t.icon;
+          return (
+            <button
+              key={t.name}
+              type="button"
+              onClick={() => setOpenIdx(i)}
+              aria-label={`Open ${t.name}`}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white text-left text-ink shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--chart-1)]/40 hover:shadow-lift"
+            >
+              <div className="relative flex aspect-[16/9] flex-col justify-between bg-ink p-5">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-gold" />
+                  <span className="size-2.5 rounded-full bg-white/25" />
+                  <span className="size-2.5 rounded-full bg-white/25" />
+                  <span className="ml-2 font-mono text-[11px] text-white/50">{t.file}</span>
+                </div>
+                <span className="grid size-16 place-items-center self-center rounded-2xl bg-gold text-ink transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="size-8" aria-hidden="true" />
+                </span>
+                <span className="self-start rounded-full border border-gold/50 px-2.5 py-0.5 font-mono text-[11px] text-gold">{t.impact}</span>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{t.tag}</span>
+                <h5 className="display mt-4 text-3xl leading-none">{t.name}</h5>
+                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/70">{t.summary}</p>
+                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
+                  Click to view <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+      {tool && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={tool.name}
+          onClick={() => setOpenIdx(null)}
+          className="fixed inset-0 z-[150] overflow-y-auto bg-black/70 p-3 backdrop-blur-sm sm:p-8"
+        >
+          <div onClick={(e) => e.stopPropagation()} className="relative mx-auto max-w-6xl">
+            <button
+              type="button"
+              onClick={() => setOpenIdx(null)}
+              aria-label="Close"
+              className="sticky top-0 z-20 float-right -mb-11 grid size-11 place-items-center rounded-full bg-white text-black shadow-lift transition-transform hover:scale-105"
+            >
+              <X className="size-5" />
+            </button>
+            <div className="rounded-2xl border-2 border-ink bg-soft p-5 pt-8 shadow-[6px_6px_0_0_var(--gold)] sm:p-8">
+              <tool.Detail />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function CiscoWork() {
+  const [open, setOpen] = useState<{ ce: boolean; intern: boolean }>({ ce: true, intern: true });
+  const pick = (role: "ce" | "intern", target?: string) => {
+    setOpen((o) => ({ ...o, [role]: true }));
+    window.setTimeout(() => document.getElementById(target ?? `role-${role}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
+  return (
+    <section
+      id="work"
+      className="scroll-mt-20 bg-soft py-20 text-ink"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+          <div>
+            <h2 className="display text-5xl sm:text-6xl">My Work</h2>
+            <div className="mt-6 flex items-center gap-4">
+              <span className="grid size-20 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white p-2 shadow-[4px_4px_0_0_var(--gold)] ring-2 ring-ink">
+                <img src={ciscoLogo} alt="Cisco" className="w-full" />
+              </span>
+              <div>
+                <h3 className="display text-4xl sm:text-5xl">
+                  <span className="bg-[linear-gradient(transparent_58%,var(--gold)_58%,var(--gold)_92%,transparent_92%)] px-1">Cisco</span>
+                </h3>
+                <p className="mt-2 text-sm">
+                  <strong>Bengaluru (India)</strong> <span className="text-ink/60">· Jan 2020 – Jun 2026</span>
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              Five-plus years delivering data-centre networks for global banks, healthcare and tech companies, and building
+              the automation that made those changes faster and safer.
+            </p>
+          </div>
+          <CareerTimeline onPick={pick} />
+        </div>
+
+        <Role
+          id="role-ce"
+          icon={Briefcase}
+          title="Consulting Engineer"
+          dates="Aug 2020 – Jun 2026"
+          type="Full time"
+          boxed
+          open={open.ce}
+          onToggle={() => setOpen((o) => ({ ...o, ce: !o.ce }))}
+        >
+          <SubHead icon={Network}>
+            Customers I worked for
+          </SubHead>
+          <ProjectWork />
+
+          <div className="mt-16">
+            <SubHead icon={Code}>
+              Automation tools I built
+            </SubHead>
+            <ToolGallery />
+          </div>
+
+          <div className="mt-16">
+            <SubHead icon={Timer}>Impact in numbers</SubHead>
+            <ImpactCards />
+          </div>
+
+          <div className="mt-16">
+            <SubHead icon={Users}>Program &amp; leadership</SubHead>
+            <p className="-mt-2 mb-6 max-w-3xl text-base leading-relaxed text-ink/75">
+              Beyond customer delivery, I built Cisco’s early-talent engine: running programs, writing learning pathways and
+              leading community initiatives.
+            </p>
+            <Programs />
+            <Leadership />
+          </div>
+        </Role>
+
+        <Role
+          id="role-intern"
+          icon={GraduationCap}
+          title="CX Consulting Engineer Intern"
+          dates="Jan 2020 – Jun 2020"
+          type="Internship"
+          boxed
+          open={open.intern}
+          onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
+        >
+          <SubHead icon={Code}>Automation I built</SubHead>
+          <ToolGallery tools={INTERN_TOOLS} />
         </Role>
       </div>
     </section>

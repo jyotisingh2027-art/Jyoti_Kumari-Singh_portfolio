@@ -131,70 +131,38 @@ export const stats = [
 
 export const skills = [
   {
-    title: "Business Skills",
-    blurb: "Delivery-focused practices that keep people, process and outcomes aligned.",
+    title: "Networking",
+    icon: "tech-12",
+    blurb: "Designing, migrating and upgrading enterprise data-centre networks.",
+    items: ["Routing & Switching", "Data Center & Cloud Networking", "Cisco ACI", "Nexus, Arista, Catalyst", "CML, GNS3, Packet Tracer"],
+  },
+  {
+    title: "Software",
+    icon: "tech-1",
+    blurb: "Scripting and building the pieces that automate the work.",
+    items: ["Python", "HTML/CSS/JavaScript", "REST API", "Git"],
+  },
+  {
+    title: "AI",
+    icon: "ai-1",
+    blurb: "Using AI to build, automate and ship real products end to end.",
+    items: ["AI-Assisted Development", "AI Prototyping", "Workflow Automation", "Decision Tree Classifier", "Persona / Scoring Engines"],
+  },
+  {
+    title: "Tools",
+    icon: "tech-9",
+    blurb: "What I build, track and ship with.",
     items: [
-      "Stakeholder Management",
-      "Agile Methodology",
-      "Industry Standard Deliverables",
+      "Claude", "Claude Code", "ChatGPT", "Lovable", "Figma Make", "Make.com", "n8n", "Jira", "Confluence",
+      "Postman", "GitHub", "Supabase", "PostHog", "Microsoft Clarity", "Visio", "MS Office",
     ],
   },
   {
-    title: "Technical Skills",
-    blurb: "Hands-on expertise across networks, software and tooling.",
-    groups: [
-      {
-        heading: "Networks",
-        items: [
-          "Routing & Switching",
-          "Data Center & Cloud",
-          "Network Simulator: CML, GNS3, Packet Tracer",
-          "Products: Nexus, Arista, Catalyst",
-        ],
-      },
-      {
-        heading: "Software",
-        items: [
-          "SDLC",
-          "HTML5",
-          "Python",
-          "JavaScript",
-          "CSS3",
-          "PHP",
-          "Bootstrap",
-          "Git",
-          "REST API",
-          "Postman",
-        ],
-      },
-      {
-        heading: "Tools",
-        items: [
-          "MS Office",
-          "PowerPoint",
-          "Visio",
-          "SharePoint",
-          "Jira",
-          "Kanban",
-          "Confluence",
-        ],
-      },
-    ],
-  },,
-  {
-    title: "AI Skills",
-    blurb: "Using AI to build, automate and ship real products end to end.",
-    groups: [
-      {
-        heading: "AI & ML",
-        items: ["Workflow Automation", "Decision Tree Classifier", "Persona / Scoring Engines"],
-      },
-      {
-        heading: "AI Tools",
-        items: ["Claude", "ChatGPT", "Lovable", "Figma Make", "Make.com", "n8n"],
-      },
-    ],
-  }
+    title: "Business",
+    icon: "business-1",
+    blurb: "Delivery-focused practices that keep people, process and outcomes aligned.",
+    items: ["Stakeholder Management", "Agile Methodology", "Cross-functional Collaboration", "Problem Solving", "Industry Documentation"],
+  },
 ];
 
 export const certifications: {

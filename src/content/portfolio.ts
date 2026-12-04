@@ -168,18 +168,28 @@ export const skills = [
 export const certifications: {
   name: string;
   provider: string;
-  date: string;
+  date?: string;
   /** Short issuer mark shown until an official logo file is added via `logo`. */
   mark: string;
   logo?: string;
+  /** Several certifications from one issuer, shown inside a single card. */
+  list?: { name: string; date: string }[];
 }[] = [
-  { name: "Cisco Certified Specialist – Data Center Core (DCCOR)", provider: "Cisco", date: "Mar’24", mark: "CISCO", logo: ciscoLogo },
+  {
+    name: "Cisco Certified",
+    provider: "Cisco",
+    mark: "CISCO",
+    logo: ciscoLogo,
+    list: [
+      { name: "Data Center Core (DCCOR)", date: "Mar’24" },
+      { name: "Network Associate (CCNA)", date: "Jul’20" },
+      { name: "DevNet Associate (DEVASC)", date: "Jun’20" },
+    ],
+  },
   { name: "Google Project Management Certificate", provider: "Google", date: "Jun’23", mark: "G", logo: googleLogo },
   { name: "Agile Project Management Course", provider: "AgileKB via Udemy", date: "Feb’23", mark: "A", logo: agilekbLogo },
   { name: "Ansible for Network Automation (D0457)", provider: "Red Hat", date: "Jan’23", mark: "RH", logo: redhatLogo },
   { name: "VMware Certified Specialist", provider: "VMware", date: "Sep’22", mark: "VM", logo: vmwareLogo },
-  { name: "Cisco Certified Network Associate (CCNA)", provider: "Cisco", date: "Jul’20", mark: "CISCO", logo: ciscoLogo },
-  { name: "Cisco DevNet Associate (DEVASC)", provider: "Cisco", date: "Jun’20", mark: "CISCO", logo: ciscoLogo },
 ];
 
 import sectorMapAsset from "@/assets/sector-map.pdf?url";

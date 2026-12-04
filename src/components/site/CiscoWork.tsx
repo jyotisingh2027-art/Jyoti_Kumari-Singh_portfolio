@@ -1164,9 +1164,6 @@ function ProjectWork() {
             className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white text-left text-ink shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--chart-1)]/40 hover:shadow-lift"
           >
             <div className="relative grid aspect-[16/9] place-items-center bg-soft px-10">
-              <span className="display absolute top-4 left-4 grid size-11 -rotate-6 place-items-center rounded-xl bg-gold text-lg text-ink ring-2 ring-ink">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <img
                 src={acc.logo}
                 alt={`${acc.name} logo`}

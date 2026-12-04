@@ -69,6 +69,8 @@ type Account = {
   from: string;
   to: string;
   devices: number;
+  /** Leaf count drawn in the topology (defaults to LEAVES). */
+  leaves?: number;
   steps: string[];
   points: string[];
   icons: LucideIcon[];
@@ -175,7 +177,8 @@ const ACCOUNTS: Account[] = [
     mode: "upgrade",
     from: "4.2(3j)",
     to: "4.2(7f)",
-    devices: 11,
+    devices: 8,
+    leaves: 3,
     steps: ["Understand prod", "MOP", "Pre-upgrade failover", "Upgrade", "NRFU sign-off"],
     points: [
       "Upgraded a standalone **ACI fabric from 4.2(3j) to 4.2(7f)** for production readiness.",
@@ -188,13 +191,15 @@ const ACCOUNTS: Account[] = [
       problem:
         "Wipro’s data-centre network (Cisco ACI) ran a software version that was reaching end of support, and the team wanted the new features in the latest release.",
       did: "Planned and ran the upgrade step by step: a written change plan, failover tests before touching anything, then a formal ‘ready for use’ sign-off.",
-      impact: "Upgraded all 11 network devices inside a 3-hour maintenance window, with the network signed off as ready for use.",
+      impact:
+        "Upgraded all 8 physical devices in a 13-hour maintenance window with only 3 hours of downtime, and the network signed off as ready for use.",
       before: { label: "4.2(3j)", note: "Reaching end of support" },
       after: { label: "4.2(7f)", note: "Supported, with new features" },
       facts: [
-        { v: "11", l: "devices upgraded" },
-        { v: "3 hrs", l: "maintenance window" },
-        { v: "3 · 2 · 6", l: "controllers · spines · leaves" },
+        { v: "8", l: "physical devices" },
+        { v: "3 · 2 · 3", l: "APIC · spines · leaves" },
+        { v: "3 hrs", l: "downtime" },
+        { v: "13 hrs", l: "maintenance window" },
       ],
       analogy:
         "Like updating your phone before its version stops getting security fixes: you do it overnight, check every app still works, and wake up with new features.",
@@ -204,7 +209,7 @@ const ACCOUNTS: Account[] = [
         { step: "Understand", text: "Mapped how the production fabric was built and what ran on it." },
         { step: "Plan", text: "Wrote the Method of Procedure (MOP): the exact, step-by-step change plan." },
         { step: "Test", text: "Ran pre-upgrade failover tests to prove nothing breaks if one part goes down." },
-        { step: "Upgrade", text: "Upgraded the 3 controllers, 2 spines and 6 leaves in order, inside the window." },
+        { step: "Upgrade", text: "Upgraded the 3 APIC controllers, 2 spines and 3 leaves in order, keeping downtime to 3 hours." },
         { step: "Sign-off", text: "Completed the Network Ready for Use (NRFU) checks with the customer." },
       ],
     },
@@ -522,13 +527,14 @@ function ToolTitle({ name, desc }: { name: string; desc?: string }) {
 /* Prototype 3: account switcher with a live topology                   */
 /* ------------------------------------------------------------------ */
 
-const LEAVES = 6;
+const LEAF_COUNT = 6;
 
 function Topology({ acc, progress }: { acc: Account; progress: number }) {
   // progress: 0..1 share of devices done
+  const LEAVES = acc.leaves ?? LEAF_COUNT;
   const doneLeaves = Math.round(progress * LEAVES);
   const doneSpines = progress >= 1 ? 2 : progress > 0.5 ? 1 : 0;
-  const nodeX = (i: number) => 40 + i * 64;
+  const nodeX = (i: number) => 200 + (i - (LEAVES - 1) / 2) * 64;
   const gold = "#d6b875";
   const grey = "#d9d6df";
   const ink = "#211533";
@@ -1028,7 +1034,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
               <p className="mt-1 text-xs font-semibold text-ink/80">{st.after.note}</p>
             </div>
           </div>
-          <ul className="mt-4 grid grid-cols-3 gap-2">
+          <ul className="mt-4 grid grid-cols-2 gap-2">
             {st.facts.map((f) => (
               <li key={f.l} className="rounded-xl bg-white px-2 py-2.5 text-center">
                 <p className="display text-xl leading-none text-ink sm:text-2xl">{f.v}</p>

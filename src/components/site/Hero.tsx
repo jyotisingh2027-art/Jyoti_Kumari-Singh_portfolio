@@ -57,7 +57,8 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-6 max-w-2xl animate-rise text-base font-semibold leading-relaxed text-white/90 sm:text-xl">
-          PGP-TBM at Masters’ Union <span className="px-1 text-gold">||</span> Ex-Consulting Engineer at Cisco Customer Experience (5+ years)
+          Business professional with 5.9 years of customer-facing network consulting and engineering at Cisco, currently
+          pursuing a PGP-TBM at Masters’ Union to build at the intersection of technology and business.
         </p>
         <div className="mt-10 flex animate-rise flex-wrap items-center gap-3">
           <Button asChild size="lg" className="rounded-full px-8">

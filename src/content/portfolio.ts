@@ -140,7 +140,7 @@ export const skills = [
     title: "Software",
     icon: "tech-1",
     blurb: "Scripting and building the pieces that automate the work.",
-    items: ["Python", "HTML/CSS/JavaScript", "REST API", "Git"],
+    items: ["Python", "HTML/CSS/JavaScript", "REST API", "GitHub"],
   },
   {
     title: "AI",

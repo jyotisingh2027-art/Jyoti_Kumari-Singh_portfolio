@@ -999,7 +999,7 @@ function ProjectBlock({ acc, no }: { acc: Account; no: number }) {
 
 function StoryBlock({ acc, no }: { acc: Account; no: number }) {
   const st = acc.story!;
-  const [open, setOpen] = useState(false);
+  const open = true;
   const [run, setRun] = useState(0);
   const [seen, ref] = useInView<HTMLDivElement>();
   const TICKS = 12;
@@ -1129,18 +1129,13 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-ink/85"
-      >
-        {open ? "Hide the details" : "See how I did it"}
-        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
-      </button>
+      <p className="mt-6 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-ink">
+        <Workflow className="size-4" aria-hidden="true" />
+        How I did it
+      </p>
 
       {open && (
-        <div className="mt-5 grid items-start gap-6 border-t border-ink/10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="mt-3 grid items-start gap-6 border-t border-ink/10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
             <ol className="space-y-3">
               {st.details.map((d, i) => (

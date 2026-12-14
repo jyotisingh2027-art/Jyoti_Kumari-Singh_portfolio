@@ -69,6 +69,82 @@ export function Projects() {
                     heading: string;
                     items: string[];
                   }[];
+                  if ("wide" in project && project.wide && awardPhoto) {
+                    const [headline, ...rest] = String("award" in project ? project.award : "").split(" — ");
+                    const highlights = ("highlights" in project ? project.highlights : []) as { label: string; text: string }[];
+                    const skillsUsed = ("skillsUsed" in project ? project.skillsUsed : project.tags) as string[];
+                    return (
+                      <article
+                        key={project.index}
+                        className="relative left-1/2 flex min-h-[calc(100svh-64px)] w-screen max-w-[1680px] -translate-x-1/2 items-center px-6 py-8 text-[#14101c] lg:px-10"
+                      >
+                        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+                          <div>
+                            <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:p-8">
+                              <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase">
+                                <Trophy className="size-5 shrink-0" />
+                                {String("awardDate" in project ? project.awardDate : project.year)}
+                              </p>
+                              <p className="display mt-2 text-4xl leading-[0.95] sm:text-5xl xl:text-6xl">{headline}</p>
+                              <p className="mt-2 text-xl leading-snug font-bold xl:text-2xl">{rest.join(" — ")}</p>
+                            </div>
+                            <p className="eyebrow mt-6 opacity-60">Project</p>
+                            <h4 className="mt-1 text-lg leading-snug font-bold">{project.title}</h4>
+                            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
+                              {highlights.map((h) => (
+                                <li key={h.label} className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-3 py-2.5">
+                                  <span className="display text-xl text-amber-800">{h.label}</span>
+                                  <span className="text-[15px] leading-snug font-medium">{h.text}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <ul className="mt-4 flex flex-wrap gap-1.5">
+                              {skillsUsed.map((tag) => (
+                                <li key={tag} className="rounded-full border border-ink/25 bg-white/70 px-3 py-1 text-[13px] font-semibold">
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setLightbox(awardPhoto)}
+                              aria-label={`Open photo: ${awardPhoto.caption}`}
+                              className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/15"
+                            >
+                              <img
+                                src={awardPhoto.src}
+                                alt={awardPhoto.alt}
+                                className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]"
+                              />
+                            </button>
+                            <ul className="mt-3 grid grid-cols-4 gap-3">
+                              {gallery.map((photo) => (
+                                <li key={photo.src}>
+                                  <button
+                                    type="button"
+                                    onClick={() => setLightbox(photo)}
+                                    aria-label={`Open photo: ${photo.caption}`}
+                                    title={photo.caption}
+                                    className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-xl border border-ink/15"
+                                  >
+                                    <img
+                                      src={photo.src}
+                                      alt={photo.alt}
+                                      loading="lazy"
+                                      className={`aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover/photo:scale-105 ${photo.anchorTop ? "object-top" : "object-center"}`}
+                                    />
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                            <p className="mt-2 text-xs opacity-60">Click any photo to enlarge</p>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  }
                   return (
                     <article
                       key={project.index}

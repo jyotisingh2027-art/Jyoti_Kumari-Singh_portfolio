@@ -1,4 +1,3 @@
-import headingPostGrad from "@/assets/heading-post-graduation.webp";
 import netfixlabLogo from "@/assets/netfixlab/logo.png";
 import nookLogo from "@/assets/nook/logo.png";
 import muLogoFull from "@/assets/mu-logo-full.png";
@@ -225,7 +224,7 @@ export type ProjectPhoto = { src: string; alt: string; caption: string; anchorTo
 export const projectGroups = [
   {
     heading: "Post-Graduation",
-    headingImage: headingPostGrad,
+    hideHeading: true,
     projects: [
       {
         index: "00c",
@@ -532,6 +531,15 @@ export const projectGroups = [
         awardDate: "Jul'19",
         sectionBg: "#f4f1e9",
         wide: true,
+        highlights: [
+          { label: "Built", text: "IoT sensors + an ML classifier that tells farmers if wastewater is safe to use" },
+          { label: "Led", text: "Planning, budget and procurement for a team of 6, end to end" },
+          { label: "Won", text: "1st prize (₹1 lakh) over 2,000+ students from 178 colleges" },
+        ],
+        skillsUsed: [
+          "Project Management", "Budgeting & Procurement", "Team Leadership", "Pitching to Jury",
+          "Documentation", "IoT Sensors", "Decision Tree (ML)", "Python", "Web Development",
+        ],
         sectionLight: true,
         awardDetail:
           "CSIR – Central Scientific Instruments Organization, Chandigarh",

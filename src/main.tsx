@@ -8,6 +8,7 @@ import { Preloader } from "@/components/site/Preloader";
 import { IntroReel } from "@/components/site/IntroReel";
 import { Hero } from "@/components/site/Hero";
 import { Roadmap } from "@/components/site/Roadmap";
+import { JourneyMap } from "@/components/site/JourneyMap";
 import { Skills } from "@/components/site/Skills";
 import { Certifications } from "@/components/site/Certifications";
 import { CiscoWork } from "@/components/site/CiscoWork";
@@ -28,6 +29,7 @@ function App() {
         <Skills />
         <Certifications />
         <Roadmap />
+        <JourneyMap />
         <Contact />
       </main>
       <SiteFooter />

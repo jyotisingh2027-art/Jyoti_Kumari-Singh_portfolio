@@ -146,15 +146,18 @@ export const skills = [
     title: "AI",
     icon: "ai-1",
     blurb: "Using AI to build, automate and ship real products end to end.",
-    items: ["AI-Assisted Development", "AI Prototyping", "AI Workflow Automation", "No-Code AI App Building", "Decision Tree Classification (ML)", "Persona / Scoring Engines"],
+    items: [
+      "AI-Assisted Development", "AI Prototyping", "AI Workflow Automation", "No-Code AI App Building",
+      "Decision Tree Classification (ML)", "Persona / Scoring Engines", "Figma Make", "Lovable", "Make.com", "n8n",
+    ],
   },
   {
     title: "Tools",
     icon: "tech-9",
     blurb: "What I build, track and ship with.",
     items: [
-      "Claude", "Claude Code", "ChatGPT", "Lovable", "Figma Make", "Make.com", "n8n", "Jira", "Confluence",
-      "Postman", "GitHub", "Supabase", "PostHog", "Microsoft Clarity", "Visio", "MS Office",
+      "Claude", "Claude Code", "ChatGPT", "Jira", "Confluence", "Postman", "GitHub", "Supabase", "PostHog",
+      "Microsoft Clarity", "Visio", "MS Office",
     ],
   },
   {

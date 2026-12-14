@@ -523,11 +523,11 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="overflow-x-clip bg-soft pt-16 pb-4 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="projects" className="overflow-x-clip bg-soft pt-10 pb-4 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
+      <div className="mx-auto max-w-[1680px] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="display text-5xl sm:text-6xl">My Creation</h2>
+            <h2 className="display text-4xl sm:text-5xl">My Creation</h2>
           </div>
         </div>
 

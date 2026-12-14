@@ -523,7 +523,7 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="overflow-x-clip bg-soft pt-10 pb-4 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
+    <section id="projects" className="overflow-x-clip bg-soft pt-6 pb-4 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
       <div className="mx-auto max-w-[1680px] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -532,7 +532,7 @@ export function Projects() {
         </div>
 
         {projectGroups.map((group) => (
-          <div key={group.heading} className={"headingImage" in group && group.headingImage ? "mt-6" : "mt-14"}>
+          <div key={group.heading} className={"hideHeading" in group && group.hideHeading ? "mt-0" : "headingImage" in group && group.headingImage ? "mt-6" : "mt-14"}>
             {"hideHeading" in group && group.hideHeading ? (
               <h3 className="sr-only">{group.heading}</h3>
             ) : "headingImage" in group && group.headingImage ? (
@@ -553,7 +553,7 @@ export function Projects() {
                 )}
               </h3>
             )}
-            <div className="mt-6">
+            <div className="mt-5">
               {isCardGroup(group.heading) ? (
                 <ProjectCards
                   projects={group.projects as AnyProject[]}
@@ -821,7 +821,7 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
               aria-label={`Open ${project.title}`}
               className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-[#14101c]/10 bg-white text-left text-[#14101c] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--chart-1)]/40 hover:shadow-lift"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-ink/5">
+              <div className="relative aspect-[16/9] overflow-hidden bg-ink/5 lg:aspect-auto lg:h-[max(88px,calc((100svh-212px)/2-190px))]">
                 {img && (
                   <img
                     src={img}
@@ -836,19 +836,19 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                   </span>
                 )}
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col px-5 py-4">
                 <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
                   {CARD_TYPE[project.title] ?? project.category}
                 </span>
                 {logo ? (
-                  <img src={logo} alt={project.title} className={`mt-4 h-10 w-auto max-w-[70%] object-contain object-left ${darkenLogo ? "brightness-[0.35]" : ""}`} />
+                  <img src={logo} alt={project.title} className={`mt-3 h-9 w-auto max-w-[70%] object-contain object-left ${darkenLogo ? "brightness-[0.35]" : ""}`} />
                 ) : (
-                  <h4 className="display mt-4 text-3xl">{project.title}</h4>
+                  <h4 className="display mt-3 text-[28px] leading-none">{project.title}</h4>
                 )}
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
                   {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
                 </p>
-                <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
+                <span className="mt-auto flex items-center gap-2 pt-3 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
                   Click to view
 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>

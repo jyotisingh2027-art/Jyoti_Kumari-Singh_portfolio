@@ -85,62 +85,73 @@ export function Projects() {
                     return (
                       <article
                         key={project.index}
-                        className="relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 pt-4 pb-8 text-[#14101c] lg:px-10"
+                        className="relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 pt-4 pb-0 text-[#14101c] lg:px-10"
                       >
-                        {/* Top: award (left) + photo (right) */}
-                        <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10">
-                          <div className="flex flex-col justify-center">
-                            <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:px-8 lg:py-6">
+                        {/* Top: award + three headers (left) · big award photo (right) */}
+                        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+                          <div>
+                            <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:px-8 lg:py-5">
                               <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase">
                                 <Trophy className="size-5 shrink-0" />
                                 {String("awardDate" in project ? project.awardDate : project.year)}
                               </p>
-                              <p className="display mt-2 text-4xl leading-[0.95] sm:text-5xl xl:text-6xl">{headline}</p>
-                              <p className="mt-2 text-xl leading-snug font-bold xl:text-2xl">{rest.join(" — ")}</p>
+                              <p className="display mt-2 text-4xl leading-[0.95] sm:text-5xl">{headline}</p>
+                              <p className="mt-2 text-lg leading-snug font-bold xl:text-xl">{rest.join(" — ")}</p>
                             </div>
-                            <p className="eyebrow mt-5 opacity-60">Project</p>
+                            <p className="eyebrow mt-4 opacity-60">Project</p>
                             <h4 className="mt-1 text-lg leading-snug font-bold">{project.title}</h4>
+                            <div className="mt-4 grid gap-5 sm:grid-cols-3 sm:gap-6">
+                              {points.map((block) => (
+                                <div key={block.heading}>
+                                  <p className="eyebrow text-amber-800">{block.heading}</p>
+                                  <ul className="mt-2 space-y-1.5 text-[14px] leading-snug">
+                                    {block.items.map((item) => (
+                                      <li key={item} className="flex gap-2">
+                                        <span className="mt-[6px] size-1.5 shrink-0 rounded-full bg-gold" />
+                                        <span>{rich(item)}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                            <ul className="mt-5 flex flex-wrap gap-1.5">
+                              {skillsUsed.map((tag) => (
+                                <li key={tag} className="rounded-full border border-ink/25 bg-white/70 px-3 py-1 text-[13px] font-semibold">
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => setLightbox(awardPhoto)}
-                            aria-label={`Open photo: ${awardPhoto.caption}`}
-                            className="group/photo relative block min-h-[220px] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/15"
-                          >
-                            <img
-                              src={awardPhoto.src}
-                              alt={awardPhoto.alt}
-                              className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]"
-                            />
-                          </button>
+                          <figure>
+                            <button
+                              type="button"
+                              onClick={() => setLightbox(awardPhoto)}
+                              aria-label={`Open photo: ${awardPhoto.caption}`}
+                              className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/15"
+                            >
+                              <img
+                                src={awardPhoto.src}
+                                alt={awardPhoto.alt}
+                                className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]"
+                              />
+                            </button>
+                            <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-snug">
+                              <span className="font-semibold">{awardPhoto.caption}</span>
+                              {"awardDetail" in project && project.awardDetail && (
+                                <span className="inline-flex items-center gap-1 opacity-70">
+                                  <MapPin className="size-3.5 shrink-0" />
+                                  {String(project.awardDetail)}
+                                </span>
+                              )}
+                              <span className="opacity-70">· {String("awardDate" in project ? project.awardDate : project.year)}</span>
+                            </figcaption>
+                          </figure>
                         </div>
 
-                        {/* Middle: the three headers */}
-                        <div className="mt-7 grid gap-6 md:grid-cols-3 lg:gap-10">
-                          {points.map((block) => (
-                            <div key={block.heading}>
-                              <p className="eyebrow text-amber-800">{block.heading}</p>
-                              <ul className="mt-2.5 space-y-1.5 text-[15px] leading-snug">
-                                {block.items.map((item) => (
-                                  <li key={item} className="flex gap-2.5">
-                                    <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-gold" />
-                                    <span>{rich(item)}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-                        <ul className="mt-5 flex flex-wrap gap-1.5">
-                          {skillsUsed.map((tag) => (
-                            <li key={tag} className="rounded-full border border-ink/25 bg-white/70 px-3 py-1 text-[13px] font-semibold">
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
 
                         {/* Footer: supporting photos */}
-                        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+                        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
                           {gallery.map((photo) => (
                             <li key={photo.src}>
                               <button
@@ -512,7 +523,7 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="overflow-x-clip bg-soft pt-16 pb-10 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
+    <section id="projects" className="overflow-x-clip bg-soft pt-16 pb-4 text-[#14101c] [&_.eyebrow.text-gold]:text-amber-800 [&_h3_.text-gold]:text-amber-800 [&_strong.text-gold]:text-amber-800">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>

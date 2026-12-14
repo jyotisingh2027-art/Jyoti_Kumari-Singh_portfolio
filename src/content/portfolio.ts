@@ -532,8 +532,8 @@ export const projectGroups = [
         sectionBg: "#f4f1e9",
         wide: true,
         skillsUsed: [
-          "Project Management", "Budgeting & Procurement", "Team Leadership", "Pitching to Jury",
-          "Documentation", "IoT Sensors", "Decision Tree (ML)", "Python", "Web Development",
+          "Project Management", "Budgeting", "Team Leadership", "Documentation",
+          "IoT", "Decision Tree (ML)", "Software Development", "Web Development",
         ],
         sectionLight: true,
         awardDetail:

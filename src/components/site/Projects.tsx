@@ -70,7 +70,14 @@ export function Projects() {
                     items: string[];
                   }[];
                   return (
-                    <article key={project.index} className="relative py-10 md:px-4">
+                    <article
+                      key={project.index}
+                      className={
+                        "wide" in project && project.wide
+                          ? "relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 py-10 lg:px-10"
+                          : "relative py-10 md:px-4"
+                      }
+                    >
                       {"sectionBg" in project && project.sectionBg && (
                         <div
                           aria-hidden="true"
@@ -114,13 +121,22 @@ export function Projects() {
                         <div>
                           {"award" in project && project.award ? (
                             <>
-                          <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift sm:p-8">
-                            <p className="flex items-start gap-3 text-sm font-bold tracking-wide uppercase sm:text-base">
-                              <Trophy className="mt-0.5 size-5 shrink-0" />
-                              <span>
-                                {project.award} · {String("awardDate" in project ? project.awardDate : project.year)}
-                              </span>
-                            </p>
+                          <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift sm:p-8 lg:p-10">
+                            {(() => {
+                              const [headline, ...rest] = String(project.award).split(" — ");
+                              return (
+                                <>
+                                  <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase sm:text-base">
+                                    <Trophy className="size-5 shrink-0" />
+                                    {String("awardDate" in project ? project.awardDate : project.year)}
+                                  </p>
+                                  <p className="display mt-3 text-4xl leading-[0.95] sm:text-5xl lg:text-6xl">{headline}</p>
+                                  {rest.length > 0 && (
+                                    <p className="mt-3 text-xl leading-snug font-bold sm:text-2xl lg:text-3xl">{rest.join(" — ")}</p>
+                                  )}
+                                </>
+                              );
+                            })()}
                             {"awardDetail" in project && project.awardDetail && (
                               <p className="mt-4 flex items-start gap-3 text-sm leading-relaxed sm:text-base">
                                 <MapPin className="mt-0.5 size-5 shrink-0" />
@@ -128,7 +144,8 @@ export function Projects() {
                               </p>
                             )}
                           </div>
-                              <h4 className="display mt-8 text-3xl sm:text-4xl lg:text-5xl">{project.title}</h4>
+                              <p className="eyebrow mt-6 opacity-60">Project</p>
+                              <h4 className="mt-1 text-lg leading-snug font-bold sm:text-xl">{project.title}</h4>
                             </>
                           ) : (
                             <>
@@ -409,7 +426,9 @@ export function Projects() {
 
         {projectGroups.map((group) => (
           <div key={group.heading} className={"headingImage" in group && group.headingImage ? "mt-6" : "mt-14"}>
-            {"headingImage" in group && group.headingImage ? (
+            {"hideHeading" in group && group.hideHeading ? (
+              <h3 className="sr-only">{group.heading}</h3>
+            ) : "headingImage" in group && group.headingImage ? (
               <h3>
                 <img
                   src={String(group.headingImage)}

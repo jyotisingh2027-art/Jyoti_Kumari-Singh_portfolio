@@ -1,6 +1,4 @@
 import headingPostGrad from "@/assets/heading-post-graduation.webp";
-import headingGrad from "@/assets/heading-graduation.webp";
-import sihLogoBg from "@/assets/sih/logo-full.png";
 import netfixlabLogo from "@/assets/netfixlab/logo.png";
 import nookLogo from "@/assets/nook/logo.png";
 import muLogoFull from "@/assets/mu-logo-full.png";
@@ -519,7 +517,7 @@ export const projectGroups = [
   },
   {
     heading: "Graduation",
-    headingImage: headingGrad,
+    hideHeading: true,
     projects: [
       {
         index: "01",
@@ -532,8 +530,8 @@ export const projectGroups = [
         award:
           "National Hackathon Winner — Smart India Hackathon — Hardware Edition (Ministry of Agriculture)",
         awardDate: "Jul'19",
-        sectionLogoBg: sihLogoBg,
         sectionBg: "#f4f1e9",
+        wide: true,
         sectionLight: true,
         awardDetail:
           "CSIR – Central Scientific Instruments Organization, Chandigarh",

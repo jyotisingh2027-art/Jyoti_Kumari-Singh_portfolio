@@ -2,10 +2,18 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Award, BookOpen, Briefcase, GraduationCap, Network } from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
+import graduationPhoto from "@/assets/graduation.jpg";
+import kcgCampusBg from "@/assets/kcg-campus.jpg";
 import kcgLogo from "@/assets/kcg-logo.png";
+import kvGardenBg from "@/assets/kv-garden.jpg";
+import kvSchoolBg from "@/assets/kv-school.jpg";
+import mastersUnionPhoto from "@/assets/masters-union.jpg";
+import muCampusBg from "@/assets/mu-campus.jpg";
 import muLogoFull from "@/assets/mu-logo-full.png";
+import school10thPhoto from "@/assets/school-10th.jpg";
+import school12thPhoto from "@/assets/school-12th.jpg";
 import { cn } from "@/lib/utils";
-import { INDIA_PATH } from "./india-outline";
+import { INDIA_PATH, INDIA_STATES_PATH, STATE_LABELS } from "./india-outline";
 
 /*
  * Canvas = one SVG viewBox that holds the map (0..400 × 0..448) plus room for
@@ -13,7 +21,7 @@ import { INDIA_PATH } from "./india-outline";
  * pins, leader lines and cards stay aligned at any width.
  */
 const VB = { x: -330, y: -10, w: 1060, h: 470 };
-const CARD_W = 268;
+const CARD_W = 300;
 
 type Kind = "school" | "college" | "work" | "remote" | "pg";
 
@@ -36,6 +44,8 @@ type Stop = {
   logo?: string;
   logoDark?: boolean;
   badge?: string;
+  bg?: string;
+  photo?: string;
   pins: [number, number][];
   card: { x: number; y: number; side: "left" | "right" };
 };
@@ -47,8 +57,10 @@ const STOPS: Stop[] = [
     kind: "school",
     place: "Kolkata",
     state: "West Bengal",
-    title: "School years",
-    detail: "Where my schooling began.",
+    title: "Kendriya Vidyalaya",
+    detail: "Early school years",
+    bg: kvSchoolBg,
+    photo: school10thPhoto,
     pins: [[276, 214]],
     card: { x: 460, y: 30, side: "right" },
   },
@@ -57,8 +69,10 @@ const STOPS: Stop[] = [
     kind: "school",
     place: "Andaman & Nicobar",
     state: "Port Blair",
-    title: "School years",
-    detail: "Schooling on the islands.",
+    title: "Kendriya Vidyalaya",
+    detail: "School years on the islands",
+    bg: kvGardenBg,
+    photo: school12thPhoto,
     pins: [[336, 376]],
     card: { x: 460, y: 345, side: "right" },
   },
@@ -67,8 +81,10 @@ const STOPS: Stop[] = [
     kind: "college",
     place: "Chennai",
     state: "Tamil Nadu",
-    title: "B.E. Computer Science",
-    detail: "K C G College of Technology, Anna University · 8.3 CGPA",
+    title: "KCG College of Technology",
+    detail: "B.E. Computer Science, Anna University · 8.3 CGPA",
+    bg: kcgCampusBg,
+    photo: graduationPhoto,
     badge: "National Hackathon Winner · SIH 2019",
     year: "2016 – 2020",
     logo: kcgLogo,
@@ -81,7 +97,7 @@ const STOPS: Stop[] = [
     place: "Bengaluru",
     state: "Karnataka",
     title: "Consulting Engineer, Cisco",
-    detail: "Customer delivery and data centre infrastructure, after a Cisco internship in 2020.",
+    detail: "Customer delivery and data centre infrastructure",
     year: "2020 – 2026",
     logo: ciscoLogo,
     pins: [[129, 356]],
@@ -90,13 +106,14 @@ const STOPS: Stop[] = [
   {
     step: 5,
     kind: "remote",
-    place: "Mumbai · Pune",
-    state: "Maharashtra",
-    title: "Remote work",
-    detail: "Worked remotely with Cisco customers in Mumbai and Pune.",
+    place: "Mumbai · Pune · Gujarat",
+    state: "Maharashtra & Gujarat",
+    title: "Remote work for Cisco",
+    detail: "Supported customers in Mumbai, Pune and Gujarat remotely",
     pins: [
       [78, 274],
       [64, 266],
+      [60, 208],
     ],
     card: { x: -320, y: 175, side: "left" },
   },
@@ -105,8 +122,10 @@ const STOPS: Stop[] = [
     kind: "pg",
     place: "Gurugram",
     state: "Haryana",
-    title: "PGP – Technology & Business Management",
-    detail: "Masters’ Union University",
+    title: "Masters’ Union University",
+    detail: "PGP – Technology & Business Management",
+    bg: muCampusBg,
+    photo: mastersUnionPhoto,
     badge: "MU Scholarship for Technology Leader",
     year: "2026 – Present",
     logo: muLogoFull,
@@ -148,55 +167,61 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
       onMouseEnter={() => onHover(s.step)}
       onMouseLeave={() => onHover(null)}
       className={cn(
-        "rounded-2xl bg-white p-4 text-ink shadow-lift ring-1 ring-ink/10 transition-all duration-300 xl:p-5",
+        "relative rounded-2xl bg-white text-ink shadow-lift ring-1 ring-ink/10 transition-all duration-300",
         active && "-translate-y-1 ring-2 ring-[var(--chart-1)]",
       )}
     >
-      <div className="flex items-center gap-2.5">
-        <span
-          className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink text-sm font-extrabold"
-          style={{ background: k.color, color: k.text }}
-        >
-          {s.step}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="display text-xl leading-none xl:text-2xl">{s.place}</p>
-          <p className="mt-0.5 text-[11px] font-semibold tracking-wider text-ink/50 uppercase">{s.state}</p>
-        </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-soft px-2 py-1 text-[11px] font-bold text-ink/70">
-          <k.Icon className="size-3.5" />
-          {k.label}
-        </span>
-      </div>
-      <div className="mt-3 flex items-start gap-3">
-        {s.logo && (
-          <span
-            className={cn(
-              "grid h-10 shrink-0 place-items-center rounded-lg px-1.5",
-              s.logoDark ? "bg-black" : "bg-soft",
-            )}
-          >
-            <img src={s.logo} alt="" className={cn("w-auto object-contain", s.logoDark ? "h-5" : "h-8")} />
-          </span>
-        )}
-        <div className="min-w-0">
-          <p className="text-[15px] leading-snug font-bold xl:text-base">{s.title}</p>
-          {s.detail && <p className="mt-0.5 text-[13px] leading-snug text-ink/70 xl:text-sm">{s.detail}</p>}
-        </div>
-      </div>
-      {(s.badge || s.year) && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          {s.badge ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-ink">
-              <Award className="size-3" />
-              {s.badge}
-            </span>
-          ) : (
-            <span />
-          )}
-          {s.year && <span className="text-[11px] font-bold tracking-wider text-ink/60 uppercase">{s.year}</span>}
+      {s.bg && (
+        <div className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
+          <div className="absolute inset-y-0 right-0 w-[48%] bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})` }} />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,#fff_56%,rgba(255,255,255,0.6)_64%,rgba(255,255,255,0)_78%)]" />
         </div>
       )}
+      {s.photo && (
+        <img
+          src={s.photo}
+          alt=""
+          loading="lazy"
+          className="absolute -top-3 -right-2 z-10 aspect-[3/4] w-12 rotate-6 rounded-md border-[3px] border-white object-cover shadow-lift xl:w-14"
+        />
+      )}
+      <div className={cn("relative p-3.5 xl:p-4", s.bg && "pr-[40%] xl:pr-[40%]")}>
+        <div className="flex items-center gap-2">
+          <span
+            className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink text-xs font-extrabold"
+            style={{ background: k.color, color: k.text }}
+          >
+            {s.step}
+          </span>
+          <div className="min-w-0">
+            <p className="display text-lg leading-none xl:text-xl">{s.place}</p>
+            <p className="mt-0.5 flex items-center gap-1 text-[10px] font-bold tracking-wider text-ink/55 uppercase">
+              <k.Icon className="size-3" />
+              {k.label}
+            </p>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          {s.logo && (
+            <span className={cn("grid h-8 shrink-0 place-items-center rounded-md px-1", s.logoDark ? "bg-black" : "bg-soft")}>
+              <img src={s.logo} alt="" className={cn("w-auto object-contain", s.logoDark ? "h-4" : "h-6")} />
+            </span>
+          )}
+          <p className="text-[15px] leading-tight font-extrabold xl:text-base">{s.title}</p>
+        </div>
+        {s.detail && <p className="mt-1 text-[12.5px] leading-snug text-ink/75 xl:text-[13px]">{s.detail}</p>}
+        {(s.badge || s.year) && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            {s.badge && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[10.5px] leading-tight font-bold text-ink">
+                <Award className="size-3 shrink-0" />
+                {s.badge}
+              </span>
+            )}
+            {s.year && <span className="text-[10.5px] font-bold tracking-wider text-ink/60 uppercase">{s.year}</span>}
+          </div>
+        )}
+      </div>
     </article>
   );
 }
@@ -219,7 +244,26 @@ function MapLayer({
           <path d="M0 0L10 5L0 10z" fill="var(--chart-1)" />
         </marker>
       </defs>
-      <path d={INDIA_PATH} fill="#ffffff" stroke="var(--ink)" strokeOpacity={0.3} strokeWidth={1.2} strokeLinejoin="round" />
+      <path d={INDIA_PATH} fill="#ffffff" stroke="var(--ink)" strokeOpacity={0.45} strokeWidth={1.3} strokeLinejoin="round" />
+      <path d={INDIA_STATES_PATH} fill="none" stroke="var(--ink)" strokeOpacity={0.22} strokeWidth={0.7} strokeLinejoin="round" />
+      {STATE_LABELS.map((l) => (
+        <text
+          key={l.t}
+          x={l.x}
+          y={l.y}
+          textAnchor="middle"
+          fontSize={l.s ?? 8.5}
+          fontWeight={600}
+          fill="var(--ink)"
+          fillOpacity={0.38}
+          fontFamily="Manrope, sans-serif"
+          letterSpacing={0.3}
+          pointerEvents="none"
+          style={{ textTransform: "uppercase" }}
+        >
+          {l.t}
+        </text>
+      ))}
 
       {leaders &&
         STOPS.map((s) => {

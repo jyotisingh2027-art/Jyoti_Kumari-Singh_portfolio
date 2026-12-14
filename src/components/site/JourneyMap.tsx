@@ -1,209 +1,402 @@
-import { useState } from "react";
-import { Award, MapPin } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Award, BookOpen, Briefcase, GraduationCap, Network } from "lucide-react";
 
-import { education } from "@/content/portfolio";
+import ciscoLogo from "@/assets/certs/cisco.png";
+import kcgLogo from "@/assets/kcg-logo.png";
+import muLogoFull from "@/assets/mu-logo-full.png";
 import { cn } from "@/lib/utils";
-import { INDIA_PATH, INDIA_VIEWBOX } from "./india-outline";
+import { INDIA_PATH } from "./india-outline";
 
-type Kind = "study" | "work" | "remote" | "lived";
+/*
+ * Canvas = one SVG viewBox that holds the map (0..400 × 0..448) plus room for
+ * cards on the left and right. Cards are HTML positioned in % of this box, so
+ * pins, leader lines and cards stay aligned at any width.
+ */
+const VB = { x: -330, y: -10, w: 1060, h: 470 };
+const CARD_W = 268;
 
-type Pin = { city: string; x: number; y: number; kind: Kind; note: string; dx?: number; dy?: number; anchor?: "start" | "end" };
+type Kind = "school" | "college" | "work" | "remote" | "pg";
 
-/** Places I have lived, studied or worked (positions in the map's 400 × 448 space). */
-const PINS: Pin[] = [
-  { city: "Gurugram", x: 121, y: 127, kind: "study", note: "PGP-TBM, Masters’ Union", dx: 9, dy: 4 },
-  { city: "Kolkata", x: 276, y: 214, kind: "lived", note: "School years", dx: -9, dy: 4, anchor: "end" },
-  { city: "Mumbai", x: 64, y: 266, kind: "remote", note: "Remote work · Cisco", dx: -9, dy: 4, anchor: "end" },
-  { city: "Pune", x: 78, y: 274, kind: "remote", note: "Remote work · Cisco", dx: 9, dy: 10 },
-  { city: "Bengaluru", x: 129, y: 356, kind: "work", note: "Cisco · Consulting Engineer", dx: -9, dy: 4, anchor: "end" },
-  { city: "Chennai", x: 165, y: 354, kind: "study", note: "School (10th & 12th) · B.E.", dx: 9, dy: 4 },
-  { city: "Andaman & Nicobar", x: 336, y: 376, kind: "lived", note: "School years", dx: 0, dy: 22, anchor: "end" },
-];
-
-const KIND: Record<Kind, { fill: string; label: string; dashed?: boolean }> = {
-  study: { fill: "var(--gold)", label: "Studied" },
-  work: { fill: "var(--chart-1)", label: "Worked" },
-  remote: { fill: "#fff", label: "Remote", dashed: true },
-  lived: { fill: "#9b94a8", label: "Lived" },
+const KIND: Record<Kind, { color: string; text: string; label: string; Icon: typeof BookOpen }> = {
+  school: { color: "#9b94a8", text: "#fff", label: "School", Icon: BookOpen },
+  college: { color: "var(--gold)", text: "var(--ink)", label: "College", Icon: GraduationCap },
+  work: { color: "var(--chart-1)", text: "#fff", label: "Work", Icon: Briefcase },
+  remote: { color: "#ffffff", text: "var(--ink)", label: "Remote work", Icon: Network },
+  pg: { color: "var(--ink)", text: "var(--gold)", label: "Post-graduation", Icon: Award },
 };
 
-/** Three stops: school (10th + 12th together), college, Masters' Union. */
-function useStops() {
-  const [tenth, , college, mu] = education;
-  return [
-    {
-      step: "01",
-      stage: "10th & 12th Standard",
-      school: tenth.school,
-      score: "CBSE · 10th: 9.4 CGPA",
-      location: "Chennai",
-      year: "2014 – 2016",
-      bg: tenth.cardBg,
-      photo: tenth.photo,
-      photoAlt: tenth.photoAlt,
-      city: "Chennai",
-    },
-    {
-      step: "02",
-      stage: college.stage,
-      school: college.school,
-      logo: "logo" in college ? college.logo : undefined,
-      score: college.score,
-      location: college.location,
-      year: college.year,
-      bg: college.cardBg,
-      photo: college.photo,
-      photoAlt: college.photoAlt,
-      city: "Chennai",
-    },
-    {
-      step: "03",
-      stage: "PGP – Technology & Business Management",
-      school: mu.school,
-      logoFull: "logoFull" in mu ? mu.logoFull : undefined,
-      award: "award" in mu ? String(mu.award) : undefined,
-      score: "",
-      location: mu.location,
-      year: mu.year,
-      bg: mu.cardBg,
-      photo: mu.photo,
-      photoAlt: mu.photoAlt,
-      city: "Gurugram",
-    },
-  ];
+type Stop = {
+  step: number;
+  kind: Kind;
+  place: string;
+  state: string;
+  title: string;
+  detail?: string;
+  year?: string;
+  logo?: string;
+  logoDark?: boolean;
+  badge?: string;
+  pins: [number, number][];
+  card: { x: number; y: number; side: "left" | "right" };
+};
+
+/** In order: the route the dotted flow line follows. */
+const STOPS: Stop[] = [
+  {
+    step: 1,
+    kind: "school",
+    place: "Kolkata",
+    state: "West Bengal",
+    title: "School years",
+    detail: "Where my schooling began.",
+    pins: [[276, 214]],
+    card: { x: 460, y: 30, side: "right" },
+  },
+  {
+    step: 2,
+    kind: "school",
+    place: "Andaman & Nicobar",
+    state: "Port Blair",
+    title: "School years",
+    detail: "Schooling on the islands.",
+    pins: [[336, 376]],
+    card: { x: 460, y: 345, side: "right" },
+  },
+  {
+    step: 3,
+    kind: "college",
+    place: "Chennai",
+    state: "Tamil Nadu",
+    title: "B.E. Computer Science",
+    detail: "K C G College of Technology, Anna University · 8.3 CGPA",
+    badge: "National Hackathon Winner · SIH 2019",
+    year: "2016 – 2020",
+    logo: kcgLogo,
+    pins: [[165, 354]],
+    card: { x: 460, y: 180, side: "right" },
+  },
+  {
+    step: 4,
+    kind: "work",
+    place: "Bengaluru",
+    state: "Karnataka",
+    title: "Consulting Engineer, Cisco",
+    detail: "Customer delivery and data centre infrastructure, after a Cisco internship in 2020.",
+    year: "2020 – 2026",
+    logo: ciscoLogo,
+    pins: [[129, 356]],
+    card: { x: -320, y: 320, side: "left" },
+  },
+  {
+    step: 5,
+    kind: "remote",
+    place: "Mumbai · Pune",
+    state: "Maharashtra",
+    title: "Remote work",
+    detail: "Worked remotely with Cisco customers in Mumbai and Pune.",
+    pins: [
+      [78, 274],
+      [64, 266],
+    ],
+    card: { x: -320, y: 175, side: "left" },
+  },
+  {
+    step: 6,
+    kind: "pg",
+    place: "Gurugram",
+    state: "Haryana",
+    title: "PGP – Technology & Business Management",
+    detail: "Masters’ Union University",
+    badge: "MU Scholarship for Technology Leader",
+    year: "2026 – Present",
+    logo: muLogoFull,
+    logoDark: true,
+    pins: [[121, 127]],
+    card: { x: -320, y: 5, side: "left" },
+  },
+];
+
+/** Smooth curved route through every pin in order. */
+function routePath() {
+  const pts = STOPS.flatMap((s) => s.pins);
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const mx = (x0 + x1) / 2;
+    const my = (y0 + y1) / 2;
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const bend = 0.18;
+    d += ` Q${(mx - dy * bend).toFixed(1)} ${(my + dx * bend).toFixed(1)} ${x1} ${y1}`;
+  }
+  return d;
+}
+const ROUTE = routePath();
+
+type Anchors = Record<number, [number, number]>;
+
+function anchor(s: Stop, measured: Anchors): [number, number] {
+  if (measured[s.step]) return measured[s.step];
+  return s.card.side === "left" ? [s.card.x + CARD_W, s.card.y + 34] : [s.card.x, s.card.y + 34];
+}
+
+function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (n: number | null) => void }) {
+  const k = KIND[s.kind];
+  return (
+    <article
+      onMouseEnter={() => onHover(s.step)}
+      onMouseLeave={() => onHover(null)}
+      className={cn(
+        "rounded-2xl bg-white p-4 text-ink shadow-lift ring-1 ring-ink/10 transition-all duration-300 xl:p-5",
+        active && "-translate-y-1 ring-2 ring-[var(--chart-1)]",
+      )}
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-ink text-sm font-extrabold"
+          style={{ background: k.color, color: k.text }}
+        >
+          {s.step}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="display text-xl leading-none xl:text-2xl">{s.place}</p>
+          <p className="mt-0.5 text-[11px] font-semibold tracking-wider text-ink/50 uppercase">{s.state}</p>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-soft px-2 py-1 text-[11px] font-bold text-ink/70">
+          <k.Icon className="size-3.5" />
+          {k.label}
+        </span>
+      </div>
+      <div className="mt-3 flex items-start gap-3">
+        {s.logo && (
+          <span
+            className={cn(
+              "grid h-10 shrink-0 place-items-center rounded-lg px-1.5",
+              s.logoDark ? "bg-black" : "bg-soft",
+            )}
+          >
+            <img src={s.logo} alt="" className={cn("w-auto object-contain", s.logoDark ? "h-5" : "h-8")} />
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="text-[15px] leading-snug font-bold xl:text-base">{s.title}</p>
+          {s.detail && <p className="mt-0.5 text-[13px] leading-snug text-ink/70 xl:text-sm">{s.detail}</p>}
+        </div>
+      </div>
+      {(s.badge || s.year) && (
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          {s.badge ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-ink">
+              <Award className="size-3" />
+              {s.badge}
+            </span>
+          ) : (
+            <span />
+          )}
+          {s.year && <span className="text-[11px] font-bold tracking-wider text-ink/60 uppercase">{s.year}</span>}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function MapLayer({
+  active,
+  setActive,
+  leaders,
+  anchors = {},
+}: {
+  active: number | null;
+  setActive: (n: number | null) => void;
+  leaders: boolean;
+  anchors?: Anchors;
+}) {
+  return (
+    <>
+      <defs>
+        <marker id={leaders ? "jm-arrow" : "jm-arrow-m"} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--chart-1)" />
+        </marker>
+      </defs>
+      <path d={INDIA_PATH} fill="#ffffff" stroke="var(--ink)" strokeOpacity={0.3} strokeWidth={1.2} strokeLinejoin="round" />
+
+      {leaders &&
+        STOPS.map((s) => {
+          const [ax, ay] = anchor(s, anchors);
+          const on = active === s.step;
+          return s.pins.map(([px, py], i) => (
+            <line
+              key={`${s.step}-${i}`}
+              x1={px}
+              y1={py}
+              x2={ax}
+              y2={ay}
+              stroke="var(--ink)"
+              strokeOpacity={on ? 0.8 : 0.28}
+              strokeWidth={on ? 1.6 : 1}
+              strokeDasharray="1 4"
+              strokeLinecap="round"
+            />
+          ));
+        })}
+
+      {/* The flow: school → college → Cisco → remote → post-graduation */}
+      <path d={ROUTE} fill="none" stroke="var(--chart-1)" strokeOpacity={0.2} strokeWidth={5} strokeLinecap="round" />
+      <path
+        d={ROUTE}
+        fill="none"
+        stroke="var(--chart-1)"
+        strokeWidth={2.2}
+        strokeDasharray="7 6"
+        strokeLinecap="round"
+        markerEnd={`url(#${leaders ? "jm-arrow" : "jm-arrow-m"})`}
+        className="jm-flow"
+      />
+
+      {STOPS.map((s) =>
+        s.pins.map(([x, y], i) => {
+          const k = KIND[s.kind];
+          const on = active === s.step;
+          return (
+            <g
+              key={`${s.step}-${i}`}
+              onMouseEnter={() => setActive(s.step)}
+              onMouseLeave={() => setActive(null)}
+              className="cursor-default"
+            >
+              <title>{`${s.step}. ${s.place}: ${s.title}`}</title>
+              <circle cx={x} cy={y} r={on ? 17 : 13} fill={k.color} opacity={0.25} className="jm-pulse" />
+              <circle
+                cx={x}
+                cy={y}
+                r={on ? 11 : 9.5}
+                fill={k.color}
+                stroke="var(--ink)"
+                strokeWidth={1.8}
+                strokeDasharray={s.kind === "remote" ? "3 2" : undefined}
+              />
+              <text
+                x={x}
+                y={y + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={800}
+                fill={k.text}
+                fontFamily="Manrope, sans-serif"
+                pointerEvents="none"
+              >
+                {s.step}
+              </text>
+            </g>
+          );
+        }),
+      )}
+    </>
+  );
 }
 
 export function JourneyMap() {
-  const stops = useStops();
-  const [active, setActive] = useState<string | null>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const [anchors, setAnchors] = useState<Anchors>({});
+
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const measure = () => {
+      const b = box.getBoundingClientRect();
+      if (!b.width) return;
+      const k = VB.w / b.width;
+      const next: Anchors = {};
+      for (const st of STOPS) {
+        const el = cardRefs.current[st.step];
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        const x = st.card.side === "left" ? r.right - b.left : r.left - b.left;
+        const y = r.top - b.top + Math.min(40, r.height / 2);
+        next[st.step] = [VB.x + x * k, VB.y + y * k];
+      }
+      setAnchors(next);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    Object.values(cardRefs.current).forEach((el) => el && ro.observe(el));
+    return () => ro.disconnect();
+  }, []);
+
+  const column = (side: "left" | "right", order: number[]) => (
+    <div
+      className="absolute inset-y-0 z-10 flex flex-col justify-between gap-4"
+      style={{ [side]: 0, width: `${(CARD_W / VB.w) * 100}%` }}
+    >
+      {order.map((n) => {
+        const st = STOPS.find((x) => x.step === n)!;
+        return (
+          <div key={n} ref={(el) => { cardRefs.current[n] = el; }}>
+            <StopCard s={st} active={active === n} onHover={setActive} />
+          </div>
+        );
+      })}
+    </div>
+  );
 
   return (
-    <section id="journey-map" className="relative overflow-hidden bg-soft pt-8 pb-14 text-paper-foreground">
-      <div className="mx-auto max-w-[1680px] px-6 lg:px-10">
+    <section
+      id="journey-map"
+      className="relative flex min-h-[calc(100svh-64px)] flex-col overflow-hidden bg-soft pt-8 pb-8 text-paper-foreground"
+    >
+      <style>{`
+        @keyframes jm-dash { to { stroke-dashoffset: -26; } }
+        .jm-flow { animation: jm-dash 1.2s linear infinite; }
+        @keyframes jm-pulse { 0%,100% { opacity:.25 } 50% { opacity:.05 } }
+        .jm-pulse { animation: jm-pulse 2.4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .jm-flow, .jm-pulse { animation: none; } }
+      `}</style>
+      <div className="mx-auto w-full max-w-[1680px] px-6 lg:px-10">
         <p className="eyebrow opacity-60">How I got here</p>
         <h2 className="display mt-1 text-4xl sm:text-5xl">
           THE ROADMAP THAT <span className="text-outline-ink">BROUGHT ME HERE</span>
         </h2>
+      </div>
 
-        <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-          {/* India map with pins */}
-          <figure className="relative mx-auto w-full max-w-[520px]">
-            <svg viewBox="-70 -10 540 470" className="h-auto w-full" role="img" aria-label="Map of India with the places I have lived, studied and worked">
-              <path d={INDIA_PATH} fill="#ffffff" stroke="var(--ink)" strokeOpacity={0.35} strokeWidth={1.2} strokeLinejoin="round" />
-              {PINS.map((p) => {
-                const k = KIND[p.kind];
-                const on = active === p.city;
-                return (
-                  <g
-                    key={p.city}
-                    onMouseEnter={() => setActive(p.city)}
-                    onMouseLeave={() => setActive(null)}
-                    className="cursor-default"
-                  >
-                    <title>{`${p.city}: ${p.note}`}</title>
-                    {on && <circle cx={p.x} cy={p.y} r={14} fill={k.fill} opacity={0.25} />}
-                    <circle
-                      cx={p.x}
-                      cy={p.y}
-                      r={on ? 7.5 : 6}
-                      fill={k.fill}
-                      stroke="var(--ink)"
-                      strokeWidth={1.6}
-                      strokeDasharray={k.dashed ? "2.5 2" : undefined}
-                      style={{ transition: "r .2s" }}
-                    />
-                    <text
-                      x={p.x + (p.dx ?? 9)}
-                      y={p.y + (p.dy ?? 4)}
-                      textAnchor={p.anchor ?? "start"}
-                      fontSize={on ? 13 : 12}
-                      fontWeight={800}
-                      fill="var(--ink)"
-                      fontFamily="Manrope, sans-serif"
-                      paintOrder="stroke"
-                      stroke="var(--soft)"
-                      strokeWidth={3}
-                    >
-                      {p.city}
-                      {p.kind === "remote" ? " (remote)" : ""}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-            <figcaption className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-semibold text-ink/70">
-              {(Object.keys(KIND) as Kind[]).map((key) => (
-                <span key={key} className="inline-flex items-center gap-1.5">
-                  <span
-                    className={cn("inline-block size-3 rounded-full border-[1.5px] border-ink", KIND[key].dashed && "border-dashed")}
-                    style={{ background: KIND[key].fill }}
-                  />
-                  {KIND[key].label}
-                </span>
-              ))}
-            </figcaption>
-          </figure>
-
-          {/* Stops: white text panel on the left, campus photo on the right */}
-          <ol className="flex flex-col gap-5">
-            {stops.map((s) => (
-              <li
-                key={s.step}
-                onMouseEnter={() => setActive(s.city)}
-                onMouseLeave={() => setActive(null)}
-                className="relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] rounded-2xl bg-white shadow-lift ring-1 ring-ink/10 transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="flex flex-col p-5">
-                  <p className="display text-sm text-ink/40">{s.step}</p>
-                  <h3 className={cn("display mt-0.5 leading-tight text-ink", s.stage.length > 26 ? "text-xl" : "text-2xl")}>{s.stage}</h3>
-                  {"logoFull" in s && s.logoFull ? (
-                    <p className="mt-2 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center rounded-md bg-black px-2 py-1">
-                        <img src={s.logoFull} alt={s.school} className="h-5 w-auto object-contain" />
-                      </span>
-                      <span className="text-sm font-bold text-ink">{s.school}</span>
-                    </p>
-                  ) : (
-                    <p className="mt-2 flex items-center gap-2 text-sm leading-snug font-bold text-ink">
-                      {"logo" in s && s.logo && (
-                        <img src={s.logo} alt="" className="size-8 shrink-0 rounded-full bg-white object-contain p-0.5 ring-1 ring-ink/10" />
-                      )}
-                      <span>{s.school}</span>
-                    </p>
-                  )}
-                  {"award" in s && s.award && (
-                    <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-gold px-2.5 py-1 text-xs leading-tight font-bold text-ink">
-                      <Award className="size-3.5 shrink-0" />
-                      {s.award}
-                    </p>
-                  )}
-                  {s.score && <p className="mt-1.5 text-sm text-ink/70">{s.score}</p>}
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-2.5 text-[11px] font-semibold tracking-wider text-ink/60 uppercase">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="size-3.5" />
-                      {s.location}
-                    </span>
-                    <span>{s.year}</span>
-                  </div>
-                </div>
-                <div
-                  role="img"
-                  aria-label={`${s.school} campus`}
-                  className="min-h-[170px] rounded-r-2xl bg-cover bg-center"
-                  style={{ backgroundImage: `url(${s.bg})` }}
-                />
-                {s.photo && (
-                  <img
-                    src={s.photo}
-                    alt={s.photoAlt ?? ""}
-                    loading="lazy"
-                    className="absolute -top-4 -right-3 z-10 aspect-[3/4] w-16 rotate-6 rounded-lg border-[3px] border-white object-cover shadow-lift"
-                  />
-                )}
-              </li>
-            ))}
-          </ol>
+      {/* Desktop: full-width map with cards pinned around it */}
+      <div className="mx-auto hidden w-full max-w-[1680px] flex-1 items-center px-6 lg:flex lg:px-10">
+        <div
+          ref={boxRef}
+          className="relative mx-auto"
+          style={{
+            width: `min(100%, calc((100svh - 64px - 170px) * ${VB.w / VB.h}))`,
+            aspectRatio: `${VB.w} / ${VB.h}`,
+          }}
+        >
+          <svg
+            viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
+            className="absolute inset-0 h-full w-full overflow-visible"
+            role="img"
+            aria-label="Map of India tracing my journey from school to Masters' Union"
+          >
+            <MapLayer active={active} setActive={setActive} leaders anchors={anchors} />
+          </svg>
+          {column("left", [6, 5, 4])}
+          {column("right", [1, 3, 2])}
         </div>
+      </div>
+
+      {/* Mobile / tablet: map, then the stops in order */}
+      <div className="mx-auto w-full max-w-xl px-6 lg:hidden">
+        <svg viewBox="-10 -10 420 470" className="mt-4 h-auto w-full" role="img" aria-label="Map of India tracing my journey">
+          <MapLayer active={active} setActive={setActive} leaders={false} />
+        </svg>
+        <ol className="mt-4 flex flex-col gap-3">
+          {STOPS.map((s) => (
+            <li key={s.step}>
+              <StopCard s={s} active={active === s.step} onHover={setActive} />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

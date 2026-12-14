@@ -1058,7 +1058,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
         <p className="flex gap-2.5 rounded-xl border border-ink/10 px-4 py-3 text-sm leading-relaxed text-ink/75">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
           <span>
-            <strong className="text-ink">If this wasn’t done: </strong>
+            <strong className="text-ink">Impact if this wasn’t done: </strong>
             {st.whatIf}
           </span>
         </p>

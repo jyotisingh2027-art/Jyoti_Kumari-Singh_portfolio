@@ -88,7 +88,7 @@ export function Projects() {
                         className="relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 pt-4 pb-0 text-[#14101c] lg:px-10"
                       >
                         {/* Top: award + three headers (left) · big award photo (right) */}
-                        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+                        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-10">
                           <div>
                             <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:px-8 lg:py-5">
                               <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase">
@@ -100,11 +100,11 @@ export function Projects() {
                             </div>
                             <p className="eyebrow mt-4 opacity-60">Project</p>
                             <h4 className="mt-1 text-lg leading-snug font-bold">{project.title}</h4>
-                            <div className="mt-4 grid gap-5 sm:grid-cols-3 sm:gap-6">
+                            <div className="mt-4 grid gap-5 sm:grid-cols-3 sm:gap-8">
                               {points.map((block) => (
                                 <div key={block.heading}>
                                   <p className="eyebrow text-amber-800">{block.heading}</p>
-                                  <ul className="mt-2 space-y-1.5 text-[14px] leading-snug">
+                                  <ul className="mt-2 space-y-1.5 text-[15px] leading-snug">
                                     {block.items.map((item) => (
                                       <li key={item} className="flex gap-2">
                                         <span className="mt-[6px] size-1.5 shrink-0 rounded-full bg-gold" />

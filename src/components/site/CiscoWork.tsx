@@ -78,6 +78,10 @@ type Account = {
   icons: LucideIcon[];
   stats: { v: string; l: string; viz: Viz; n?: number }[];
   tech: string[];
+  /** Who was on the project (shown on the story card). */
+  team?: { n: number; role: string; area?: string; me?: boolean }[];
+  /** Tools and technology used, grouped (shown on the story card). */
+  stack?: { group: string; items: string[] }[];
   /** Plain-language story card (problem → impact first, details on click). */
   story?: {
     title: string;
@@ -181,13 +185,13 @@ const ACCOUNTS: Account[] = [
     to: "4.2(7f)",
     devices: 8,
     leaves: 3,
-    steps: ["Understand prod", "MOP", "Pre-upgrade failover", "Upgrade", "NRFU sign-off"],
+    steps: ["Understand prod", "Method of Procedure", "Pre-upgrade failover", "Upgrade", "Network Ready for Use sign-off"],
     points: [
       "Upgraded a standalone **ACI fabric from 4.2(3j) to 4.2(7f)** for production readiness.",
-      "Wrote the step-by-step **Method of Procedure (MOP)** and **Network Ready for Use (NRFU)** plan, and ran **pre-upgrade failover testing**.",
+      "Wrote the step-by-step **Method of Procedure** and **Network Ready for Use** plan, and ran **pre-upgrade failover testing**.",
     ],
     icons: [Layers, FileText],
-    stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)", viz: "upgrade" }, { v: "MOP", l: "written", viz: "checklist" }, { v: "NRFU", l: "signed off", viz: "stamp" }],
+    stats: [{ v: "4.2(7f)", l: "upgraded from 4.2(3j)", viz: "upgrade" }, { v: "Method of Procedure", l: "written", viz: "checklist" }, { v: "Network Ready for Use", l: "signed off", viz: "stamp" }],
     story: {
       title: "Keeping a live data centre up to date without breaking it",
       problem:
@@ -209,13 +213,27 @@ const ACCOUNTS: Account[] = [
         "The network would keep running unsupported software: no fixes for new bugs or security gaps, and no access to the new features the business wanted.",
       details: [
         { step: "Understand", text: "Mapped how the production fabric was built and what ran on it." },
-        { step: "Plan", text: "Wrote the Method of Procedure (MOP): the exact, step-by-step change plan." },
+        { step: "Plan", text: "Wrote the Method of Procedure: the exact, step-by-step change plan." },
         { step: "Test", text: "Ran pre-upgrade failover tests to prove nothing breaks if one part goes down." },
         { step: "Upgrade", text: "Upgraded the 3 APIC controllers, 2 spines and 3 leaves in order, keeping downtime to 3 hours." },
-        { step: "Sign-off", text: "Completed the Network Ready for Use (NRFU) checks with the customer." },
+        { step: "Sign-off", text: "Completed the Network Ready for Use checks with the customer." },
       ],
     },
-    tech: ["Cisco ACI", "MOP", "NRFU", "Release management"],
+    tech: ["Cisco ACI", "Method of Procedure", "Network Ready for Use", "Release management"],
+    team: [
+      { n: 1, role: "Me", area: "Data Center & Cloud", me: true },
+      { n: 1, role: "Tech Lead", area: "Data Center & Cloud" },
+      { n: 1, role: "Tech Lead", area: "Security" },
+      { n: 1, role: "Engineer", area: "Security" },
+      { n: 3, role: "Project Managers" },
+      { n: 1, role: "Architect" },
+    ],
+    stack: [
+      { group: "Platform", items: ["Cisco ACI", "3 APIC controllers", "Nexus 9000 spine & leaf switches"] },
+      { group: "Upgrade", items: ["APIC firmware management", "Cisco release notes & upgrade path"] },
+      { group: "Configuration & checks", items: ["CLI over SSH (APIC & switch)"] },
+      { group: "Design & docs", items: ["Microsoft Visio (topology)", "MS Word & Excel (Method of Procedure, Network Ready for Use)"] },
+    ],
   }
 ];
 
@@ -1064,6 +1082,46 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
         </p>
       </div>
 
+      {(acc.team || acc.stack) && (
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          {acc.team && (
+            <div className="rounded-xl border border-ink/10 px-4 py-3">
+              <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                <Users className="size-4" aria-hidden="true" />
+                The team <span className="font-semibold text-ink/50">· {acc.team.reduce((a, t) => a + t.n, 0)} people</span>
+              </p>
+              <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                {acc.team.map((t, i) => (
+                  <li
+                    key={i}
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${t.me ? "bg-ink text-gold" : "bg-soft text-ink"}`}
+                  >
+                    {t.me ? t.role : `${t.n} ${t.role}`}
+                    {t.area && <span className={t.me ? "text-gold/80" : "text-ink/55"}> · {t.area}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {acc.stack && (
+            <div className="rounded-xl border border-ink/10 px-4 py-3">
+              <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                <Wrench className="size-4" aria-hidden="true" />
+                Tech stack &amp; tools
+              </p>
+              <dl className="mt-2.5 grid gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-[auto_minmax(0,1fr)]">
+                {acc.stack.map((g) => (
+                  <div key={g.group} className="contents">
+                    <dt className="font-bold text-ink/55">{g.group}</dt>
+                    <dd className="text-ink/80">{g.items.join(" · ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      )}
+
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -1088,7 +1146,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
                 </li>
               ))}
             </ol>
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+            <ul className={`mt-5 flex flex-wrap gap-1.5 ${acc.stack ? "hidden" : ""}`}>
               {acc.tech.map((t) => (
                 <li key={t} className="rounded-full border-2 border-ink/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
                   {t}
@@ -1103,7 +1161,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
             <div className="flex items-center justify-between gap-2 border-t border-ink/10 px-4 py-2.5">
               <p className="flex items-center gap-1.5 text-xs font-bold text-ink/70">
                 {progress >= 1 && <CircleCheck className="size-4" aria-hidden="true" />}
-                {progress >= 1 ? "Upgrade complete · NRFU passed" : "Upgrading in the maintenance window…"}
+                {progress >= 1 ? "Upgrade complete · Network Ready for Use passed" : "Upgrading in the maintenance window…"}
               </p>
               <RunButton onClick={() => setRun((x) => x + 1)} label="Replay" />
             </div>

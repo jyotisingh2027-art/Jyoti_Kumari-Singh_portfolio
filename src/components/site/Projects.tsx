@@ -137,7 +137,7 @@ export function Projects() {
                               />
                             </button>
                             <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-snug">
-                              <span className="font-semibold">{awardPhoto.caption}</span>
+                              <span className="opacity-70">{awardPhoto.caption}</span>
                               {"awardDetail" in project && project.awardDetail && (
                                 <span className="inline-flex items-center gap-1 opacity-70">
                                   <MapPin className="size-3.5 shrink-0" />

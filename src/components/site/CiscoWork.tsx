@@ -8,6 +8,7 @@ import {
   Lightbulb,
   Target,
   TriangleAlert,
+  Bug,
   Award,
   BookOpen,
   Mic,
@@ -88,6 +89,8 @@ type Account = {
     problem: string;
     did: string;
     impact: string;
+    /** Something that went wrong mid-project and how it was handled. */
+    challenge?: string;
     before: { label: string; note: string };
     after: { label: string; note: string };
     facts: { v: string; l: string }[];
@@ -183,8 +186,8 @@ const ACCOUNTS: Account[] = [
     mode: "upgrade",
     from: "4.2(3j)",
     to: "4.2(7f)",
-    devices: 8,
-    leaves: 3,
+    devices: 11,
+    leaves: 6,
     steps: ["Understand prod", "Method of Procedure", "Pre-upgrade failover", "Upgrade", "Network Ready for Use sign-off"],
     points: [
       "Upgraded a standalone **ACI fabric from 4.2(3j) to 4.2(7f)** for production readiness.",
@@ -198,14 +201,16 @@ const ACCOUNTS: Account[] = [
         "Wipro’s data-centre network (Cisco ACI) ran a software version that was reaching end of support, and the team wanted the new features in the latest release.",
       did: "Planned and ran the upgrade step by step: a written change plan, failover tests before touching anything, then a formal ‘ready for use’ sign-off.",
       impact:
-        "Upgraded all 8 physical devices in a 13-hour maintenance window with only 3 hours of downtime, and the network signed off as ready for use.",
+        "Upgraded all 11 devices in a single maintenance window with zero downtime, and the network signed off as ready for use.",
+      challenge:
+        "Mid-upgrade we hit a bug. Root-cause analysis showed a physical device had to be replaced, so the planned 12-hour window ran to 23 hours. We replaced it and still finished in the same window, with zero downtime.",
       before: { label: "4.2(3j)", note: "Reaching end of support" },
       after: { label: "4.2(7f)", note: "Supported, with new features" },
       facts: [
-        { v: "8", l: "physical devices" },
-        { v: "3 · 2 · 3", l: "APIC · spines · leaves" },
-        { v: "3 hrs", l: "downtime" },
-        { v: "13 hrs", l: "maintenance window" },
+        { v: "11", l: "devices upgraded" },
+        { v: "3 · 2 · 6", l: "APIC · spines · leaves" },
+        { v: "0", l: "downtime" },
+        { v: "1 / 1", l: "maintenance window succeeded" },
       ],
       analogy:
         "Like updating your phone before its version stops getting security fixes: you do it overnight, check every app still works, and wake up with new features.",
@@ -215,7 +220,8 @@ const ACCOUNTS: Account[] = [
         { step: "Understand", text: "Mapped how the production fabric was built and what ran on it." },
         { step: "Plan", text: "Wrote the Method of Procedure: the exact, step-by-step change plan." },
         { step: "Test", text: "Ran pre-upgrade failover tests to prove nothing breaks if one part goes down." },
-        { step: "Upgrade", text: "Upgraded the 3 APIC controllers, 2 spines and 3 leaves in order, keeping downtime to 3 hours." },
+        { step: "Upgrade", text: "Upgraded the 3 APIC controllers, 2 spines and 6 leaves in order, with zero downtime." },
+        { step: "Recover", text: "Hit a bug mid-upgrade; after root-cause analysis the faulty device was replaced and the upgrade finished in the same window (12 hours planned, 23 hours actual)." },
         { step: "Sign-off", text: "Completed the Network Ready for Use checks with the customer." },
       ],
     },
@@ -1002,6 +1008,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
   const rows: { icon: LucideIcon; tag: string; text: string }[] = [
     { icon: TriangleAlert, tag: "Problem", text: st.problem },
     { icon: Workflow, tag: "What I did", text: st.did },
+    ...(st.challenge ? [{ icon: Bug, tag: "Unexpected challenge", text: st.challenge }] : []),
     { icon: Target, tag: "Impact", text: st.impact },
   ];
   return (

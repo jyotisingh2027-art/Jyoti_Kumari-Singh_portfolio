@@ -174,7 +174,7 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
       {s.bg && (
         <div className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
           <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})` }} />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.35)_55%,rgba(255,255,255,0)_85%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.88)_38%,rgba(255,255,255,0.55)_58%,rgba(255,255,255,0)_82%)]" />
         </div>
       )}
       {s.photo && (
@@ -186,7 +186,7 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
         />
       )}
       <div className={cn("relative", s.bg ? "p-2.5 pr-[34%] xl:p-3 xl:pr-[34%]" : "p-3.5 xl:p-4")}>
-        <div className={cn(s.bg && "rounded-xl bg-white/85 p-3 shadow-sm ring-1 ring-white/60 backdrop-blur-md")}>
+        <div className={cn(s.bg && "p-1 [text-shadow:0_0_10px_rgba(255,255,255,0.9)]")}>
         <div className="flex items-center gap-2">
           <span
             className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink text-xs font-extrabold"

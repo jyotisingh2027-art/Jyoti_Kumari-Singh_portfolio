@@ -1005,129 +1005,164 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
   const TICKS = 12;
   const n = useStepper(TICKS, 260, seen && open, run);
   const progress = n / TICKS;
-  const rows: { icon: LucideIcon; tag: string; text: string }[] = [
-    { icon: TriangleAlert, tag: "Problem", text: st.problem },
-    { icon: Workflow, tag: "What I did", text: st.did },
-    ...(st.challenge ? [{ icon: Bug, tag: "Unexpected challenge", text: st.challenge }] : []),
-    { icon: Target, tag: "Impact", text: st.impact },
+  const flow: { icon: LucideIcon; tag: string; text: string; tone: "plain" | "purple" | "gold" | "ink" }[] = [
+    { icon: TriangleAlert, tag: "Problem", text: st.problem, tone: "plain" },
+    { icon: Workflow, tag: "What I did", text: st.did, tone: "purple" },
+    ...(st.challenge ? [{ icon: Bug, tag: "Unexpected challenge", text: st.challenge, tone: "gold" as const }] : []),
+    { icon: Target, tag: "Impact", text: st.impact, tone: "ink" },
   ];
+  const toneCls = {
+    plain: "bg-white text-ink ring-1 ring-ink/10",
+    purple: "bg-[var(--chart-1)] text-white",
+    gold: "bg-gold text-ink",
+    ink: "bg-ink text-white",
+  } as const;
+  const roleIcon = (role: string, area?: string): LucideIcon =>
+    role === "Me" ? Network : /architect/i.test(role) ? Layers : /project/i.test(role) ? ClipboardList : area === "Security" ? ShieldCheck : Server;
   return (
     <div
       ref={ref}
       id={`proj-${slug(acc.name)}`}
-      className="scroll-mt-24 rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--gold)] sm:p-7"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border-2 border-ink bg-soft shadow-[6px_6px_0_0_var(--gold)]"
     >
-      <div className="flex flex-wrap items-center gap-4">
-        <span className="display grid size-14 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-2xl text-ink ring-2 ring-ink">
-          {String(no).padStart(2, "0")}
-        </span>
-        <img
-          src={acc.logo}
-          alt={`${acc.name} logo`}
-          className={`w-auto max-w-[60%] object-contain sm:max-w-[280px] ${acc.logoTall ? "h-20 sm:h-24" : "h-12 sm:h-16"}`}
-          loading="lazy"
-        />
-        <h5 className="sr-only">{acc.name}</h5>
-      </div>
-      <p className="mt-4 text-lg font-bold text-ink sm:text-xl">{st.title}</p>
-
-      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <ul className="space-y-4">
-          {rows.map(({ icon: Icon, tag, text }) => (
-            <li key={tag} className="flex gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-gold">
-                <Icon className="size-4" aria-hidden="true" />
+      {/* Slide header */}
+      <div className="relative overflow-hidden bg-ink px-5 py-6 text-white sm:px-7">
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-[var(--chart-1)] opacity-40 blur-3xl" />
+        <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="display grid size-12 shrink-0 -rotate-6 place-items-center rounded-xl bg-gold text-xl text-ink">
+                {String(no).padStart(2, "0")}
               </span>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">{tag}</p>
-                <p className="mt-0.5 text-[15px] leading-relaxed text-ink/80">{text}</p>
-              </div>
+              <span className="rounded-xl bg-white px-3 py-1">
+                <img src={acc.logo} alt={`${acc.name} logo`} className={`w-auto object-contain ${acc.logoTall ? "h-14" : "h-10"}`} loading="lazy" />
+              </span>
+              <h5 className="sr-only">{acc.name}</h5>
+            </div>
+            <p className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">{st.title}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl border border-dashed border-white/30 px-4 py-3 text-center">
+              <p className="font-mono text-xl font-bold text-white/50 line-through decoration-white/40">{st.before.label}</p>
+              <p className="mt-1 text-[11px] text-white/55">{st.before.note}</p>
+            </div>
+            <ArrowRight className="size-6 shrink-0 text-gold" aria-hidden="true" />
+            <div className="rounded-xl bg-gold px-4 py-3 text-center text-ink shadow-[0_0_30px_-6px_var(--gold)]">
+              <p className="font-mono text-xl font-bold">{st.after.label}</p>
+              <p className="mt-1 text-[11px] font-semibold">{st.after.note}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-5 sm:p-7">
+        {/* Big numbers */}
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {st.facts.map((f) => (
+            <li key={f.l} className="rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-ink/5">
+              <p className="display text-4xl leading-none text-[var(--chart-1)] sm:text-5xl">{f.v}</p>
+              <p className="mt-2 text-xs font-bold tracking-wide text-ink/60 uppercase">{f.l}</p>
             </li>
           ))}
         </ul>
 
-        <div className="rounded-2xl bg-soft p-4 sm:p-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">Before → After</p>
-          <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
-            <div className="rounded-xl border border-dashed border-ink/30 bg-white px-3 py-3 text-center">
-              <p className="font-mono text-lg font-bold text-ink/60">{st.before.label}</p>
-              <p className="mt-1 text-xs text-ink/60">{st.before.note}</p>
-            </div>
-            <span className="grid place-items-center text-ink/50">
-              <ArrowRight className="size-5" aria-hidden="true" />
+        {/* Story flow */}
+        <ol className={`mt-5 grid gap-3 ${flow.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {flow.map(({ icon: Icon, tag, text, tone }, i) => (
+            <li key={tag} className={`relative flex flex-col rounded-2xl p-4 ${toneCls[tone]}`}>
+              <div className="flex items-center justify-between">
+                <span className={`grid size-9 place-items-center rounded-full ${tone === "plain" ? "bg-ink text-gold" : tone === "gold" ? "bg-ink text-gold" : "bg-white/15 text-gold"}`}>
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span className="display text-2xl opacity-30">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="mt-3 text-[11px] font-bold tracking-[0.18em] uppercase opacity-70">{tag}</p>
+              <p className="mt-1 text-[14px] leading-snug">{text}</p>
+              {i < flow.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="absolute top-1/2 -right-[13px] z-10 hidden size-5 -translate-y-1/2 rounded-full bg-soft p-0.5 text-ink lg:block"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+
+        {/* Analogy + what-if */}
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <p className="flex gap-3 rounded-2xl bg-gold/35 px-4 py-3.5 text-sm leading-relaxed text-ink">
+            <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+            <span>
+              <strong>In simple terms: </strong>
+              {st.analogy}
             </span>
-            <div className="rounded-xl border-2 border-ink bg-gold/30 px-3 py-3 text-center">
-              <p className="font-mono text-lg font-bold text-ink">{st.after.label}</p>
-              <p className="mt-1 text-xs font-semibold text-ink/80">{st.after.note}</p>
-            </div>
+          </p>
+          <p className="flex gap-3 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3.5 text-sm leading-relaxed text-ink/80">
+            <TriangleAlert className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
+            <span>
+              <strong className="text-ink">Impact if this wasn’t done: </strong>
+              {st.whatIf}
+            </span>
+          </p>
+        </div>
+
+        {(acc.team || acc.stack) && (
+          <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+            {acc.team && (
+              <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+                <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                  <Users className="size-4" aria-hidden="true" />
+                  The team <span className="font-semibold text-ink/50">· {acc.team.reduce((a, t) => a + t.n, 0)} people</span>
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-3">
+                  {acc.team.map((t, i) => {
+                    const Icon = roleIcon(t.role, t.area);
+                    return (
+                      <li key={i} className="flex w-[84px] flex-col items-center text-center">
+                        <span className="relative">
+                          <span
+                            className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-gold text-ink ring-4 ring-[var(--chart-1)]/40" : "bg-ink text-gold"}`}
+                          >
+                            <Icon className="size-5" aria-hidden="true" />
+                          </span>
+                          {t.n > 1 && (
+                            <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-[var(--chart-1)] text-[10px] font-bold text-white">
+                              ×{t.n}
+                            </span>
+                          )}
+                        </span>
+                        <span className="mt-1.5 text-[12px] leading-tight font-bold text-ink">{t.me ? "Me" : t.role}</span>
+                        {t.area && <span className="text-[10.5px] leading-tight text-ink/55">{t.area}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+            {acc.stack && (
+              <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+                <p className="flex items-center gap-2 text-sm font-bold text-ink">
+                  <Wrench className="size-4" aria-hidden="true" />
+                  Tech stack &amp; tools
+                </p>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {acc.stack.map((g) => (
+                    <div key={g.group}>
+                      <p className="text-[11px] font-bold tracking-[0.14em] text-ink/50 uppercase">{g.group}</p>
+                      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                        {g.items.map((it) => (
+                          <li key={it} className="rounded-lg bg-soft px-2 py-1 text-[12px] font-semibold text-ink">
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          <ul className="mt-4 grid grid-cols-2 gap-2">
-            {st.facts.map((f) => (
-              <li key={f.l} className="rounded-xl bg-white px-2 py-2.5 text-center">
-                <p className="display text-xl leading-none text-ink sm:text-2xl">{f.v}</p>
-                <p className="mt-1 text-[11px] leading-tight font-semibold text-ink/60">{f.l}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <p className="flex gap-2.5 rounded-xl border border-ink/10 px-4 py-3 text-sm leading-relaxed text-ink/75">
-          <Lightbulb className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
-          <span>
-            <strong className="text-ink">In simple terms: </strong>
-            {st.analogy}
-          </span>
-        </p>
-        <p className="flex gap-2.5 rounded-xl border border-ink/10 px-4 py-3 text-sm leading-relaxed text-ink/75">
-          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
-          <span>
-            <strong className="text-ink">Impact if this wasn’t done: </strong>
-            {st.whatIf}
-          </span>
-        </p>
-      </div>
-
-      {(acc.team || acc.stack) && (
-        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          {acc.team && (
-            <div className="rounded-xl border border-ink/10 px-4 py-3">
-              <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                <Users className="size-4" aria-hidden="true" />
-                The team <span className="font-semibold text-ink/50">· {acc.team.reduce((a, t) => a + t.n, 0)} people</span>
-              </p>
-              <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                {acc.team.map((t, i) => (
-                  <li
-                    key={i}
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${t.me ? "bg-ink text-gold" : "bg-soft text-ink"}`}
-                  >
-                    {t.me ? t.role : `${t.n} ${t.role}`}
-                    {t.area && <span className={t.me ? "text-gold/80" : "text-ink/55"}> · {t.area}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {acc.stack && (
-            <div className="rounded-xl border border-ink/10 px-4 py-3">
-              <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                <Wrench className="size-4" aria-hidden="true" />
-                Tech stack &amp; tools
-              </p>
-              <dl className="mt-2.5 grid gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-[auto_minmax(0,1fr)]">
-                {acc.stack.map((g) => (
-                  <div key={g.group} className="contents">
-                    <dt className="font-bold text-ink/55">{g.group}</dt>
-                    <dd className="text-ink/80">{g.items.join(" · ")}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </div>
-      )}
+        )}
 
       <p className="mt-6 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-ink">
         <Workflow className="size-4" aria-hidden="true" />
@@ -1170,6 +1205,7 @@ function StoryBlock({ acc, no }: { acc: Account; no: number }) {
           </Frame>
         </div>
       )}
+      </div>
     </div>
   );
 }

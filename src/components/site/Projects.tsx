@@ -71,16 +71,26 @@ export function Projects() {
                   }[];
                   if ("wide" in project && project.wide && awardPhoto) {
                     const [headline, ...rest] = String("award" in project ? project.award : "").split(" — ");
-                    const highlights = ("highlights" in project ? project.highlights : []) as { label: string; text: string }[];
                     const skillsUsed = ("skillsUsed" in project ? project.skillsUsed : project.tags) as string[];
+                    const rich = (item: string) =>
+                      item.split("**").map((part, i) =>
+                        i % 2 === 1 ? (
+                          <strong key={i} className="font-bold text-amber-800">
+                            {part}
+                          </strong>
+                        ) : (
+                          part
+                        ),
+                      );
                     return (
                       <article
                         key={project.index}
-                        className="relative left-1/2 flex min-h-[calc(100svh-64px)] w-screen max-w-[1680px] -translate-x-1/2 items-center px-6 py-8 text-[#14101c] lg:px-10"
+                        className="relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 pt-4 pb-8 text-[#14101c] lg:px-10"
                       >
-                        <div className="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
-                          <div>
-                            <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:p-8">
+                        {/* Top: award (left) + photo (right) */}
+                        <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10">
+                          <div className="flex flex-col justify-center">
+                            <div className="rounded-3xl bg-gold p-6 text-gold-foreground shadow-lift lg:px-8 lg:py-6">
                               <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em] uppercase">
                                 <Trophy className="size-5 shrink-0" />
                                 {String("awardDate" in project ? project.awardDate : project.year)}
@@ -88,60 +98,70 @@ export function Projects() {
                               <p className="display mt-2 text-4xl leading-[0.95] sm:text-5xl xl:text-6xl">{headline}</p>
                               <p className="mt-2 text-xl leading-snug font-bold xl:text-2xl">{rest.join(" — ")}</p>
                             </div>
-                            <p className="eyebrow mt-6 opacity-60">Project</p>
+                            <p className="eyebrow mt-5 opacity-60">Project</p>
                             <h4 className="mt-1 text-lg leading-snug font-bold">{project.title}</h4>
-                            <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
-                              {highlights.map((h) => (
-                                <li key={h.label} className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-3 py-2.5">
-                                  <span className="display text-xl text-amber-800">{h.label}</span>
-                                  <span className="text-[15px] leading-snug font-medium">{h.text}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <ul className="mt-4 flex flex-wrap gap-1.5">
-                              {skillsUsed.map((tag) => (
-                                <li key={tag} className="rounded-full border border-ink/25 bg-white/70 px-3 py-1 text-[13px] font-semibold">
-                                  {tag}
-                                </li>
-                              ))}
-                            </ul>
                           </div>
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() => setLightbox(awardPhoto)}
-                              aria-label={`Open photo: ${awardPhoto.caption}`}
-                              className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/15"
-                            >
-                              <img
-                                src={awardPhoto.src}
-                                alt={awardPhoto.alt}
-                                className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]"
-                              />
-                            </button>
-                            <ul className="mt-3 grid grid-cols-4 gap-3">
-                              {gallery.map((photo) => (
-                                <li key={photo.src}>
-                                  <button
-                                    type="button"
-                                    onClick={() => setLightbox(photo)}
-                                    aria-label={`Open photo: ${photo.caption}`}
-                                    title={photo.caption}
-                                    className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-xl border border-ink/15"
-                                  >
-                                    <img
-                                      src={photo.src}
-                                      alt={photo.alt}
-                                      loading="lazy"
-                                      className={`aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover/photo:scale-105 ${photo.anchorTop ? "object-top" : "object-center"}`}
-                                    />
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                            <p className="mt-2 text-xs opacity-60">Click any photo to enlarge</p>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setLightbox(awardPhoto)}
+                            aria-label={`Open photo: ${awardPhoto.caption}`}
+                            className="group/photo relative block min-h-[220px] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-ink/15"
+                          >
+                            <img
+                              src={awardPhoto.src}
+                              alt={awardPhoto.alt}
+                              className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover/photo:scale-[1.03]"
+                            />
+                          </button>
                         </div>
+
+                        {/* Middle: the three headers */}
+                        <div className="mt-7 grid gap-6 md:grid-cols-3 lg:gap-10">
+                          {points.map((block) => (
+                            <div key={block.heading}>
+                              <p className="eyebrow text-amber-800">{block.heading}</p>
+                              <ul className="mt-2.5 space-y-1.5 text-[15px] leading-snug">
+                                {block.items.map((item) => (
+                                  <li key={item} className="flex gap-2.5">
+                                    <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-gold" />
+                                    <span>{rich(item)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                        <ul className="mt-5 flex flex-wrap gap-1.5">
+                          {skillsUsed.map((tag) => (
+                            <li key={tag} className="rounded-full border border-ink/25 bg-white/70 px-3 py-1 text-[13px] font-semibold">
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Footer: supporting photos */}
+                        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+                          {gallery.map((photo) => (
+                            <li key={photo.src}>
+                              <button
+                                type="button"
+                                onClick={() => setLightbox(photo)}
+                                aria-label={`Open photo: ${photo.caption}`}
+                                className="group/photo block w-full cursor-zoom-in text-left"
+                              >
+                                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-sidebar-border">
+                                  <img
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    loading="lazy"
+                                    className={`size-full object-cover transition-transform duration-500 group-hover/photo:scale-105 ${photo.anchorTop ? "object-top" : "object-center"}`}
+                                  />
+                                </div>
+                                <p className="mt-2 text-xs leading-snug opacity-70">{photo.caption}</p>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
                       </article>
                     );
                   }

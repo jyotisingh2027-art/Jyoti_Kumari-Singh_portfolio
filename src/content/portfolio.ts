@@ -531,11 +531,6 @@ export const projectGroups = [
         awardDate: "Jul'19",
         sectionBg: "#f4f1e9",
         wide: true,
-        highlights: [
-          { label: "Built", text: "IoT sensors + an ML classifier that tells farmers if wastewater is safe to use" },
-          { label: "Led", text: "Planning, budget and procurement for a team of 6, end to end" },
-          { label: "Won", text: "1st prize (₹1 lakh) over 2,000+ students from 178 colleges" },
-        ],
         skillsUsed: [
           "Project Management", "Budgeting & Procurement", "Team Leadership", "Pitching to Jury",
           "Documentation", "IoT Sensors", "Decision Tree (ML)", "Python", "Web Development",
@@ -552,23 +547,25 @@ export const projectGroups = [
           {
             heading: "The product",
             items: [
-              "Water Quality Monitoring (WAQM): a sensor-based system that monitors the quality of water for agricultural use, measuring temperature, turbidity, pH and electrical conductivity.",
-              "A **Decision Tree Classifier (Artificial Intelligence) algorithm** compares each observed value against its nominal range to classify whether the water is fit for use.",
-              "Results can be viewed on the website and mobile app, which compares readings with World Health Organization guidelines, suggests corrective solutions and supports English, Tamil and Hindi readers.",
+              "**Sensor-based water monitoring** of pH, turbidity, temperature and conductivity for farm use",
+              "A **Decision Tree classifier (ML)** flags whether the water is fit for use",
+              "Web and mobile dashboard benchmarked against **WHO guidelines**, in English, Tamil and Hindi",
             ],
           },
           {
             heading: "My role",
             items: [
-              "Project management: planned the build end to end, set milestones for the team of six, tracked progress through the five-day finale and owned the final presentation and documentation.",
-              "Budgeting and procurement: managed the full project budget and handled all purchasing (sensors, hardware components and equipment), plus the team's travel to the Grand Finale in Chandigarh.",
-              "Built the website using Python, HTML, CSS, Bootstrap and PHP.",
+              "**Project management**: planned the build and milestones for a **team of 6**, owned the final pitch",
+              "**Budgeting & procurement**: full budget, sensors, hardware and travel",
+              "Built the **website** in Python, HTML/CSS and PHP",
             ],
           },
           {
             heading: "Outcome",
             items: [
-              "Team Hack Six won first prize (₹1 lakh) at the Grand Finale of the hardware edition, competing with 2,000+ students from 178 engineering colleges.",
+              "**1st prize (₹1 lakh)** at the Grand Finale, Hardware Edition",
+              "Competed against **2,000+ students** from **178 colleges**",
+              "Featured in the **news** as hackathon winners",
             ],
           },
         ],

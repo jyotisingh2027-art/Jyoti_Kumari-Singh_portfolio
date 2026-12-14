@@ -173,8 +173,8 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
     >
       {s.bg && (
         <div className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
-          <div className="absolute inset-y-0 right-0 w-[48%] bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})` }} />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#fff_0%,#fff_56%,rgba(255,255,255,0.6)_64%,rgba(255,255,255,0)_78%)]" />
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})` }} />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.35)_55%,rgba(255,255,255,0)_85%)]" />
         </div>
       )}
       {s.photo && (
@@ -185,7 +185,8 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
           className="absolute -top-3 -right-2 z-10 aspect-[3/4] w-12 rotate-6 rounded-md border-[3px] border-white object-cover shadow-lift xl:w-14"
         />
       )}
-      <div className={cn("relative p-3.5 xl:p-4", s.bg && "pr-[40%] xl:pr-[40%]")}>
+      <div className={cn("relative", s.bg ? "p-2.5 pr-[34%] xl:p-3 xl:pr-[34%]" : "p-3.5 xl:p-4")}>
+        <div className={cn(s.bg && "rounded-xl bg-white/85 p-3 shadow-sm ring-1 ring-white/60 backdrop-blur-md")}>
         <div className="flex items-center gap-2">
           <span
             className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink text-xs font-extrabold"
@@ -221,6 +222,7 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
             {s.year && <span className="text-[10.5px] font-bold tracking-wider text-ink/60 uppercase">{s.year}</span>}
           </div>
         )}
+        </div>
       </div>
     </article>
   );

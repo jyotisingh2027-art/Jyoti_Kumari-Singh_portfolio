@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Award, BookOpen, Briefcase, GraduationCap, Network } from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
+import ciscoCampusBg from "@/assets/cisco-campus.jpg";
+import ciscoMePhoto from "@/assets/cisco-me.jpg";
 import graduationPhoto from "@/assets/graduation.jpg";
 import kcgCampusBg from "@/assets/kcg-campus.jpg";
 import kcgLogo from "@/assets/kcg-logo.png";
@@ -45,6 +47,8 @@ type Stop = {
   logoDark?: boolean;
   badge?: string;
   bg?: string;
+  /** CSS background-position for bg (defaults to center). */
+  bgPos?: string;
   photo?: string;
   pins: [number, number][];
   card: { x: number; y: number; side: "left" | "right" };
@@ -100,6 +104,9 @@ const STOPS: Stop[] = [
     detail: "Customer delivery and data centre infrastructure",
     year: "2020 – 2026",
     logo: ciscoLogo,
+    bg: ciscoCampusBg,
+    bgPos: "center 28%",
+    photo: ciscoMePhoto,
     pins: [[129, 356]],
     card: { x: -320, y: 320, side: "left" },
   },
@@ -156,7 +163,7 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
     >
       {s.bg && (
         <div className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden="true">
-          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})` }} />
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.bg})`, backgroundPosition: s.bgPos ?? "center" }} />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.88)_38%,rgba(255,255,255,0.55)_58%,rgba(255,255,255,0)_82%)]" />
         </div>
       )}

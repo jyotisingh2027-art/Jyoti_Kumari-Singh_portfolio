@@ -1845,21 +1845,21 @@ function DinoDetail() {
   const stack = [
     { group: "Backend", items: ["Python", "Django"] },
     { group: "Server", items: ["Linux"] },
-    { group: "Data", items: ["Excel → XML conversion"] },
+    { group: "Data", items: ["XML → Excel (handover docs)", "Excel → XML (config push)"] },
     { group: "Integration", items: ["Cisco ACI REST API"] },
   ];
   const flow: { icon: LucideIcon; tag: string; text: string; tone: string; chip: string }[] = [
     {
       icon: TriangleAlert,
       tag: "Problem",
-      text: "Pushing large configuration sets to Cisco ACI by hand took 2–3 hours per rollout.",
+      text: "Pushing large configuration sets to Cisco ACI by hand took 2–3 hours per rollout, and device configuration in XML wasn’t easy to read or hand over.",
       tone: "bg-white text-ink ring-1 ring-ink/10",
       chip: "bg-ink text-gold",
     },
     {
       icon: Workflow,
       tag: "What I built",
-      text: "A Django web app on Linux: upload the Excel sheet teams already use, it converts it to XML and pushes it to ACI via REST API.",
+      text: "A Django web app on Linux with two parts: handover documentation (device XML → Excel) and automated configuration push (Excel → device via REST API).",
       tone: "bg-[var(--chart-1)] text-white",
       chip: "bg-white/15 text-gold",
     },
@@ -1888,10 +1888,10 @@ function DinoDetail() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="display rounded-lg bg-gold px-3 py-1 text-2xl text-ink">Dino</span>
               <span className="rounded-full border border-white/25 px-3 py-1 text-xs font-semibold text-white/80">
-                Config Compliance Performance Tool · Internship 2020
+                Config Compliance Performance Tool · Internship 2020 · 2 parts
               </span>
             </div>
-            <p className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">Hours of manual ACI configuration, turned into one upload</p>
+            <p className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">Network configuration, both ways: documented for handover and pushed in one upload</p>
           </div>
           <div className="flex items-center gap-3">
             <div className="rounded-xl border border-dashed border-white/30 px-4 py-3 text-center">
@@ -1945,10 +1945,53 @@ function DinoDetail() {
           ))}
         </ol>
 
+        {/* The two parts */}
+        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
+          <Layers className="size-4" aria-hidden="true" />
+          Two parts of Dino
+        </p>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {[
+            {
+              no: "Part 1",
+              title: "Documentation for handover",
+              text: "Converts the device configuration (XML) into an Excel file, so the configuration is ready to view and hand over.",
+              steps: [
+                { icon: Network, label: "Device config" },
+                { icon: FileText, label: "XML" },
+                { icon: FileSpreadsheet, label: "Excel handover doc" },
+              ],
+              tone: "bg-white text-ink ring-1 ring-ink/10",
+            },
+            {
+              no: "Part 2",
+              title: "Automated configuration push",
+              text: "Takes configuration in Excel, converts it to XML and pushes it to the device through the REST API.",
+              steps: [
+                { icon: FileSpreadsheet, label: "Excel" },
+                { icon: FileText, label: "XML" },
+                { icon: Network, label: "REST API → device" },
+              ],
+              tone: "bg-white text-ink ring-1 ring-ink/10",
+            },
+          ].map((pt) => (
+            <div key={pt.no} className={`rounded-2xl p-4 sm:p-5 ${pt.tone}`}>
+              <div className="flex items-center gap-2">
+                <span className="rounded-md bg-[var(--chart-1)] px-2 py-0.5 text-[11px] font-bold tracking-wider text-white uppercase">{pt.no}</span>
+                <p className="display text-xl">{pt.title}</p>
+              </div>
+              <p className="mt-2 text-[14px] leading-snug text-ink/75">{pt.text}</p>
+              <div className="mt-3">
+                <Pipeline steps={pt.steps} />
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Before vs after */}
         <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
           <Target className="size-4" aria-hidden="true" />
-          Impact: before vs after
+          Impact on configuration push: before vs after
         </p>
         <div className="mt-3">
           <DinoBeforeAfter />
@@ -1960,16 +2003,16 @@ function DinoDetail() {
             <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
             <span>
               <strong>In simple terms: </strong>
-              Like a mail merge for network settings: fill in a spreadsheet, click upload, and Dino types everything into the
-              network for you.
+              Dino works both ways: it reads the network’s settings into a tidy spreadsheet anyone can hand over, and it takes a
+              spreadsheet and types the settings into the network for you.
             </span>
           </p>
           <p className="flex gap-3 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3.5 text-sm leading-relaxed text-ink/80">
             <TriangleAlert className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
             <span>
               <strong className="text-ink">Impact if this wasn’t done: </strong>
-              Engineers would keep hand-keying every setting for each rollout: hours of repetitive work, with more room for
-              typing mistakes.
+              Engineers would keep hand-keying every setting for each rollout and hand over raw XML: hours of repetitive work,
+              more room for typing mistakes, and handovers that are hard to read.
             </span>
           </p>
         </div>
@@ -2041,9 +2084,10 @@ function DinoDetail() {
             />
             <ol className="space-y-3">
               {[
-                { step: "Build", text: "Built a Django web app on a Linux server where teams upload their Excel configuration sheets." },
-                { step: "Convert", text: "Dino turns each sheet into the XML that Cisco ACI understands." },
-                { step: "Push", text: "Sends the XML to the ACI fabric through the REST API, with no hand-keying." },
+                { step: "Build", text: "Built a Django web app on a Linux server with two parts: handover documentation and configuration push." },
+                { step: "Document", text: "Part 1: reads the device configuration (XML) and converts it into an Excel file that’s ready to view and hand over." },
+                { step: "Convert", text: "Part 2: turns the team’s Excel configuration sheet into the XML that Cisco ACI understands." },
+                { step: "Push", text: "Sends the XML to the device through the REST API, with no hand-keying." },
                 { step: "Pitch", text: "Presented the business case to leadership: use cases, benefits, where it applies and the roadmap." },
                 { step: "Adopted", text: "The team started using Dino for their rollouts." },
               ].map((d, i) => (
@@ -2069,7 +2113,7 @@ const INTERN_TOOLS: typeof TOOLS = [
     tag: "Config Compliance Performance Tool",
     file: "dino.internal",
     icon: Workflow,
-    summary: "Turns bulk Cisco ACI configuration into a self-serve web workflow: upload Excel, Dino converts and deploys it.",
+    summary: "Two-way Cisco ACI automation: turns device configuration into a ready-to-hand-over Excel file, and pushes Excel configs to devices via REST API.",
     impact: "−80% manual deployment effort",
     Detail: DinoDetail,
   },

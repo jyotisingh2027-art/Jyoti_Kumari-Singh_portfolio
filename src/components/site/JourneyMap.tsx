@@ -135,23 +135,6 @@ const STOPS: Stop[] = [
   },
 ];
 
-/** Smooth curved route through every pin in order. */
-function routePath() {
-  const pts = STOPS.flatMap((s) => s.pins);
-  let d = `M${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1];
-    const [x1, y1] = pts[i];
-    const mx = (x0 + x1) / 2;
-    const my = (y0 + y1) / 2;
-    const dx = x1 - x0;
-    const dy = y1 - y0;
-    const bend = 0.18;
-    d += ` Q${(mx - dy * bend).toFixed(1)} ${(my + dx * bend).toFixed(1)} ${x1} ${y1}`;
-  }
-  return d;
-}
-const ROUTE = routePath();
 
 type Anchors = Record<number, [number, number]>;
 
@@ -242,9 +225,6 @@ function MapLayer({
   return (
     <>
       <defs>
-        <marker id={leaders ? "jm-arrow" : "jm-arrow-m"} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="var(--chart-1)" />
-        </marker>
         <radialGradient id={leaders ? "jm-sea" : "jm-sea-m"} cx="50%" cy="55%" r="60%">
           <stop offset="0%" stopColor="#cfe6f3" stopOpacity={0.9} />
           <stop offset="70%" stopColor="#dcedf6" stopOpacity={0.55} />
@@ -301,18 +281,6 @@ function MapLayer({
           ));
         })}
 
-      {/* The flow: school → college → Cisco → remote → post-graduation */}
-      <path d={ROUTE} fill="none" stroke="var(--chart-1)" strokeOpacity={0.2} strokeWidth={5} strokeLinecap="round" />
-      <path
-        d={ROUTE}
-        fill="none"
-        stroke="var(--chart-1)"
-        strokeWidth={2.2}
-        strokeDasharray="7 6"
-        strokeLinecap="round"
-        markerEnd={`url(#${leaders ? "jm-arrow" : "jm-arrow-m"})`}
-        className="jm-flow"
-      />
 
       {STOPS.map((s) =>
         s.pins.map(([x, y], i) => {

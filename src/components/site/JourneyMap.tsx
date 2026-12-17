@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Award, BookOpen, Briefcase, GraduationCap, Network } from "lucide-react";
 
 import ciscoLogo from "@/assets/certs/cisco.png";
@@ -226,11 +226,14 @@ function MapLayer({
   setActive,
   leaders,
   anchors = {},
+  reveal = 99,
 }: {
   active: number | null;
   setActive: (n: number | null) => void;
   leaders: boolean;
   anchors?: Anchors;
+  /** How many stops are shown so far (scroll-driven on desktop). */
+  reveal?: number;
 }) {
   return (
     <>
@@ -287,6 +290,7 @@ function MapLayer({
               strokeWidth={on ? 1.6 : 1}
               strokeDasharray="1 4"
               strokeLinecap="round"
+              style={{ opacity: s.step <= reveal ? 1 : 0, transition: "opacity .5s ease .25s" }}
             />
           ));
         })}
@@ -304,13 +308,23 @@ function MapLayer({
         s.pins.map(([x, y], i) => {
           const k = KIND[s.kind];
           const on = active === s.step;
+          const shown = s.step <= reveal;
           return (
             <g
               key={`${s.step}-${i}`}
               onMouseEnter={() => setActive(s.step)}
               onMouseLeave={() => setActive(null)}
               className="cursor-default"
+              style={{
+                opacity: shown ? 1 : 0,
+                transform: shown ? "translateY(0)" : "translateY(-70px)",
+                transition: `transform .7s cubic-bezier(.34,1.56,.64,1) ${i * 0.12}s, opacity .3s ease ${i * 0.12}s`,
+                pointerEvents: shown ? "auto" : "none",
+              }}
             >
+              {shown && s.step === reveal && reveal < 99 && (
+                <circle key={`ping-${reveal}`} cx={x} cy={y} r={4} fill="none" stroke="#EA4335" strokeWidth={2} className="jm-ping" />
+              )}
               <title>{`${s.step}. ${s.place}: ${s.title}`}</title>
               <ellipse cx={x} cy={y} rx={on ? 6 : 4.5} ry={on ? 2.4 : 1.8} fill="#000" opacity={0.25} className="jm-pulse" />
               <g
@@ -343,6 +357,47 @@ function MapLayer({
 
 export function JourneyMap() {
   const [active, setActive] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [reveal, setReveal] = useState(STOPS.length);
+  const [scrolly, setScrolly] = useState(false);
+
+  // Desktop: pin the map and reveal one stop at a time as the page scrolls.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = sectionRef.current;
+      if (!el || !mq.matches) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.35;
+      const span = r.height - (vh - 64) + start - 64;
+      const p = (start - r.top) / Math.max(1, span);
+      const next = p < 0 ? 0 : Math.min(STOPS.length, Math.floor((p / 0.8) * STOPS.length) + 1);
+      setReveal(next);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const apply = () => {
+      setScrolly(mq.matches);
+      if (mq.matches) update();
+      else setReveal(STOPS.length);
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      mq.removeEventListener("change", apply);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const current = active ?? (scrolly && reveal >= 1 && reveal <= STOPS.length ? reveal : null);
   const boxRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const [anchors, setAnchors] = useState<Anchors>({});
@@ -358,9 +413,11 @@ export function JourneyMap() {
       for (const st of STOPS) {
         const el = cardRefs.current[st.step];
         if (!el) continue;
-        const r = el.getBoundingClientRect();
-        const x = st.card.side === "left" ? r.right - b.left : r.left - b.left;
-        const y = r.top - b.top + Math.min(40, r.height / 2);
+        // Use layout offsets (not getBoundingClientRect) so slide-in transforms don't shift the anchor.
+        const col = el.offsetParent as HTMLElement | null;
+        if (!col) continue;
+        const x = st.card.side === "left" ? col.offsetLeft + col.offsetWidth : col.offsetLeft;
+        const y = col.offsetTop + el.offsetTop + Math.min(40, el.offsetHeight / 2);
         next[st.step] = [VB.x + x * k, VB.y + y * k];
       }
       setAnchors(next);
@@ -380,8 +437,18 @@ export function JourneyMap() {
       {order.map((n) => {
         const st = STOPS.find((x) => x.step === n)!;
         return (
-          <div key={n} ref={(el) => { cardRefs.current[n] = el; }}>
-            <StopCard s={st} active={active === n} onHover={setActive} />
+          <div
+            key={n}
+            ref={(el) => {
+              cardRefs.current[n] = el;
+            }}
+            style={{
+              opacity: n <= reveal ? 1 : 0,
+              transform: n <= reveal ? "translateX(0)" : `translateX(${side === "left" ? -48 : 48}px)`,
+              transition: "transform .7s cubic-bezier(.22,1,.36,1) .15s, opacity .5s ease .15s",
+            }}
+          >
+            <StopCard s={st} active={current === n} onHover={setActive} />
           </div>
         );
       })}
@@ -389,22 +456,53 @@ export function JourneyMap() {
   );
 
   return (
-    <section
-      id="journey-map"
-      className="relative flex min-h-[calc(100svh-64px)] flex-col overflow-hidden bg-soft pt-8 pb-8 text-paper-foreground"
-    >
+    <section ref={sectionRef} id="journey-map" className="relative bg-soft text-paper-foreground lg:h-[300vh]">
+      <div className="relative flex min-h-[calc(100svh-64px)] flex-col overflow-hidden pt-8 pb-8 lg:sticky lg:top-16 lg:h-[calc(100svh-64px)]">
       <style>{`
         @keyframes jm-dash { to { stroke-dashoffset: -26; } }
         .jm-flow { animation: jm-dash 1.2s linear infinite; }
         @keyframes jm-pulse { 0%,100% { opacity:.25 } 50% { opacity:.05 } }
         .jm-pulse { animation: jm-pulse 2.4s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .jm-flow, .jm-pulse { animation: none; } }
+        @keyframes jm-ping { from { r: 4; opacity: .9; stroke-width: 2.5; } to { r: 26; opacity: 0; stroke-width: .5; } }
+        .jm-ping { animation: jm-ping 1.1s ease-out .55s 2 both; }
+        @media (prefers-reduced-motion: reduce) { .jm-flow, .jm-pulse, .jm-ping { animation: none; } }
       `}</style>
-      <div className="mx-auto w-full max-w-[1680px] px-6 lg:px-10">
-        <p className="eyebrow opacity-60">How I got here</p>
-        <h2 className="display mt-1 text-4xl sm:text-5xl">
-          THE ROADMAP THAT <span className="text-outline-ink">BROUGHT ME HERE</span>
-        </h2>
+      <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-end justify-between gap-4 px-6 lg:px-10">
+        <div>
+          <p className="eyebrow opacity-60">How I got here</p>
+          <h2 className="display mt-1 text-4xl sm:text-5xl">
+            THE ROADMAP THAT <span className="text-outline-ink">BROUGHT ME HERE</span>
+          </h2>
+        </div>
+        {scrolly && (
+          <div className="hidden items-center gap-3 pb-1 lg:flex" aria-hidden="true">
+            <span
+              className="text-xs font-semibold tracking-wider text-ink/50 uppercase transition-opacity duration-500"
+              style={{ opacity: reveal >= STOPS.length ? 0 : 1 }}
+            >
+              Scroll to follow the journey ↓
+            </span>
+            <ol className="flex items-center gap-1.5">
+              {STOPS.map((st) => (
+                <li key={st.step} className="flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      "grid size-7 place-items-center rounded-full text-xs font-extrabold transition-all duration-500",
+                      st.step <= reveal ? "bg-[#EA4335] text-white scale-100" : "bg-ink/10 text-ink/40 scale-90",
+                      current === st.step && "ring-4 ring-[#EA4335]/25",
+                    )}
+                    title={st.place}
+                  >
+                    {st.step}
+                  </span>
+                  {st.step < STOPS.length && (
+                    <span className={cn("h-0.5 w-5 rounded-full transition-colors duration-500", st.step < reveal ? "bg-[#EA4335]" : "bg-ink/15")} />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
 
       {/* Desktop: full-width map with cards pinned around it */}
@@ -423,7 +521,7 @@ export function JourneyMap() {
             role="img"
             aria-label="Map of India tracing my journey from school to Masters' Union"
           >
-            <MapLayer active={active} setActive={setActive} leaders anchors={anchors} />
+            <MapLayer active={current} setActive={setActive} leaders anchors={anchors} reveal={reveal} />
           </svg>
           {column("left", [6, 5, 4])}
           {column("right", [1, 3, 2])}
@@ -442,6 +540,7 @@ export function JourneyMap() {
             </li>
           ))}
         </ol>
+      </div>
       </div>
     </section>
   );

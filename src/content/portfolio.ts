@@ -41,7 +41,7 @@ export const navLinks = [
   { label: "My Creation", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Journey", href: "#journey" },
+  { label: "Journey", href: "#journey-map" },
   { label: "Contact", href: "#contact" },
 ];
 

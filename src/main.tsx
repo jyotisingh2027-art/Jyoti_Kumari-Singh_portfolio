@@ -7,7 +7,6 @@ import { SiteNav } from "@/components/site/SiteNav";
 import { Preloader } from "@/components/site/Preloader";
 import { IntroReel } from "@/components/site/IntroReel";
 import { Hero } from "@/components/site/Hero";
-import { Roadmap } from "@/components/site/Roadmap";
 import { JourneyMap } from "@/components/site/JourneyMap";
 import { Skills } from "@/components/site/Skills";
 import { Certifications } from "@/components/site/Certifications";
@@ -28,7 +27,6 @@ function App() {
         <Projects />
         <Skills />
         <Certifications />
-        <Roadmap />
         <JourneyMap />
         <Contact />
       </main>

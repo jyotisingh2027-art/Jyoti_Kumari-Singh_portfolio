@@ -13,7 +13,7 @@ import muLogoFull from "@/assets/mu-logo-full.png";
 import school10thPhoto from "@/assets/school-10th.jpg";
 import school12thPhoto from "@/assets/school-12th.jpg";
 import { cn } from "@/lib/utils";
-import { INDIA_PATH, INDIA_STATES_PATH, STATE_LABELS } from "./india-outline";
+import { INDIA_PATH, INDIA_STATES_PATH, INDIA_STATE_SHAPES, STATE_LABELS } from "./india-outline";
 
 /*
  * Canvas = one SVG viewBox that holds the map (0..400 × 0..448) plus room for
@@ -245,9 +245,23 @@ function MapLayer({
         <marker id={leaders ? "jm-arrow" : "jm-arrow-m"} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="var(--chart-1)" />
         </marker>
+        <radialGradient id={leaders ? "jm-sea" : "jm-sea-m"} cx="50%" cy="55%" r="60%">
+          <stop offset="0%" stopColor="#cfe6f3" stopOpacity={0.9} />
+          <stop offset="70%" stopColor="#dcedf6" stopOpacity={0.55} />
+          <stop offset="100%" stopColor="#e9f3f8" stopOpacity={0} />
+        </radialGradient>
+        <filter id={leaders ? "jm-pin-shadow" : "jm-pin-shadow-m"} x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodColor="#000" floodOpacity="0.35" />
+        </filter>
       </defs>
-      <path d={INDIA_PATH} fill="#ffffff" stroke="var(--ink)" strokeOpacity={0.45} strokeWidth={1.3} strokeLinejoin="round" />
-      <path d={INDIA_STATES_PATH} fill="none" stroke="var(--ink)" strokeOpacity={0.22} strokeWidth={0.7} strokeLinejoin="round" />
+      <ellipse cx={205} cy={235} rx={300} ry={270} fill={`url(#${leaders ? "jm-sea" : "jm-sea-m"})`} />
+      <path d={INDIA_PATH} fill="#EFEADB" stroke="#8a8494" strokeWidth={1.1} strokeLinejoin="round" />
+      {INDIA_STATE_SHAPES.map((st, i) => (
+        <path key={i} d={st.d} fill={st.c} />
+      ))}
+      <path d={INDIA_STATES_PATH} fill="none" stroke="#ffffff" strokeWidth={1.1} strokeLinejoin="round" />
+      <path d={INDIA_STATES_PATH} fill="none" stroke="#8a8494" strokeOpacity={0.55} strokeWidth={0.5} strokeDasharray="2 1.5" strokeLinejoin="round" />
+      <path d={INDIA_PATH} fill="none" stroke="#6f6979" strokeWidth={1} strokeLinejoin="round" />
       {STATE_LABELS.map((l) => (
         <text
           key={l.t}
@@ -257,7 +271,7 @@ function MapLayer({
           fontSize={l.s ?? 8.5}
           fontWeight={600}
           fill="var(--ink)"
-          fillOpacity={0.38}
+          fillOpacity={0.5}
           fontFamily="Manrope, sans-serif"
           letterSpacing={0.3}
           pointerEvents="none"
@@ -312,28 +326,27 @@ function MapLayer({
               className="cursor-default"
             >
               <title>{`${s.step}. ${s.place}: ${s.title}`}</title>
-              <circle cx={x} cy={y} r={on ? 17 : 13} fill={k.color} opacity={0.25} className="jm-pulse" />
-              <circle
-                cx={x}
-                cy={y}
-                r={on ? 11 : 9.5}
-                fill={k.color}
-                stroke="var(--ink)"
-                strokeWidth={1.8}
-                strokeDasharray={s.kind === "remote" ? "3 2" : undefined}
-              />
-              <text
-                x={x}
-                y={y + 4}
-                textAnchor="middle"
-                fontSize={11}
-                fontWeight={800}
-                fill={k.text}
-                fontFamily="Manrope, sans-serif"
-                pointerEvents="none"
+              <ellipse cx={x} cy={y} rx={on ? 6 : 4.5} ry={on ? 2.4 : 1.8} fill="#000" opacity={0.25} className="jm-pulse" />
+              <g
+                transform={`translate(${x} ${y}) scale(${on ? 1.25 : 1})`}
+                style={{ transition: "transform .2s" }}
+                filter={`url(#${leaders ? "jm-pin-shadow" : "jm-pin-shadow-m"})`}
               >
-                {s.step}
-              </text>
+                <path d="M0 0C-2.5-7-10-11-10-19.5a10 10 0 1 1 20 0C10-11 2.5-7 0 0z" fill="#EA4335" stroke="#B3261E" strokeWidth={1} />
+                <circle cx={0} cy={-19.5} r={6.6} fill="#ffffff" />
+                <text
+                  x={0}
+                  y={-15.6}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fontWeight={800}
+                  fill="#B3261E"
+                  fontFamily="Manrope, sans-serif"
+                  pointerEvents="none"
+                >
+                  {s.step}
+                </text>
+              </g>
             </g>
           );
         }),

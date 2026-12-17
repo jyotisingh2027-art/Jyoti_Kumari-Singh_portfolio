@@ -4,6 +4,7 @@ import { Award, BookOpen, Briefcase, GraduationCap, Network } from "lucide-react
 import ciscoLogo from "@/assets/certs/cisco.png";
 import ciscoCampusBg from "@/assets/cisco-campus.jpg";
 import ciscoMePhoto from "@/assets/cisco-me.jpg";
+import remoteOfficeBg from "@/assets/remote-office.jpg";
 import graduationPhoto from "@/assets/graduation.jpg";
 import kcgCampusBg from "@/assets/kcg-campus.jpg";
 import kcgLogo from "@/assets/kcg-logo.png";
@@ -117,6 +118,8 @@ const STOPS: Stop[] = [
     state: "Maharashtra & Gujarat",
     title: "Remote work for Cisco",
     detail: "Supported customers in Mumbai, Pune and Gujarat remotely",
+    bg: remoteOfficeBg,
+    bgPos: "75% 60%",
     pins: [
       [78, 274],
       [64, 266],

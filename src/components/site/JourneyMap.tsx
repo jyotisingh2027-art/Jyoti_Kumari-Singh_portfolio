@@ -292,6 +292,14 @@ function MapLayer({
         })}
 
 
+      {/* Hometown: Darbhanga, Bihar (pin only, no card) */}
+      <g transform="translate(242.4 161.3)" filter={`url(#${leaders ? "jm-pin-shadow" : "jm-pin-shadow-m"})`} className="cursor-default">
+        <title>Darbhanga, Bihar: Hometown</title>
+        <path d="M0 0C-2.5-7-10-11-10-19.5a10 10 0 1 1 20 0C10-11 2.5-7 0 0z" fill="#EA4335" stroke="#B3261E" strokeWidth={1} />
+        <circle cx={0} cy={-19.5} r={6.6} fill="#ffffff" />
+        <path d="M-4.2-18.8L0-23.2L4.2-18.8V-15.4H-4.2Z" fill="#B3261E" />
+      </g>
+
       {STOPS.map((s) =>
         s.pins.map(([x, y], i) => {
           const k = KIND[s.kind];

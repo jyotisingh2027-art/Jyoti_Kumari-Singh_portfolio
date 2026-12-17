@@ -1757,85 +1757,309 @@ const TOOLS: {
   },
 ];
 
-function DinoDetail() {
-  return (
-    <>
-          <h5 className="mb-5 text-base font-bold text-ink sm:text-lg">
-            <span className="bg-[linear-gradient(transparent_55%,var(--gold)_55%,var(--gold)_92%,transparent_92%)] px-1">Dino</span>
-            <span className="text-ink/50"> – </span>Config Compliance Performance Tool
-          </h5>
-          <p className="-mt-3 mb-8 max-w-3xl text-base leading-relaxed text-ink/75 sm:text-lg">
-            Dino turns bulk Cisco ACI configuration from a manual, hours-long job into a self-serve web workflow: teams
-            upload the Excel sheets they already use, and Dino converts and deploys them to the fabric,{" "}
-            <strong className="text-ink">cutting manual deployment effort by 80%</strong>.
-          </p>
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <ConfigPushDemo />
-            <div className="space-y-6">
-              <div className="rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--ink)]">
-                <p className="display text-2xl text-ink">How Dino works</p>
-                <div className="mt-3">
-                  <Pipeline
-                    steps={[
-                      { icon: FileSpreadsheet, label: "Large Excel datasets" },
-                      { icon: Code, label: "Django on Linux" },
-                      { icon: FileText, label: "XML" },
-                      { icon: Network, label: "REST API push to ACI" },
-                    ]}
-                  />
-                </div>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink/75">
-                  {[
-                    {
-                      icon: Timer,
-                      tag: "Problem",
-                      body: (
-                        <>
-                          Deploying large configuration datasets to ACI by hand took <strong className="text-ink">2–3 hours per rollout</strong>.
-                        </>
-                      ),
-                    },
-                    {
-                      icon: Workflow,
-                      tag: "Solution",
-                      body: (
-                        <>
-                          A <strong className="text-ink">Django web app on Linux</strong> that takes Excel input, converts it to XML and pushes it
-                          to ACI via REST API, with no hand-keying.
-                        </>
-                      ),
-                    },
-                    {
-                      icon: Users,
-                      tag: "Buy-in",
-                      body: (
-                        <>
-                          Pitched the <strong className="text-ink">business case to leadership</strong>: use cases, benefits, where it applies
-                          and the roadmap.
-                        </>
-                      ),
-                    },
-                  ].map(({ icon: Icon, tag, body }) => (
-                    <li key={tag} className="flex gap-3">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-gold">
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <span className="pt-1">
-                        <span className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">{tag}</span>
-                        {body}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+function DinoBeforeAfter() {
+  const [seen, ref] = useInView<HTMLDivElement>();
+  const side = (
+    kind: "before" | "after",
+    title: string,
+    steps: string[],
+    time: string,
+    timePct: number,
+    effortPct: number,
+    effortLabel: string,
+  ) => {
+    const after = kind === "after";
+    return (
+      <div className={`rounded-2xl p-4 sm:p-5 ${after ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-ink/10"}`}>
+        <p className={`text-[11px] font-bold tracking-[0.18em] uppercase ${after ? "text-gold" : "text-ink/50"}`}>{after ? "After · with Dino" : "Before · by hand"}</p>
+        <p className="display mt-1 text-2xl">{title}</p>
+        <ol className="mt-3 space-y-1.5 text-[13.5px]">
+          {steps.map((st, i) => (
+            <li key={st} className="flex items-center gap-2">
+              <span
+                className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${after ? "bg-gold text-ink" : "bg-ink/10 text-ink/60"}`}
+              >
+                {i + 1}
+              </span>
+              <span className={after ? "text-white/85" : "text-ink/75"}>{st}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 space-y-3">
+          {[
+            { l: "Time per rollout", v: time, pct: timePct },
+            { l: "Manual effort", v: effortLabel, pct: effortPct },
+          ].map((m) => (
+            <div key={m.l}>
+              <div className="flex items-baseline justify-between text-[12px] font-semibold">
+                <span className={after ? "text-white/60" : "text-ink/55"}>{m.l}</span>
+                <span className={`display text-lg ${after ? "text-gold" : "text-ink"}`}>{m.v}</span>
               </div>
-              <PortPanel
-                cmd="show internship impact"
-                cols=""
-                ports={[{ port: "Gi0/0/1", value: 80, pre: "−", suf: "%", unit: "manual deployment effort", what: "Provisioning went from 2–3 hours to under 40 minutes." }]}
-              />
+              <div className={`mt-1 h-2.5 overflow-hidden rounded-full ${after ? "bg-white/10" : "bg-ink/10"}`}>
+                <div
+                  className={`h-full rounded-full ${after ? "bg-gold" : "bg-[#EA4335]"}`}
+                  style={{ width: seen ? `${m.pct}%` : "0%", transition: "width 1.4s cubic-bezier(.22,1,.36,1) .2s" }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+  return (
+    <div ref={ref} className="grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      {side(
+        "before",
+        "Hand-keyed, slow",
+        ["Read each row of the Excel sheet", "Type every setting into ACI by hand", "Repeat for every object", "Re-check for typos"],
+        "2–3 hrs",
+        100,
+        100,
+        "100%",
+      )}
+      <div className="grid place-items-center">
+        <span className="grid size-11 place-items-center rounded-full bg-[var(--chart-1)] text-white shadow-lift">
+          <ArrowRight className="size-5 md:rotate-0" aria-hidden="true" />
+        </span>
+      </div>
+      {side(
+        "after",
+        "Upload and done",
+        ["Upload the same Excel sheet", "Dino converts it to XML", "Pushed to ACI via REST API", "Done, consistent every time"],
+        "< 40 min",
+        25,
+        20,
+        "−80%",
+      )}
+    </div>
+  );
+}
+
+function DinoDetail() {
+  const team: { n: number; role: string; area?: string; me?: boolean; icon: LucideIcon }[] = [
+    { n: 1, role: "Me", area: "Intern · built Dino", me: true, icon: Code },
+    { n: 4, role: "Interns", area: "Fellow interns", icon: GraduationCap },
+    { n: 1, role: "Architect", area: "Mentor", icon: Layers },
+  ];
+  const stack = [
+    { group: "Backend", items: ["Python", "Django"] },
+    { group: "Server", items: ["Linux"] },
+    { group: "Data", items: ["Excel → XML conversion"] },
+    { group: "Integration", items: ["Cisco ACI REST API"] },
+  ];
+  const flow: { icon: LucideIcon; tag: string; text: string; tone: string; chip: string }[] = [
+    {
+      icon: TriangleAlert,
+      tag: "Problem",
+      text: "Pushing large configuration sets to Cisco ACI by hand took 2–3 hours per rollout.",
+      tone: "bg-white text-ink ring-1 ring-ink/10",
+      chip: "bg-ink text-gold",
+    },
+    {
+      icon: Workflow,
+      tag: "What I built",
+      text: "A Django web app on Linux: upload the Excel sheet teams already use, it converts it to XML and pushes it to ACI via REST API.",
+      tone: "bg-[var(--chart-1)] text-white",
+      chip: "bg-white/15 text-gold",
+    },
+    {
+      icon: Users,
+      tag: "Buy-in",
+      text: "Pitched the business case to leadership (use cases, benefits, roadmap), and the team adopted it.",
+      tone: "bg-gold text-ink",
+      chip: "bg-ink text-gold",
+    },
+    {
+      icon: Target,
+      tag: "Impact",
+      text: "80% less manual deployment effort; provisioning went from 2–3 hours to under 40 minutes.",
+      tone: "bg-ink text-white",
+      chip: "bg-white/15 text-gold",
+    },
+  ];
+  return (
+    <div className="overflow-hidden rounded-2xl border-2 border-ink bg-soft shadow-[6px_6px_0_0_var(--gold)]">
+      {/* Slide header */}
+      <div className="relative overflow-hidden bg-ink px-5 py-6 text-white sm:px-7">
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-[var(--chart-1)] opacity-40 blur-3xl" />
+        <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="display rounded-lg bg-gold px-3 py-1 text-2xl text-ink">Dino</span>
+              <span className="rounded-full border border-white/25 px-3 py-1 text-xs font-semibold text-white/80">
+                Config Compliance Performance Tool · Internship 2020
+              </span>
+            </div>
+            <p className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">Hours of manual ACI configuration, turned into one upload</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl border border-dashed border-white/30 px-4 py-3 text-center">
+              <p className="font-mono text-xl font-bold text-white/50 line-through decoration-white/40">2–3 hrs</p>
+              <p className="mt-1 text-[11px] text-white/55">By hand, per rollout</p>
+            </div>
+            <ArrowRight className="size-6 shrink-0 text-gold" aria-hidden="true" />
+            <div className="rounded-xl bg-gold px-4 py-3 text-center text-ink shadow-[0_0_30px_-6px_var(--gold)]">
+              <p className="font-mono text-xl font-bold">&lt; 40 min</p>
+              <p className="mt-1 text-[11px] font-semibold">Self-serve upload</p>
             </div>
           </div>
-    </>
+        </div>
+      </div>
+
+      <div className="p-5 sm:p-7">
+        {/* Big numbers */}
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { v: "−80%", l: "manual deployment effort" },
+            { v: "< 40 min", l: "per rollout (was 2–3 hrs)" },
+            { v: "6", l: "people · 5 interns + architect" },
+            { v: "Adopted", l: "used by the team after the pitch" },
+          ].map((f) => (
+            <li key={f.l} className="rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-ink/5">
+              <p className="display text-4xl leading-none text-[var(--chart-1)] sm:text-5xl">{f.v}</p>
+              <p className="mt-2 text-xs font-bold tracking-wide text-ink/60 uppercase">{f.l}</p>
+            </li>
+          ))}
+        </ul>
+
+        {/* Story flow */}
+        <ol className="mt-5 grid gap-3 lg:grid-cols-4">
+          {flow.map(({ icon: Icon, tag, text, tone, chip }, i) => (
+            <li key={tag} className={`relative flex flex-col rounded-2xl p-4 ${tone}`}>
+              <div className="flex items-center justify-between">
+                <span className={`grid size-9 place-items-center rounded-full ${chip}`}>
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span className="display text-2xl opacity-30">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="mt-3 text-[11px] font-bold tracking-[0.18em] uppercase opacity-70">{tag}</p>
+              <p className="mt-1 text-[14px] leading-snug">{text}</p>
+              {i < flow.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="absolute top-1/2 -right-[13px] z-10 hidden size-5 -translate-y-1/2 rounded-full bg-soft p-0.5 text-ink lg:block"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+
+        {/* Before vs after */}
+        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
+          <Target className="size-4" aria-hidden="true" />
+          Impact: before vs after
+        </p>
+        <div className="mt-3">
+          <DinoBeforeAfter />
+        </div>
+
+        {/* Analogy + what-if */}
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <p className="flex gap-3 rounded-2xl bg-gold/35 px-4 py-3.5 text-sm leading-relaxed text-ink">
+            <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+            <span>
+              <strong>In simple terms: </strong>
+              Like a mail merge for network settings: fill in a spreadsheet, click upload, and Dino types everything into the
+              network for you.
+            </span>
+          </p>
+          <p className="flex gap-3 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3.5 text-sm leading-relaxed text-ink/80">
+            <TriangleAlert className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
+            <span>
+              <strong className="text-ink">Impact if this wasn’t done: </strong>
+              Engineers would keep hand-keying every setting for each rollout: hours of repetitive work, with more room for
+              typing mistakes.
+            </span>
+          </p>
+        </div>
+
+        {/* Team + stack */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+            <p className="flex items-center gap-2 text-sm font-bold text-ink">
+              <Users className="size-4" aria-hidden="true" />
+              The team <span className="font-semibold text-ink/50">· {team.reduce((a, t) => a + t.n, 0)} people</span>
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+              {team.map((t) => (
+                <li key={t.role} className="flex w-[92px] flex-col items-center text-center">
+                  <span className="relative">
+                    <span
+                      className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-gold text-ink ring-4 ring-[var(--chart-1)]/40" : "bg-ink text-gold"}`}
+                    >
+                      <t.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    {t.n > 1 && (
+                      <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-[var(--chart-1)] text-[10px] font-bold text-white">
+                        ×{t.n}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-1.5 text-[12px] leading-tight font-bold text-ink">{t.role}</span>
+                  {t.area && <span className="text-[10.5px] leading-tight text-ink/55">{t.area}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+            <p className="flex items-center gap-2 text-sm font-bold text-ink">
+              <Wrench className="size-4" aria-hidden="true" />
+              Tech stack &amp; tools
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {stack.map((g) => (
+                <div key={g.group}>
+                  <p className="text-[11px] font-bold tracking-[0.14em] text-ink/50 uppercase">{g.group}</p>
+                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                    {g.items.map((it) => (
+                      <li key={it} className="rounded-lg bg-soft px-2 py-1 text-[12px] font-semibold text-ink">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* How I did it */}
+        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
+          <Workflow className="size-4" aria-hidden="true" />
+          How I did it
+        </p>
+        <div className="mt-3 grid items-start gap-6 border-t border-ink/10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className="space-y-4">
+            <Pipeline
+              steps={[
+                { icon: FileSpreadsheet, label: "Excel sheet" },
+                { icon: Code, label: "Django on Linux" },
+                { icon: FileText, label: "XML" },
+                { icon: Network, label: "REST API → ACI" },
+              ]}
+            />
+            <ol className="space-y-3">
+              {[
+                { step: "Build", text: "Built a Django web app on a Linux server where teams upload their Excel configuration sheets." },
+                { step: "Convert", text: "Dino turns each sheet into the XML that Cisco ACI understands." },
+                { step: "Push", text: "Sends the XML to the ACI fabric through the REST API, with no hand-keying." },
+                { step: "Pitch", text: "Presented the business case to leadership: use cases, benefits, where it applies and the roadmap." },
+                { step: "Adopted", text: "The team started using Dino for their rollouts." },
+              ].map((d, i) => (
+                <li key={d.step} className="flex gap-3">
+                  <span className="display grid size-8 shrink-0 place-items-center rounded-full bg-gold text-sm text-ink">{i + 1}</span>
+                  <p className="pt-1 text-sm leading-relaxed text-ink/75">
+                    <strong className="text-ink">{d.step}:</strong> {d.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ConfigPushDemo />
+        </div>
+      </div>
+    </div>
   );
 }
 

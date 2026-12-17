@@ -175,10 +175,10 @@ function StopCard({ s, active, onHover }: { s: Stop; active: boolean; onHover: (
           src={s.photo}
           alt=""
           loading="lazy"
-          className="absolute -top-3 -right-2 z-10 aspect-[3/4] w-12 rotate-6 rounded-md border-[3px] border-white object-cover shadow-lift xl:w-14"
+          className="absolute -top-4 -right-3 z-10 aspect-[3/4] w-16 rotate-6 rounded-lg border-[3px] border-white object-cover shadow-lift xl:w-20"
         />
       )}
-      <div className={cn("relative", s.bg ? "p-2.5 pr-[34%] xl:p-3 xl:pr-[34%]" : "p-3.5 xl:p-4")}>
+      <div className={cn("relative", s.bg ? "p-2.5 pr-[33%] xl:p-3 xl:pr-[33%]" : "p-3.5 xl:p-4")}>
         <div className={cn(s.bg && "p-1 [text-shadow:0_0_10px_rgba(255,255,255,0.9)]")}>
         <div className="flex items-center gap-2">
           <span
@@ -467,7 +467,7 @@ export function JourneyMap() {
         .jm-ping { animation: jm-ping 1.1s ease-out .55s 2 both; }
         @media (prefers-reduced-motion: reduce) { .jm-flow, .jm-pulse, .jm-ping { animation: none; } }
       `}</style>
-      <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-end justify-between gap-4 px-6 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1680px] items-end justify-between gap-4 px-6 lg:px-10">
         <div>
           <p className="eyebrow opacity-60">How I got here</p>
           <h2 className="display mt-1 text-4xl sm:text-5xl">
@@ -477,12 +477,12 @@ export function JourneyMap() {
         {scrolly && (
           <div className="hidden items-center gap-3 pb-1 lg:flex" aria-hidden="true">
             <span
-              className="text-xs font-semibold tracking-wider text-ink/50 uppercase transition-opacity duration-500"
+              className="hidden text-xs font-semibold tracking-wider text-ink/50 uppercase transition-opacity duration-500 2xl:inline"
               style={{ opacity: reveal >= STOPS.length ? 0 : 1 }}
             >
               Scroll to follow the journey ↓
             </span>
-            <ol className="flex items-center gap-1.5">
+            <ol className="flex shrink-0 items-center gap-1">
               {STOPS.map((st) => (
                 <li key={st.step} className="flex items-center gap-1.5">
                   <span
@@ -496,7 +496,7 @@ export function JourneyMap() {
                     {st.step}
                   </span>
                   {st.step < STOPS.length && (
-                    <span className={cn("h-0.5 w-5 rounded-full transition-colors duration-500", st.step < reveal ? "bg-[#EA4335]" : "bg-ink/15")} />
+                    <span className={cn("h-0.5 w-3 rounded-full transition-colors duration-500 xl:w-5", st.step < reveal ? "bg-[#EA4335]" : "bg-ink/15")} />
                   )}
                 </li>
               ))}

@@ -1738,6 +1738,9 @@ const TOOLS: {
   file: string;
   icon: LucideIcon;
   summary: string;
+  /** Optional problem / solution shown on the card instead of the summary. */
+  problem?: string;
+  solution?: string;
   impact: string;
   Detail: () => JSX.Element;
 }[] = [
@@ -2118,6 +2121,9 @@ const INTERN_TOOLS: typeof TOOLS = [
     file: "dino.internal",
     icon: Workflow,
     summary: "Two-way Cisco ACI automation: turns device configuration into a ready-to-hand-over Excel file, and pushes Excel configs to devices via REST API.",
+    problem: "Manual configuration and hard-to-read documentation made rollouts slow and handovers difficult.",
+    solution:
+      "An automation tool that deploys network configurations and generates handover-ready documentation, reducing manual effort by 80%.",
     impact: "−80% manual deployment effort",
     Detail: DinoDetail,
   },
@@ -2165,7 +2171,20 @@ function ToolGallery({ tools = TOOLS }: { tools?: typeof TOOLS }) {
               <div className="flex flex-1 flex-col p-6">
                 <span className="w-fit rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">{t.tag}</span>
                 <h5 className="display mt-4 text-3xl leading-none">{t.name}</h5>
-                <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/70">{t.summary}</p>
+                {t.problem && t.solution ? (
+                  <dl className="mt-3 space-y-1.5 text-sm leading-snug">
+                    <div className="flex gap-2">
+                      <dt className="w-[64px] shrink-0 font-bold text-[#D93025]">Problem</dt>
+                      <dd className="text-ink">{t.problem}</dd>
+                    </div>
+                    <div className="flex gap-2">
+                      <dt className="w-[64px] shrink-0 font-bold text-[#188038]">Solution</dt>
+                      <dd className="text-ink">{t.solution}</dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/70">{t.summary}</p>
+                )}
                 <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
                   Click to view <ArrowUpRight className="size-4" aria-hidden="true" />
                 </span>

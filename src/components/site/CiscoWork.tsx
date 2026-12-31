@@ -2053,7 +2053,7 @@ function DinoDetail() {
 
         {/* 3 · Solution: two parts */}
         <DinoSectionTitle no="02">The solution: two parts of Dino</DinoSectionTitle>
-        <div className="mt-3 grid gap-5 lg:grid-cols-2">
+        <div className="mt-3 grid gap-10">
           {[
             {
               no: "Part 1",
@@ -2089,8 +2089,8 @@ function DinoDetail() {
 
         {/* 4 · How I did it */}
         <DinoSectionTitle no="03">How I did it</DinoSectionTitle>
-        <div className="mt-3 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          <ol className="space-y-3">
+        <div className="mt-3 grid gap-8">
+          <ol className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { step: "Build", text: "Built a Django web app on a Linux server with two parts: handover documentation and configuration push." },
               { step: "Document", text: "Part 1: reads the device configuration (XML) and converts it into an Excel file that’s ready to hand over." },
@@ -2276,7 +2276,7 @@ function ToolGallery({ tools = TOOLS }: { tools?: typeof TOOLS }) {
           onClick={() => setOpenIdx(null)}
           className="fixed inset-0 z-[150] overflow-y-auto bg-black/70 p-3 backdrop-blur-sm sm:p-8"
         >
-          <div onClick={(e) => e.stopPropagation()} className="relative mx-auto max-w-6xl">
+          <div onClick={(e) => e.stopPropagation()} className="relative mx-auto max-w-[1600px]">
             <button
               type="button"
               onClick={() => setOpenIdx(null)}

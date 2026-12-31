@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import dinoExportShot from "@/assets/dino-handover-export.png";
+import dinoPushShot from "@/assets/dino-push-dashboard.png";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -2054,13 +2056,13 @@ function DinoDetail() {
               no: "Part 1",
               title: "Documentation for handover",
               text: "Reads the device configuration and turns it into an Excel file that’s ready to view and hand over.",
-              shot: <DinoExportSnapshot />,
+              shot: { src: dinoExportShot, alt: "Dino handover export screen: device configuration previewed and exported as an Excel handover pack" },
             },
             {
               no: "Part 2",
               title: "Automated configuration push",
               text: "Takes the team’s Excel sheet and pushes the configuration to the device automatically.",
-              shot: <DinoPushSnapshot />,
+              shot: { src: dinoPushShot, alt: "Dino config push dashboard: 48 of 48 objects deployed with zero errors in 36 minutes" },
             },
           ].map((pt) => (
             <div key={pt.no}>
@@ -2069,11 +2071,18 @@ function DinoDetail() {
                 <p className="display text-xl text-ink">{pt.title}</p>
               </div>
               <p className="mt-1.5 mb-3 text-[14px] leading-snug text-ink/75">{pt.text}</p>
-              {pt.shot}
+              <a href={pt.shot.src} target="_blank" rel="noreferrer" className="group/shot block overflow-hidden rounded-xl shadow-lift ring-1 ring-ink/10">
+                <img
+                  src={pt.shot.src}
+                  alt={pt.shot.alt}
+                  loading="lazy"
+                  className="w-full transition-transform duration-500 group-hover/shot:scale-[1.02]"
+                />
+              </a>
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[11px] text-ink/45">Product snapshots are recreated for illustration; the original 2020 app ran on Cisco’s internal network.</p>
+        <p className="mt-2 text-[11px] text-ink/45">Product snapshots are illustrative recreations with sample data; the original 2020 app ran on Cisco’s internal network. Click to enlarge.</p>
 
         {/* 4 · How I did it */}
         <DinoSectionTitle no="03">How I did it</DinoSectionTitle>

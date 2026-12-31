@@ -791,6 +791,16 @@ function CodeMarquee({ seed = 0 }: { seed?: number }) {
 
 
 /** Short "what is it" label for each card. */
+/** Card description: the problem and a one-line solution for each project. */
+const CARD_PITCH: Record<string, { problem: string; solution: string }> = {
+  Nook: { problem: "Mac desktops look the same every day.", solution: "Live seasonal weather on your real desktop." },
+  NetFixLab: { problem: "Learning CCNA is all dry theory.", solution: "CCNA concepts taught through comics and real-life stories." },
+  HealVoy: { problem: "Medical travel to India feels fragmented and hard to trust.", solution: "One trusted, all-inclusive care package." },
+  "WannaGo?": { problem: "No one’s free to join your plan.", solution: "Find people doing the same thing, right now." },
+  "HR Tech & Staffing": { problem: "Burnout is spotted too late.", solution: "Weekly Slack alerts on early warning signs." },
+  "Corporate Chaos": { problem: "Office life is pure chaos.", solution: "A satirical game to survive the workday." },
+};
+
 const CARD_TYPE: Record<string, string> = {
   Nook: "macOS Desktop App",
   NetFixLab: "AI EdTech",
@@ -845,9 +855,22 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                 ) : (
                   <h4 className="display mt-3 text-[28px] leading-none">{project.title}</h4>
                 )}
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
-                  {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
-                </p>
+                {CARD_PITCH[project.title] ? (
+                  <dl className="mt-2 space-y-1 text-sm leading-snug">
+                    <div className="flex gap-2">
+                      <dt className="w-[64px] shrink-0 font-bold text-ink/50">Problem</dt>
+                      <dd className="opacity-80">{CARD_PITCH[project.title].problem}</dd>
+                    </div>
+                    <div className="flex gap-2">
+                      <dt className="w-[64px] shrink-0 font-bold text-[var(--chart-1)]">Solution</dt>
+                      <dd className="font-semibold">{CARD_PITCH[project.title].solution}</dd>
+                    </div>
+                  </dl>
+                ) : (
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed opacity-70">
+                    {"tagline" in project && project.tagline ? String(project.tagline) : project.blurb}
+                  </p>
+                )}
                 <span className="mt-auto flex items-center gap-2 pt-3 text-sm font-bold text-[var(--chart-1)] group-hover:underline">
                   Click to view
 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

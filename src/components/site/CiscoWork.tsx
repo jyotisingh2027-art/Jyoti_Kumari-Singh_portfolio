@@ -33,6 +33,9 @@ import {
   Users,
   Workflow,
   Wrench,
+  Upload,
+  Download,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 
@@ -1849,6 +1852,147 @@ function DinoBeforeAfter() {
   );
 }
 
+/** Set this to an imported video file when the problem video is ready. */
+const DINO_PROBLEM_VIDEO: string | undefined = undefined;
+
+const DINO_GREEN = "linear-gradient(120deg,#0b3d2a 0%,#13603f 45%,#1f8a5b 100%)";
+
+function DinoSectionTitle({ no, children }: { no: string; children: ReactNode }) {
+  return (
+    <div className="mt-8 flex items-center gap-3">
+      <span className="display grid size-9 place-items-center rounded-lg bg-[#13603f] text-base text-white">{no}</span>
+      <p className="display text-2xl text-ink sm:text-3xl">{children}</p>
+    </div>
+  );
+}
+
+/** Browser-window frame for the product snapshots. */
+function DinoWindow({ path, children }: { path: string; children: ReactNode }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-ink/15 bg-white shadow-lift">
+      <div className="flex items-center gap-2 border-b border-ink/10 bg-[#f3f4f6] px-3 py-2">
+        <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="size-2.5 rounded-full bg-[#febc2e]" />
+        <span className="size-2.5 rounded-full bg-[#28c840]" />
+        <span className="ml-2 truncate rounded-md bg-white px-2 py-0.5 font-mono text-[10.5px] text-ink/55">{path}</span>
+      </div>
+      <div className="flex items-center gap-4 border-b border-ink/10 px-4 py-2.5 text-[12px]">
+        <span className="display text-base tracking-wide text-[#13603f]">DINO</span>
+        <span className="text-ink/60">Fabrics</span>
+        <span className={path.includes("export") ? "rounded-md bg-[#e8f3ee] px-2 py-0.5 font-semibold text-[#13603f]" : "text-ink/60"}>
+          Handover export
+        </span>
+        <span className={path.includes("push") ? "rounded-md bg-[#e8f3ee] px-2 py-0.5 font-semibold text-[#13603f]" : "text-ink/60"}>
+          Config push
+        </span>
+        <span className="ml-auto text-ink/40">History</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+const DINO_ROWS = [
+  ["Tenant-A", "BD-App", "EPG-Web", "110"],
+  ["Tenant-A", "BD-App", "EPG-API", "120"],
+  ["Tenant-A", "BD-Db", "EPG-Db", "130"],
+  ["Tenant-B", "BD-Ops", "EPG-Mon", "210"],
+];
+
+function DinoExportSnapshot() {
+  return (
+    <DinoWindow path="dino.internal/handover/export">
+      <div className="grid gap-3 p-4 text-[12px] sm:grid-cols-[150px_minmax(0,1fr)]">
+        <div className="space-y-2">
+          <p className="text-[10px] font-bold tracking-wider text-ink/45 uppercase">Source fabric</p>
+          <div className="rounded-md border border-ink/15 px-2 py-1.5 font-mono text-[11px]">APIC · DC-Fabric-1</div>
+          <p className="pt-1 text-[10px] font-bold tracking-wider text-ink/45 uppercase">Include</p>
+          {["Tenants", "Bridge domains", "EPGs", "VLANs"].map((x) => (
+            <p key={x} className="flex items-center gap-1.5 text-ink/75">
+              <CircleCheck className="size-3.5 text-[#1f8a5b]" aria-hidden="true" />
+              {x}
+            </p>
+          ))}
+        </div>
+        <div>
+          <div className="flex items-center justify-between">
+            <p className="font-semibold text-ink">Preview · read from device config</p>
+            <span className="rounded bg-[#e8f3ee] px-1.5 py-0.5 text-[10px] font-bold text-[#13603f]">4 objects</span>
+          </div>
+          <table className="mt-2 w-full overflow-hidden rounded-md font-mono text-[10.5px]">
+            <thead className="bg-[#1f8a5b] text-white">
+              <tr>
+                {["Tenant", "BD", "EPG", "VLAN"].map((h) => (
+                  <th key={h} className="px-2 py-1 text-left font-semibold">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {DINO_ROWS.map((r) => (
+                <tr key={r.join()} className="odd:bg-[#f6faf8]">
+                  {r.map((c, i) => (
+                    <td key={i} className="px-2 py-1">{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-3 flex justify-end">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#13603f] px-3 py-1.5 text-[11px] font-bold text-white">
+              <Download className="size-3.5" aria-hidden="true" /> Export handover.xlsx
+            </span>
+          </div>
+        </div>
+      </div>
+    </DinoWindow>
+  );
+}
+
+function DinoPushSnapshot() {
+  return (
+    <DinoWindow path="dino.internal/config/push">
+      <div className="space-y-3 p-4 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-[#1f8a5b] bg-[#f6faf8] px-2.5 py-1.5 text-[11px] font-semibold text-[#13603f]">
+            <Upload className="size-3.5" aria-hidden="true" /> rollout_batch_07.xlsx
+          </span>
+          <span className="text-ink/50">→ Target:</span>
+          <span className="rounded-md border border-ink/15 px-2 py-1 font-mono text-[11px]">APIC · DC-Fabric-1</span>
+        </div>
+        <table className="w-full font-mono text-[10.5px]">
+          <thead className="border-b border-ink/15 text-ink/55">
+            <tr>
+              {["Tenant", "BD", "EPG", "VLAN", "Check"].map((h) => (
+                <th key={h} className="px-2 py-1 text-left font-semibold">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {DINO_ROWS.map((r) => (
+              <tr key={r.join()} className="border-b border-ink/5">
+                {r.map((c, i) => (
+                  <td key={i} className="px-2 py-1">{c}</td>
+                ))}
+                <td className="px-2 py-1 text-[#1f8a5b]">✓ valid</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="rounded-md bg-[#0f1a14] px-3 py-2 font-mono text-[10.5px] leading-relaxed text-[#9be3bf]">
+          <p>› converted 4 rows → XML</p>
+          <p>› POST /api/mo/uni.xml … 200 OK</p>
+          <p className="text-white">✓ 4 / 4 objects deployed</p>
+        </div>
+        <div className="flex justify-end">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-[#13603f] px-3 py-1.5 text-[11px] font-bold text-white">
+            Push to fabric
+          </span>
+        </div>
+      </div>
+    </DinoWindow>
+  );
+}
+
 function DinoDetail() {
   const team: { n: number; role: string; area?: string; me?: boolean; icon: LucideIcon }[] = [
     { n: 1, role: "Me", area: "Intern · built Dino", me: true, icon: Code },
@@ -1861,177 +2005,139 @@ function DinoDetail() {
     { group: "Data", items: ["XML → Excel (handover docs)", "Excel → XML (config push)"] },
     { group: "Integration", items: ["Cisco ACI REST API"] },
   ];
-  const flow: { icon: LucideIcon; tag: string; text: string; tone: string; chip: string }[] = [
-    {
-      icon: TriangleAlert,
-      tag: "Problem",
-      text: "Pushing large configuration sets to Cisco ACI by hand took 2–3 hours per rollout, and device configuration in XML wasn’t easy to read or hand over.",
-      tone: "bg-white text-ink ring-1 ring-ink/10",
-      chip: "bg-ink text-gold",
-    },
-    {
-      icon: Workflow,
-      tag: "What I built",
-      text: "A Django web app on Linux with two parts: handover documentation (device XML → Excel) and automated configuration push (Excel → device via REST API).",
-      tone: "bg-gold/40 text-ink",
-      chip: "bg-ink text-gold",
-    },
-    {
-      icon: Users,
-      tag: "Buy-in",
-      text: "Pitched the business case to leadership (use cases, benefits, roadmap), and the team adopted it.",
-      tone: "bg-gold text-ink",
-      chip: "bg-ink text-gold",
-    },
-    {
-      icon: Target,
-      tag: "Impact",
-      text: "80% less manual deployment effort; provisioning went from 2–3 hours to under 40 minutes.",
-      tone: "bg-ink text-white",
-      chip: "bg-white/15 text-gold",
-    },
-  ];
   return (
     <div className="overflow-hidden rounded-2xl border-2 border-ink bg-soft shadow-[6px_6px_0_0_var(--gold)]">
-      {/* Slide header */}
-      <div className="relative overflow-hidden bg-ink px-5 py-6 text-white sm:px-7">
-        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-gold opacity-15 blur-3xl" />
-        <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="display rounded-lg bg-gold px-3 py-1 text-2xl text-ink">Dino</span>
-              <span className="rounded-full border border-white/25 px-3 py-1 text-xs font-semibold text-white/80">
-                Config Compliance Performance Tool · Internship 2020 · 2 parts
-              </span>
-            </div>
-            <p className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">Network configuration, both ways: documented for handover and pushed in one upload</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-dashed border-white/30 px-4 py-3 text-center">
-              <p className="font-mono text-xl font-bold text-white/50 line-through decoration-white/40">2–3 hrs</p>
-              <p className="mt-1 text-[11px] text-white/55">By hand, per rollout</p>
-            </div>
-            <ArrowRight className="size-6 shrink-0 text-gold" aria-hidden="true" />
-            <div className="rounded-xl bg-gold px-4 py-3 text-center text-ink shadow-[0_0_30px_-6px_var(--gold)]">
-              <p className="font-mono text-xl font-bold">&lt; 40 min</p>
-              <p className="mt-1 text-[11px] font-semibold">Self-serve upload</p>
-            </div>
-          </div>
-        </div>
+      {/* 1 · Heading */}
+      <div className="relative overflow-hidden px-5 py-7 text-white sm:px-8" style={{ background: DINO_GREEN }}>
+        <div aria-hidden="true" className="absolute -top-20 -right-10 size-64 rounded-full bg-white/10 blur-3xl" />
+        <p className="relative text-[11px] font-bold tracking-[0.2em] text-white/70 uppercase">Cisco · Internship 2020</p>
+        <p className="display relative mt-2 text-4xl leading-[1.02] sm:text-5xl">
+          DINO: <span className="text-[#c9f2dc]">Configuration Compliance and Performance Tool</span>
+        </p>
       </div>
 
-      <div className="p-5 sm:p-7">
-        {/* Big numbers */}
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[
-            { v: "−80%", l: "manual deployment effort" },
-            { v: "< 40 min", l: "per rollout (was 2–3 hrs)" },
-            { v: "6", l: "people · 5 interns + architect" },
-            { v: "Adopted", l: "used by the team after the pitch" },
-          ].map((f) => (
-            <li key={f.l} className="rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-ink/5">
-              <p className="display text-4xl leading-none text-ink sm:text-5xl">{f.v}</p>
-              <p className="mt-2 text-xs font-bold tracking-wide text-ink/60 uppercase">{f.l}</p>
-            </li>
-          ))}
-        </ul>
-
-        {/* Story flow */}
-        <ol className="mt-5 grid gap-3 lg:grid-cols-4">
-          {flow.map(({ icon: Icon, tag, text, tone, chip }, i) => (
-            <li key={tag} className={`relative flex flex-col rounded-2xl p-4 ${tone}`}>
-              <div className="flex items-center justify-between">
-                <span className={`grid size-9 place-items-center rounded-full ${chip}`}>
-                  <Icon className="size-4" aria-hidden="true" />
-                </span>
-                <span className="display text-2xl opacity-30">{String(i + 1).padStart(2, "0")}</span>
+      <div className="p-5 sm:p-8">
+        {/* 2 · Problem */}
+        <DinoSectionTitle no="01">The problem</DinoSectionTitle>
+        <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          {DINO_PROBLEM_VIDEO ? (
+            <video src={DINO_PROBLEM_VIDEO} controls playsInline className="aspect-video w-full rounded-xl bg-black" />
+          ) : (
+            <div className="grid aspect-video w-full place-items-center rounded-xl border-2 border-dashed border-ink/20 bg-white text-center">
+              <div>
+                <Video className="mx-auto size-8 text-ink/35" aria-hidden="true" />
+                <p className="mt-2 text-sm font-semibold text-ink/50">Video coming soon</p>
               </div>
-              <p className="mt-3 text-[11px] font-bold tracking-[0.18em] uppercase opacity-70">{tag}</p>
-              <p className="mt-1 text-[14px] leading-snug">{text}</p>
-              {i < flow.length - 1 && (
-                <ArrowRight
-                  aria-hidden="true"
-                  className="absolute top-1/2 -right-[13px] z-10 hidden size-5 -translate-y-1/2 rounded-full bg-soft p-0.5 text-ink lg:block"
-                />
-              )}
+            </div>
+          )}
+          <ul className="space-y-3 self-center text-[15px] leading-snug text-ink">
+            <li className="flex gap-3">
+              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#D93025]" aria-hidden="true" />
+              Every rollout meant typing large sets of configuration into Cisco ACI by hand: 2–3 hours each, with room for
+              mistakes.
             </li>
-          ))}
-        </ol>
+            <li className="flex gap-3">
+              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#D93025]" aria-hidden="true" />
+              Device configuration only existed as raw XML, so handing a network over to another team was slow and hard
+              to read.
+            </li>
+          </ul>
+        </div>
 
-        {/* The two parts */}
-        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
-          <Layers className="size-4" aria-hidden="true" />
-          Two parts of Dino
-        </p>
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
+        {/* 3 · Solution: two parts */}
+        <DinoSectionTitle no="02">The solution: two parts of Dino</DinoSectionTitle>
+        <div className="mt-3 grid gap-5 lg:grid-cols-2">
           {[
             {
               no: "Part 1",
               title: "Documentation for handover",
-              text: "Converts the device configuration (XML) into an Excel file, so the configuration is ready to view and hand over.",
-              steps: [
-                { icon: Network, label: "Device config" },
-                { icon: FileText, label: "XML" },
-                { icon: FileSpreadsheet, label: "Excel handover doc" },
-              ],
-              tone: "bg-white text-ink ring-1 ring-ink/10",
+              text: "Reads the device configuration and turns it into an Excel file that’s ready to view and hand over.",
+              shot: <DinoExportSnapshot />,
             },
             {
               no: "Part 2",
               title: "Automated configuration push",
-              text: "Takes configuration in Excel, converts it to XML and pushes it to the device through the REST API.",
-              steps: [
-                { icon: FileSpreadsheet, label: "Excel" },
-                { icon: FileText, label: "XML" },
-                { icon: Network, label: "REST API → device" },
-              ],
-              tone: "bg-white text-ink ring-1 ring-ink/10",
+              text: "Takes the team’s Excel sheet and pushes the configuration to the device automatically.",
+              shot: <DinoPushSnapshot />,
             },
           ].map((pt) => (
-            <div key={pt.no} className={`rounded-2xl p-4 sm:p-5 ${pt.tone}`}>
+            <div key={pt.no}>
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold tracking-wider text-gold uppercase">{pt.no}</span>
-                <p className="display text-xl">{pt.title}</p>
+                <span className="rounded-md bg-[#13603f] px-2 py-0.5 text-[11px] font-bold tracking-wider text-white uppercase">{pt.no}</span>
+                <p className="display text-xl text-ink">{pt.title}</p>
               </div>
-              <p className="mt-2 text-[14px] leading-snug text-ink/75">{pt.text}</p>
-              <div className="mt-3">
-                <Pipeline steps={pt.steps} />
-              </div>
+              <p className="mt-1.5 mb-3 text-[14px] leading-snug text-ink/75">{pt.text}</p>
+              {pt.shot}
             </div>
           ))}
         </div>
+        <p className="mt-2 text-[11px] text-ink/45">Product snapshots are recreated for illustration; the original 2020 app ran on Cisco’s internal network.</p>
 
-        {/* Before vs after */}
-        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
-          <Target className="size-4" aria-hidden="true" />
-          Impact on configuration push: before vs after
-        </p>
+        {/* 4 · How I did it */}
+        <DinoSectionTitle no="03">How I did it</DinoSectionTitle>
+        <div className="mt-3 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <ol className="space-y-3">
+            {[
+              { step: "Build", text: "Built a Django web app on a Linux server with two parts: handover documentation and configuration push." },
+              { step: "Document", text: "Part 1: reads the device configuration (XML) and converts it into an Excel file that’s ready to hand over." },
+              { step: "Convert", text: "Part 2: turns the team’s Excel configuration sheet into the XML that Cisco ACI understands." },
+              { step: "Push", text: "Sends the XML to the device through the REST API, with no hand-keying." },
+              { step: "Pitch", text: "Presented the business case to leadership: use cases, benefits, where it applies and the roadmap." },
+              { step: "Adopted", text: "The team started using Dino for their rollouts." },
+            ].map((d, i) => (
+              <li key={d.step} className="flex gap-3">
+                <span className="display grid size-8 shrink-0 place-items-center rounded-full bg-[#13603f] text-sm text-white">{i + 1}</span>
+                <p className="pt-1 text-sm leading-relaxed text-ink/75">
+                  <strong className="text-ink">{d.step}:</strong> {d.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <ConfigPushDemo />
+        </div>
+
+        {/* 5 · Results */}
+        <DinoSectionTitle no="04">Results</DinoSectionTitle>
+        <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { v: "−80%", l: "manual deployment effort" },
+            { v: "< 40 min", l: "per rollout (was 2–3 hrs)" },
+            { v: "2 in 1", l: "handover docs + config push" },
+            { v: "Adopted", l: "used by the team after the pitch" },
+          ].map((f) => (
+            <li key={f.l} className="rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-ink/5">
+              <p className="display text-4xl leading-none text-[#13603f] sm:text-5xl">{f.v}</p>
+              <p className="mt-2 text-xs font-bold tracking-wide text-ink/60 uppercase">{f.l}</p>
+            </li>
+          ))}
+        </ul>
         <div className="mt-3">
           <DinoBeforeAfter />
         </div>
 
-        {/* Analogy + what-if */}
-        <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <p className="flex gap-3 rounded-2xl bg-gold/35 px-4 py-3.5 text-sm leading-relaxed text-ink">
-            <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-            <span>
-              <strong>In simple terms: </strong>
-              Dino works both ways: it reads the network’s settings into a tidy spreadsheet anyone can hand over, and it takes a
-              spreadsheet and types the settings into the network for you.
-            </span>
-          </p>
-          <p className="flex gap-3 rounded-2xl border-2 border-dashed border-ink/25 px-4 py-3.5 text-sm leading-relaxed text-ink/80">
-            <TriangleAlert className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
-            <span>
-              <strong className="text-ink">Impact if this wasn’t done: </strong>
-              Engineers would keep hand-keying every setting for each rollout and hand over raw XML: hours of repetitive work,
-              more room for typing mistakes, and handovers that are hard to read.
-            </span>
-          </p>
-        </div>
-
-        {/* Team + stack */}
-        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+        {/* 6 · Tech stack (and team) */}
+        <DinoSectionTitle no="05">Tech stack &amp; team</DinoSectionTitle>
+        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
+            <p className="flex items-center gap-2 text-sm font-bold text-ink">
+              <Wrench className="size-4" aria-hidden="true" />
+              Tech stack &amp; tools
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {stack.map((g) => (
+                <div key={g.group}>
+                  <p className="text-[11px] font-bold tracking-[0.14em] text-ink/50 uppercase">{g.group}</p>
+                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                    {g.items.map((it) => (
+                      <li key={it} className="rounded-lg bg-[#e8f3ee] px-2 py-1 text-[12px] font-semibold text-[#0b3d2a]">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
             <p className="flex items-center gap-2 text-sm font-bold text-ink">
               <Users className="size-4" aria-hidden="true" />
@@ -2041,9 +2147,7 @@ function DinoDetail() {
               {team.map((t) => (
                 <li key={t.role} className="flex w-[92px] flex-col items-center text-center">
                   <span className="relative">
-                    <span
-                      className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-gold text-ink ring-4 ring-ink/15" : "bg-ink text-gold"}`}
-                    >
+                    <span className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-[#13603f] text-white" : "bg-ink text-gold"}`}>
                       <t.icon className="size-5" aria-hidden="true" />
                     </span>
                     {t.n > 1 && (
@@ -2058,62 +2162,6 @@ function DinoDetail() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5">
-            <p className="flex items-center gap-2 text-sm font-bold text-ink">
-              <Wrench className="size-4" aria-hidden="true" />
-              Tech stack &amp; tools
-            </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {stack.map((g) => (
-                <div key={g.group}>
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-ink/50 uppercase">{g.group}</p>
-                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                    {g.items.map((it) => (
-                      <li key={it} className="rounded-lg bg-soft px-2 py-1 text-[12px] font-semibold text-ink">
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* How I did it */}
-        <p className="mt-6 flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-ink uppercase">
-          <Workflow className="size-4" aria-hidden="true" />
-          How I did it
-        </p>
-        <div className="mt-3 grid items-start gap-6 border-t border-ink/10 pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          <div className="space-y-4">
-            <Pipeline
-              steps={[
-                { icon: FileSpreadsheet, label: "Excel sheet" },
-                { icon: Code, label: "Django on Linux" },
-                { icon: FileText, label: "XML" },
-                { icon: Network, label: "REST API → ACI" },
-              ]}
-            />
-            <ol className="space-y-3">
-              {[
-                { step: "Build", text: "Built a Django web app on a Linux server with two parts: handover documentation and configuration push." },
-                { step: "Document", text: "Part 1: reads the device configuration (XML) and converts it into an Excel file that’s ready to view and hand over." },
-                { step: "Convert", text: "Part 2: turns the team’s Excel configuration sheet into the XML that Cisco ACI understands." },
-                { step: "Push", text: "Sends the XML to the device through the REST API, with no hand-keying." },
-                { step: "Pitch", text: "Presented the business case to leadership: use cases, benefits, where it applies and the roadmap." },
-                { step: "Adopted", text: "The team started using Dino for their rollouts." },
-              ].map((d, i) => (
-                <li key={d.step} className="flex gap-3">
-                  <span className="display grid size-8 shrink-0 place-items-center rounded-full bg-gold text-sm text-ink">{i + 1}</span>
-                  <p className="pt-1 text-sm leading-relaxed text-ink/75">
-                    <strong className="text-ink">{d.step}:</strong> {d.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <ConfigPushDemo />
         </div>
       </div>
     </div>

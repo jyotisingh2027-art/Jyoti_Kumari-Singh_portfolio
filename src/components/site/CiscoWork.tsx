@@ -38,6 +38,8 @@ import {
   Upload,
   Download,
   Video,
+  User,
+  UserCog,
   type LucideIcon,
 } from "lucide-react";
 
@@ -1997,9 +1999,9 @@ function DinoPushSnapshot() {
 
 function DinoDetail() {
   const team: { n: number; role: string; area?: string; me?: boolean; icon: LucideIcon }[] = [
-    { n: 1, role: "Me", area: "Intern · built Dino", me: true, icon: Code },
-    { n: 4, role: "Interns", area: "Fellow interns", icon: GraduationCap },
-    { n: 1, role: "Architect", area: "Mentor", icon: Layers },
+    { n: 1, role: "Me", area: "Intern · built Dino", me: true, icon: User },
+    { n: 4, role: "Interns", area: "Fellow interns", icon: Users },
+    { n: 1, role: "Architect", area: "Mentor", icon: UserCog },
   ];
   const stack = [
     { group: "Backend", items: ["Python", "Django"] },

@@ -1852,8 +1852,8 @@ function DinoBeforeAfter() {
   );
 }
 
-/** Set this to an imported video file when the problem video is ready. */
-const DINO_PROBLEM_VIDEO: string | undefined = undefined;
+/** Set these to imported video files when the problem videos are ready. */
+const DINO_PROBLEM_VIDEOS: (string | undefined)[] = [undefined, undefined];
 
 const DINO_GREEN = "linear-gradient(120deg,#0b3d2a 0%,#13603f 45%,#1f8a5b 100%)";
 
@@ -2011,7 +2011,7 @@ function DinoDetail() {
       <div className="relative overflow-hidden px-5 py-7 text-white sm:px-8" style={{ background: DINO_GREEN }}>
         <div aria-hidden="true" className="absolute -top-20 -right-10 size-64 rounded-full bg-white/10 blur-3xl" />
         <p className="relative text-[11px] font-bold tracking-[0.2em] text-white/70 uppercase">Cisco · Internship 2020</p>
-        <p className="display relative mt-2 text-4xl leading-[1.02] sm:text-5xl">
+        <p className="display relative mt-2 text-4xl leading-[1.05] sm:text-5xl" style={{ textTransform: "none" }}>
           DINO: <span className="text-[#c9f2dc]">Configuration Compliance and Performance Tool</span>
         </p>
       </div>
@@ -2019,29 +2019,31 @@ function DinoDetail() {
       <div className="p-5 sm:p-8">
         {/* 2 · Problem */}
         <DinoSectionTitle no="01">The problem</DinoSectionTitle>
-        <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          {DINO_PROBLEM_VIDEO ? (
-            <video src={DINO_PROBLEM_VIDEO} controls playsInline className="aspect-video w-full rounded-xl bg-black" />
-          ) : (
-            <div className="grid aspect-video w-full place-items-center rounded-xl border-2 border-dashed border-ink/20 bg-white text-center">
-              <div>
-                <Video className="mx-auto size-8 text-ink/35" aria-hidden="true" />
-                <p className="mt-2 text-sm font-semibold text-ink/50">Video coming soon</p>
+        <div className="mt-3 grid gap-5 md:grid-cols-2">
+          {[
+            "Every rollout meant typing large sets of configuration into Cisco ACI by hand: 2–3 hours each, with room for mistakes.",
+            "Device configuration only existed as raw XML, so handing a network over to another team was slow and hard to read.",
+          ].map((text, i) => {
+            const src = DINO_PROBLEM_VIDEOS[i];
+            return (
+              <div key={i}>
+                {src ? (
+                  <video src={src} autoPlay muted loop playsInline controls className="aspect-video w-full rounded-xl bg-black" />
+                ) : (
+                  <div className="grid aspect-video w-full place-items-center rounded-xl border-2 border-dashed border-ink/20 bg-white text-center">
+                    <div>
+                      <Video className="mx-auto size-8 text-ink/35" aria-hidden="true" />
+                      <p className="mt-2 text-sm font-semibold text-ink/50">Video {i + 1} coming soon</p>
+                    </div>
+                  </div>
+                )}
+                <p className="mt-3 flex gap-3 text-[15px] leading-snug text-ink">
+                  <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#D93025]" aria-hidden="true" />
+                  {text}
+                </p>
               </div>
-            </div>
-          )}
-          <ul className="space-y-3 self-center text-[15px] leading-snug text-ink">
-            <li className="flex gap-3">
-              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#D93025]" aria-hidden="true" />
-              Every rollout meant typing large sets of configuration into Cisco ACI by hand: 2–3 hours each, with room for
-              mistakes.
-            </li>
-            <li className="flex gap-3">
-              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#D93025]" aria-hidden="true" />
-              Device configuration only existed as raw XML, so handing a network over to another team was slow and hard
-              to read.
-            </li>
-          </ul>
+            );
+          })}
         </div>
 
         {/* 3 · Solution: two parts */}

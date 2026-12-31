@@ -1832,7 +1832,7 @@ function DinoBeforeAfter() {
         "100%",
       )}
       <div className="grid place-items-center">
-        <span className="grid size-11 place-items-center rounded-full bg-[var(--chart-1)] text-white shadow-lift">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-gold shadow-lift">
           <ArrowRight className="size-5 md:rotate-0" aria-hidden="true" />
         </span>
       </div>
@@ -1873,8 +1873,8 @@ function DinoDetail() {
       icon: Workflow,
       tag: "What I built",
       text: "A Django web app on Linux with two parts: handover documentation (device XML → Excel) and automated configuration push (Excel → device via REST API).",
-      tone: "bg-[var(--chart-1)] text-white",
-      chip: "bg-white/15 text-gold",
+      tone: "bg-gold/40 text-ink",
+      chip: "bg-ink text-gold",
     },
     {
       icon: Users,
@@ -1895,7 +1895,7 @@ function DinoDetail() {
     <div className="overflow-hidden rounded-2xl border-2 border-ink bg-soft shadow-[6px_6px_0_0_var(--gold)]">
       {/* Slide header */}
       <div className="relative overflow-hidden bg-ink px-5 py-6 text-white sm:px-7">
-        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-[var(--chart-1)] opacity-40 blur-3xl" />
+        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-gold opacity-15 blur-3xl" />
         <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -1930,7 +1930,7 @@ function DinoDetail() {
             { v: "Adopted", l: "used by the team after the pitch" },
           ].map((f) => (
             <li key={f.l} className="rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-ink/5">
-              <p className="display text-4xl leading-none text-[var(--chart-1)] sm:text-5xl">{f.v}</p>
+              <p className="display text-4xl leading-none text-ink sm:text-5xl">{f.v}</p>
               <p className="mt-2 text-xs font-bold tracking-wide text-ink/60 uppercase">{f.l}</p>
             </li>
           ))}
@@ -1990,7 +1990,7 @@ function DinoDetail() {
           ].map((pt) => (
             <div key={pt.no} className={`rounded-2xl p-4 sm:p-5 ${pt.tone}`}>
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-[var(--chart-1)] px-2 py-0.5 text-[11px] font-bold tracking-wider text-white uppercase">{pt.no}</span>
+                <span className="rounded-md bg-ink px-2 py-0.5 text-[11px] font-bold tracking-wider text-gold uppercase">{pt.no}</span>
                 <p className="display text-xl">{pt.title}</p>
               </div>
               <p className="mt-2 text-[14px] leading-snug text-ink/75">{pt.text}</p>
@@ -2042,12 +2042,12 @@ function DinoDetail() {
                 <li key={t.role} className="flex w-[92px] flex-col items-center text-center">
                   <span className="relative">
                     <span
-                      className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-gold text-ink ring-4 ring-[var(--chart-1)]/40" : "bg-ink text-gold"}`}
+                      className={`grid size-12 place-items-center rounded-full ${t.me ? "bg-gold text-ink ring-4 ring-ink/15" : "bg-ink text-gold"}`}
                     >
                       <t.icon className="size-5" aria-hidden="true" />
                     </span>
                     {t.n > 1 && (
-                      <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-[var(--chart-1)] text-[10px] font-bold text-white">
+                      <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-gold text-[10px] font-bold text-ink">
                         ×{t.n}
                       </span>
                     )}

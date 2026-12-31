@@ -1623,7 +1623,7 @@ function Role({
   if (flat) boxed = false;
   const card = "rounded-2xl border-2 border-ink bg-white shadow-[6px_6px_0_0_var(--gold)]";
   return (
-    <div id={id} className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""}`}>
+    <div id={id} className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""} ${flat ? "relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 lg:px-10" : ""}`}>
       <button
         type="button"
         onClick={onToggle}
@@ -2210,7 +2210,7 @@ export function CiscoWork() {
   return (
     <section
       id="work"
-      className="scroll-mt-20 bg-soft py-20 text-ink"
+      className="scroll-mt-20 overflow-x-clip bg-soft py-20 text-ink"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">

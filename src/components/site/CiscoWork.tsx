@@ -1623,7 +1623,13 @@ function Role({
   if (flat) boxed = false;
   const card = "rounded-2xl border-2 border-ink bg-white shadow-[6px_6px_0_0_var(--gold)]";
   return (
-    <div id={id} className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""} ${flat ? "relative left-1/2 w-screen max-w-[1680px] -translate-x-1/2 px-6 lg:px-10" : ""}`}>
+    <div
+      id={id}
+      className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""} ${flat ? "px-6 lg:px-10" : ""}`}
+      // Flat roles line up with the full-width sections (like My Creation). Use margins, not a transform,
+      // so pop-ups inside (position: fixed) still cover the whole screen.
+      style={flat ? { width: "min(100vw, 1680px)", marginLeft: "calc(50% - min(50vw, 840px))" } : undefined}
+    >
       <button
         type="button"
         onClick={onToggle}

@@ -1605,6 +1605,7 @@ function Role({
   open,
   onToggle,
   boxed = false,
+  flat = false,
   children,
 }: {
   id: string;
@@ -1615,8 +1616,11 @@ function Role({
   open: boolean;
   onToggle: () => void;
   boxed?: boolean;
+  /** No frame: header and content sit directly on the section background. */
+  flat?: boolean;
   children: ReactNode;
 }) {
+  if (flat) boxed = false;
   const card = "rounded-2xl border-2 border-ink bg-white shadow-[6px_6px_0_0_var(--gold)]";
   return (
     <div id={id} className={`mt-10 scroll-mt-24 ${boxed ? `${card} overflow-hidden` : ""}`}>
@@ -1624,7 +1628,7 @@ function Role({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className={`flex w-full items-center gap-4 px-4 py-4 text-left sm:px-6 sm:py-5 ${boxed ? "" : `${card} transition hover:-translate-y-0.5`}`}
+        className={`flex w-full items-center gap-4 text-left ${flat ? "border-b-2 border-dashed border-ink/15 pb-5" : `px-4 py-4 sm:px-6 sm:py-5 ${boxed ? "" : `${card} transition hover:-translate-y-0.5`}`}`}
       >
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gold text-ink ring-2 ring-ink sm:size-14">
           <Icon className="size-6" aria-hidden="true" />
@@ -1644,7 +1648,7 @@ function Role({
         (boxed ? (
           <div className="border-t-2 border-dashed border-ink/15 bg-soft/50 px-4 pt-8 pb-8 sm:px-6">{children}</div>
         ) : (
-          <div className="pt-10">{children}</div>
+          <div className={flat ? "pt-8" : "pt-10"}>{children}</div>
         ))}
     </div>
   );
@@ -2277,7 +2281,7 @@ export function CiscoWork() {
           title="CX Consulting Engineer Intern"
           dates="Jan 2020 – Jun 2020"
           type="Internship"
-          boxed
+          flat
           open={open.intern}
           onToggle={() => setOpen((o) => ({ ...o, intern: !o.intern }))}
         >

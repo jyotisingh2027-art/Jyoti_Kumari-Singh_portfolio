@@ -858,12 +858,12 @@ function ProjectCards({ projects, onOpen }: { projects: AnyProject[]; onOpen: (p
                 {CARD_PITCH[project.title] ? (
                   <dl className="mt-2 space-y-1 text-sm leading-snug">
                     <div className="flex gap-2">
-                      <dt className="w-[64px] shrink-0 font-bold text-ink/50">Problem</dt>
-                      <dd className="opacity-80">{CARD_PITCH[project.title].problem}</dd>
+                      <dt className="w-[64px] shrink-0 font-bold text-[#D93025]">Problem</dt>
+                      <dd className="text-ink">{CARD_PITCH[project.title].problem}</dd>
                     </div>
                     <div className="flex gap-2">
-                      <dt className="w-[64px] shrink-0 font-bold text-[var(--chart-1)]">Solution</dt>
-                      <dd className="font-semibold">{CARD_PITCH[project.title].solution}</dd>
+                      <dt className="w-[64px] shrink-0 font-bold text-[#188038]">Solution</dt>
+                      <dd className="text-ink">{CARD_PITCH[project.title].solution}</dd>
                     </div>
                   </dl>
                 ) : (

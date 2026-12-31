@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import dinoExportShot from "@/assets/dino-handover-export.png";
 import dinoPushShot from "@/assets/dino-push-dashboard.png";
+import dinoDeployShot from "@/assets/dino-deploy-run.png";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -2106,7 +2107,14 @@ function DinoDetail() {
               </li>
             ))}
           </ol>
-          <ConfigPushDemo />
+          <a href={dinoDeployShot} target="_blank" rel="noreferrer" className="group/shot block overflow-hidden rounded-xl shadow-lift ring-1 ring-ink/10">
+            <img
+              src={dinoDeployShot}
+              alt="Dino deploy run: Excel dataset validated, converted to XML and pushed to APIC; 4 EPGs configured in 38 minutes"
+              loading="lazy"
+              className="w-full transition-transform duration-500 group-hover/shot:scale-[1.02]"
+            />
+          </a>
         </div>
 
         {/* 5 · Results */}

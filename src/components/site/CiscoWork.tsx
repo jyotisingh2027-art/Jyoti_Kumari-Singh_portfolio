@@ -1902,8 +1902,8 @@ const DINO_ROWS = [
 function DinoExportSnapshot() {
   return (
     <DinoWindow path="dino.internal/handover/export">
-      <div className="grid gap-3 p-4 text-[12px] sm:grid-cols-[150px_minmax(0,1fr)]">
-        <div className="space-y-2">
+      <div className="grid gap-3 p-4 text-[12px] xl:grid-cols-[130px_minmax(0,1fr)]">
+        <div className="space-y-2 max-xl:flex max-xl:flex-wrap max-xl:items-center max-xl:gap-x-3 max-xl:space-y-0">
           <p className="text-[10px] font-bold tracking-wider text-ink/45 uppercase">Source fabric</p>
           <div className="rounded-md border border-ink/15 px-2 py-1.5 font-mono text-[11px]">APIC · DC-Fabric-1</div>
           <p className="pt-1 text-[10px] font-bold tracking-wider text-ink/45 uppercase">Include</p>
@@ -1919,7 +1919,7 @@ function DinoExportSnapshot() {
             <p className="font-semibold text-ink">Preview · read from device config</p>
             <span className="rounded bg-[#e8f3ee] px-1.5 py-0.5 text-[10px] font-bold text-[#13603f]">4 objects</span>
           </div>
-          <table className="mt-2 w-full overflow-hidden rounded-md font-mono text-[10.5px]">
+          <table className="mt-2 w-full overflow-hidden rounded-md font-mono text-[10.5px] whitespace-nowrap">
             <thead className="bg-[#1f8a5b] text-white">
               <tr>
                 {["Tenant", "BD", "EPG", "VLAN"].map((h) => (
